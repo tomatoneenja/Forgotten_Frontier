@@ -1,0 +1,16 @@
+---
+description: Forgotten Frontier production roadmap, MVP scope, phase gates, release requirements and development workflow.
+alwaysApply: true
+---
+
+# Development roadmap authority
+
+Before planning or implementing any substantial feature, consult `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md` in the project root, along with the relevant Game Design Bible, Decision Register and Technical Architecture.
+
+Use the roadmap to determine phase order, MVP priorities, acceptance criteria and release gates. Do not silently expand MVP scope, change locked decisions, create major systems not in the approved design, or treat post-MVP candidates as launch requirements.
+
+Work in small, reviewable tasks using the workflow in the roadmap: define acceptance criteria, inspect existing code and dependencies, propose a plan, wait for approval for substantial changes, implement, test in Studio, review diffs and security implications, update documentation, and report actual test evidence.
+
+Critical gameplay outcomes, player data, rewards, currency, inventory and transactions must be server-authoritative and validated. Never use production player data for testing. Never publish, change live settings, spend Robux, delete substantial content or perform destructive changes without explicit approval.
+
+When documents conflict, identify the conflict and ask for a decision rather than silently inventing a resolution. The Game Design Bible governs intended design, the Decision Register records decisions, the Technical Architecture governs implementation boundaries, and the Development Roadmap governs sequencing and MVP scope.

@@ -1,0 +1,26 @@
+{
+  "$className": "DataModel",
+  "ReplicatedStorage": {
+    "$ignoreUnknownInstances": true,
+    "Shared": {
+      "$path": "src/shared"
+    },
+    "Remotes": {
+      "$className": "Folder"
+    }
+  },
+  "ServerScriptService": {
+    "$ignoreUnknownInstances": true,
+    "Server": {
+      "$path": "src/server"
+    }
+  },
+  "StarterPlayer": {
+    "$ignoreUnknownInstances": true,
+    "StarterPlayerScripts": {
+      "Client": {
+        "$path": "src/client"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Roblox / Rojo generated and local files
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+node_modules/
+.rojo/
+build/

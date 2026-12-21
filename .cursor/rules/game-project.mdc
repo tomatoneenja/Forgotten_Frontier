@@ -1,0 +1,57 @@
+---
+description: Forgotten Frontier Roblox project architecture, design constraints and AI-agent workflow.
+alwaysApply: true
+---
+
+# Forgotten Frontier Project Rules
+
+## Authority and source of truth
+- Read `docs/Game_Design_Bible.md`, `docs/DECISION_RECONSTRUCTION_NOTES.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/PLAYER_DATA_SCHEMA.md` and `docs/MVP_ROADMAP.md` before substantial work.
+- The Game Design Bible defines intended product behaviour. Do not silently change a locked decision. Propose a superseding decision instead.
+- Decisions 1–31 contain reconstructed recommended working defaults. Do not pretend their missing original option wording is known.
+- Later explicit decisions supersede prior conflicts: #257 supersedes #217 (no planned private servers); #272/#274 supersede #266 (no paid gameplay boosts).
+- The server is authoritative for gameplay outcomes, damage resolution, XP, currency, inventory, loot, crafting, trading, quests, marketplace settlement and purchase grants.
+- Rojo-managed code is edited in files and synced into Studio. Do not edit the same script through Studio MCP at the same time.
+- Studio-authored visual scenes, Terrain and placements remain Studio-authoritative unless explicitly moved to file management.
+
+## Security and data
+- Never trust client-supplied rewards, damage, prices, ownership, item definitions, levels or unlock claims.
+- Validate remote payload types, ranges, ownership, distance, state, cooldown, permission and request frequency on the server.
+- Use centralized ProfileService APIs. Do not read/write player DataStores from unrelated services.
+- Persist durable state only; keep temporary/session values in memory and derive calculated values.
+- Use versioned schemas, migration tests, session locks, bounded retries and idempotent transaction IDs.
+- If data load fails after retries, fail safely. Never create defaults and overwrite an inaccessible existing profile.
+- Development/test data must never touch production data.
+
+## Code quality
+- Use modular services with explicit APIs and controlled dependencies. Avoid circular requires and global mutable state.
+- Use `--!strict` for new core/shared modules where practical; expand strict typing progressively.
+- Centralize item/skill/enemy/recipe/quest definitions as data. Avoid one custom script per content object.
+- Prefer typed inputs/outputs, clear names, small functions and comments explaining why.
+- Avoid speculative frameworks. Build only what the next milestone needs.
+
+## AI task protocol
+1. Inspect existing files and Studio state before editing.
+2. State the bounded plan and affected systems.
+3. Check schema, remote and service implications.
+4. Implement the smallest complete change.
+5. Review the diff and Studio DataModel changes.
+6. Run focused tests and playtest when relevant.
+7. Capture screenshots/log evidence for visual work.
+8. Report tests, known issues and rollback commit.
+- Do not rewrite unrelated files or architecture without approval.
+- Do not publish, delete major content, alter live data, change permissions or modify monetization products without explicit approval.
+
+## Asset and visual standards
+- Follow stylized polished fantasy art, readable modern UI, recognizable silhouettes and performance-conscious effects.
+- Prefer reusable modular kits. Spend unique asset effort on signature landmarks, important NPCs, bosses, major resource forms and distinctive equipment appearances.
+- Verify ownership/usage rights, moderation, provenance, scale, collisions, rig compatibility, performance and visual fit before integration.
+- AI-generated models, animations, UI and audio remain drafts until inspected and approved.
+- Do not obscure gameplay telegraphs; effects need quality tiers and mobile reductions.
+
+## MVP discipline
+- Target one hub + one dense first region, with all five basic skills.
+- Build a grayboxed vertical slice before extensive decoration.
+- Prioritize reliable data, security and fun over content volume.
+- Guilds, housing, buy orders, player crafting commissions and additional regions are post-MVP unless explicitly rescheduled.
+- No paid gameplay advantages, paid random rewards, extra premium currency or mandatory attendance systems.
