@@ -378,53 +378,53 @@ Players can fight, gather through all five skills, craft, upgrade equipment, col
 
 ### 3.1 Central hub
 
-- [ ] Main town layout and spawn point.
-- [ ] Distinctive magical landmark.
+- [x] Main town layout and spawn point.
+- [x] Distinctive magical landmark.
 - [ ] Main NPC locations.
-- [ ] Blacksmith and relevant workstations.
+- [x] Blacksmith and relevant workstations.
 - [ ] Merchant and bank/storage access.
 - [ ] Marketplace access point.
-- [ ] Skill activity/training areas where appropriate.
+- [x] Skill activity/training areas where appropriate.
 - [ ] Portals/travel points.
-- [ ] Clear signage, landmarks and navigation.
-- [ ] Social/gathering spaces.
+- [x] Clear signage, landmarks and navigation.
+- [x] Social/gathering spaces.
 - [ ] Ambient sounds, lighting and visual effects.
 
 ### 3.2 First region: Forgotten Frontier
 
-- [ ] Region entrance and clear transition from hub.
-- [ ] Four recognizable subareas with distinct visual identity and gameplay purpose.
-- [ ] Resource-gathering districts for the core skills.
+- [x] Region entrance and clear transition from hub.
+- [x] Four recognizable subareas with distinct visual identity and gameplay purpose.
+- [x] Resource-gathering districts for the core skills.
 - [ ] Enemy camps and patrol routes.
 - [ ] Roaming enemies and selected elite encounters.
-- [ ] Outpost or secondary point of interest.
-- [ ] Small hidden locations and secrets.
-- [ ] Looping and branching paths, shortcuts and some verticality.
+- [x] Outpost or secondary point of interest.
+- [x] Small hidden locations and secrets.
+- [x] Looping and branching paths, shortcuts and some verticality.
 - [ ] Landmarks and environmental storytelling.
-- [ ] Collectibles and exploration rewards.
-- [ ] Region discovery/journal tracking.
+- [x] Collectibles and exploration rewards.
+- [x] Region discovery/journal tracking.
 
 ### 3.3 World interaction and navigation
 
-- [ ] Resource regeneration rules.
-- [ ] NPC interaction points.
+- [x] Resource regeneration rules.
+- [x] NPC interaction points.
 - [ ] Quest and objective locations.
-- [ ] Chests/discoveries where appropriate.
-- [ ] Travel/return-to-hub path.
+- [x] Chests/discoveries where appropriate.
+- [x] Travel/return-to-hub path.
 - [ ] Unlockable area access and prerequisites.
-- [ ] Region boundaries and safe transitions.
-- [ ] Server/world-state handling for repeatable content.
+- [x] Region boundaries and safe transitions.
+- [x] Server/world-state handling for repeatable content.
 
 ### 3.4 Environmental art and performance
 
-- [ ] Reusable modular environment kits.
+- [x] Reusable modular environment kits.
 - [ ] Handcrafted combinations and recognizable points of interest.
 - [ ] Terrain and landscaping.
 - [ ] Trees, plants, rocks, buildings and props.
 - [ ] Lighting and atmospheric effects.
 - [ ] Environmental animation.
 - [ ] Ambient audio.
-- [ ] Visual navigation cues.
+- [x] Visual navigation cues.
 - [ ] Streaming/performance review for target devices.
 - [ ] Remove unused assets and unnecessary instances.
 

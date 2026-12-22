@@ -1,0 +1,751 @@
+requirement_id,source_section,requirement,phase,task,implementation_location,test_id,evidence_ref,status,notes
+P0-0.1-01,DEVELOPMENT_ROADMAP Sec 0.1,Cursor project opens from permanent folder,0,env-setup,D:\Forgotten_Frontier,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-02,DEVELOPMENT_ROADMAP Sec 0.1,Roblox Studio development place created and opens,0,env-setup,placeId 105526720975275,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,Forgotten Frontier — Development; universeId 10792352391
+P0-0.1-03,DEVELOPMENT_ROADMAP Sec 0.1,Git repository initialized,0,env-setup,.git,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-04,DEVELOPMENT_ROADMAP Sec 0.1,Remote repository configured,0,env-setup,origin/main,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-05,DEVELOPMENT_ROADMAP Sec 0.1,Initial project commit created,0,env-setup,358e974,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,Working tree has uncommitted Phase 0 scaffold/docs
+P0-0.1-06,DEVELOPMENT_ROADMAP Sec 0.1,Rojo and Studio plugin installed and working,0,batch-0b,rokit.toml; default.project.json,TE-2026-12-21-FOUNDATION-RUNTIME,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION-RUNTIME,VERIFIED_COMPLETE,Rojo 7.8.1 plugin connected localhost:34872; modules synced; Disconnect UI observed
+P0-0.1-07,DEVELOPMENT_ROADMAP Sec 0.1,Studio MCP configured for development place,0,env-setup,.cursor/mcp.json,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-08,DEVELOPMENT_ROADMAP Sec 0.1,Cursor project rules loaded,0,env-setup,.cursor/rules/; AGENTS.md,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-09,DEVELOPMENT_ROADMAP Sec 0.1,Project documentation accessible to Cursor,0,docs,docs/; AGENT_START_HERE.md,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.1-10,DEVELOPMENT_ROADMAP Sec 0.1,Development and production places kept separate,0,ops,Dev place only open,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,IMPLEMENTED_NOT_VERIFIED,Creator Hub production place not audited this session
+P0-0.1-11,DEVELOPMENT_ROADMAP Sec 0.1,Studio place/asset backup process documented,0,docs,CONTENT_ASSET_REGISTER.md; AGENT_START_HERE.md,,KNOWN_ISSUES.md#KI-005,PARTIAL,Cloud place + register notes; formal SOP still thin
+P0-0.2-01,DEVELOPMENT_ROADMAP Sec 0.2,Server/client/shared ownership boundaries,0,scaffold,src/server; src/client; src/shared,TE-2026-12-21-ROJO-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-ROJO-REVERIFY,VERIFIED_COMPLETE,
+P0-0.2-02,DEVELOPMENT_ROADMAP Sec 0.2,Server and client bootstrapping implemented,0,scaffold,ServerBootstrap; ClientBootstrap,TE-2026-12-21-FOUNDATION-RUNTIME,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION-RUNTIME,VERIFIED_COMPLETE,BootGuard single bootstrap; server+client Ready in playtest
+P0-0.2-03,DEVELOPMENT_ROADMAP Sec 0.2,Service init order and dependencies explicit,0,scaffold,src/server/ServerBootstrap.server.luau,TE-2026-12-21-FOUNDATION-RUNTIME,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION-RUNTIME,VERIFIED_COMPLETE,ServiceRegistry order RemoteGate->ProfileService->DebugRemoteService
+P0-0.2-04,DEVELOPMENT_ROADMAP Sec 0.2,Shared configuration and constants centralized,0,scaffold,src/shared/Config.luau,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.2-05,DEVELOPMENT_ROADMAP Sec 0.2,Central item definitions/registry,0,later,,,,MISSING,Not required for Phase 0 exit beyond stubs
+P0-0.2-06,DEVELOPMENT_ROADMAP Sec 0.2,Central asset registry/catalogue,0,docs,CONTENT_ASSET_REGISTER.md; ASSET_SOURCING_REGISTER.csv,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,PARTIAL,Tracking registers seeded; in-game asset registry module not yet
+P0-0.2-07,DEVELOPMENT_ROADMAP Sec 0.2,Remote event/function definitions organized,0,scaffold,ReplicatedStorage.Remotes; RemoteNames; RemotesBootstrap,TE-2026-12-21-FOUNDATION-RUNTIME,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION-RUNTIME,VERIFIED_COMPLETE,ProfileStatus + DebugEcho; Contracts/Validate/RemoteGate
+P0-0.2-08,DEVELOPMENT_ROADMAP Sec 0.2,Shared type definitions available,0,scaffold,src/shared/Types.luau,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-0.2-09,DEVELOPMENT_ROADMAP Sec 0.2,Logging and error-reporting utilities,0,scaffold,src/shared/Logger.luau,TE-2026-12-21-FOUNDATION-RUNTIME,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION-RUNTIME,VERIFIED_COMPLETE,Logger levels/categories/context
+P0-0.2-10,DEVELOPMENT_ROADMAP Sec 0.2,Reusable utilities limited to genuine shared needs,0,scaffold,src/shared/utilities,TE-2026-12-21-UNIT,TEST_EVIDENCE.md#TE-2026-12-21-UNIT,VERIFIED_COMPLETE,Lifecycle RateLimiter Validate Result
+P0-0.2-11,DEVELOPMENT_ROADMAP Sec 0.2,Basic testing strategy for pure logic,0,docs,tests/README.md,TE-2026-12-21-UNIT,TEST_EVIDENCE.md#TE-2026-12-21-UNIT,VERIFIED_COMPLETE,ServerStorage.UnitTest; 13/13 pass
+P0-0.3-01,DEVELOPMENT_ROADMAP Sec 0.3,Player join and leave lifecycle handled,0,profile,ServerBootstrap PlayerAdded/Removing,TE-2026-12-21-PLAYTEST-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-PLAYTEST-REVERIFY,VERIFIED_COMPLETE,Console residue shows PlayerAdded/Removing
+P0-0.3-02,DEVELOPMENT_ROADMAP Sec 0.3,Player profile loading and saving centralized,0,profile,src/server/Services/ProfileService.luau,TE-2026-12-21-PLAYTEST-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-PLAYTEST-REVERIFY,PARTIAL,Centralized; durable path blocked by KI-006
+P0-0.3-03,DEVELOPMENT_ROADMAP Sec 0.3,Data schema versioned,0,profile,PLAYER_DATA_SCHEMA.md; Config.SCHEMA_VERSION=1,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,IMPLEMENTED_NOT_VERIFIED,
+P0-0.3-04,DEVELOPMENT_ROADMAP Sec 0.3,Durable vs temporary/session state separated,0,profile,ProfileService envelope + session,TE-2026-12-21-PLAYTEST-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-PLAYTEST-REVERIFY,PARTIAL,
+P0-0.3-05,DEVELOPMENT_ROADMAP Sec 0.3,Session locking implemented,0,profile,ProfileService sessionLock,,,PARTIAL,Coded; not multi-server verified
+P0-0.3-06,DEVELOPMENT_ROADMAP Sec 0.3,Autosave and shutdown-save paths,0,profile,StartAutosave; BindToClose,,,PARTIAL,Coded; skips ephemeral Studio profiles
+P0-0.3-07,DEVELOPMENT_ROADMAP Sec 0.3,Retry and recovery behavior defined,0,profile,PROFILE_LOAD_RETRIES,,,PARTIAL,
+P0-0.3-08,DEVELOPMENT_ROADMAP Sec 0.3,Failed loads fail safely; never overwrite inaccessible data,0,profile,ProfileService fail-closed,TE-2026-12-21-PLAYTEST-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-PLAYTEST-REVERIFY,PARTIAL,Ephemeral fallback verified; durable fail-closed needs API Services
+P0-0.3-09,DEVELOPMENT_ROADMAP Sec 0.3,Development data isolated from production,0,profile,FF_Dev_PlayerProfiles_v1,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,Dev store name only
+P0-0.3-10,DEVELOPMENT_ROADMAP Sec 0.3,Basic loading and error states visible to players,0,profile,ClientBootstrap FF_LoadState,TE-2026-12-21-PLAYTEST-REVERIFY,TEST_EVIDENCE.md#TE-2026-12-21-PLAYTEST-REVERIFY,VERIFIED_COMPLETE,Ready UI observed in prior playtest
+P0-0.4-01,DEVELOPMENT_ROADMAP Sec 0.4,Server authoritative for critical outcomes,0,policy,server services,,SECURITY_REVIEW.md,PARTIAL,Policy locked; no gameplay remotes yet
+P0-0.4-02,DEVELOPMENT_ROADMAP Sec 0.4,Client requests treated as untrusted,0,policy,,,SECURITY_REVIEW.md,PARTIAL,
+P0-0.4-03,DEVELOPMENT_ROADMAP Sec 0.4,Server validates range/ownership/qty/cooldown/prereq,0,interactable,,,,MISSING,Deferred to first tagged interactable
+P0-0.4-04,DEVELOPMENT_ROADMAP Sec 0.4,Remote rate limits and validation,0,interactable,,,,MISSING,
+P0-0.4-05,DEVELOPMENT_ROADMAP Sec 0.4,Currency/inventory/rewards via controlled server APIs,0,later,,,,MISSING,
+P0-0.4-06,DEVELOPMENT_ROADMAP Sec 0.4,Important transactions atomic or recoverable,0,later,,,,MISSING,
+P0-DOC-01,PROMPT 0 / AGENT pack,AGENT_START_HERE.md present,0,docs,AGENT_START_HERE.md,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-DOC-02,PROMPT 0 / AGENT pack,AGENT_HANDOFF.md present,0,docs,AGENT_HANDOFF.md,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-DOC-03,PROMPT 0 / AGENT pack,ASSET_SOURCING_REGISTER.csv seeded from Part II,0,docs,ASSET_SOURCING_REGISTER.csv,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P0-DOC-04,PROMPT 0 / AGENT pack,SECURITY_REVIEW.md and PERFORMANCE_BUDGET.md present,0,docs,SECURITY_REVIEW.md; PERFORMANCE_BUDGET.md,TE-2026-12-21-FOUNDATION,TEST_EVIDENCE.md#TE-2026-12-21-FOUNDATION,VERIFIED_COMPLETE,
+P1-1.1-01,DEVELOPMENT_ROADMAP Sec 1.1,Interaction detection and prompts,1,interaction,InteractionService + ProximityPrompt FF_Interactable,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,Registry count=3 in play
+P1-1.1-02,DEVELOPMENT_ROADMAP Sec 1.1,Context-sensitive prompts for resource nodes and workstations,1,interaction,Mine/Craft/Talk InteractType,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.1-03,DEVELOPMENT_ROADMAP Sec 1.1,Server-side distance and interaction validation,1,interaction,ValidateProximity OUT_OF_RANGE,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.1-04,DEVELOPMENT_ROADMAP Sec 1.1,Interaction cooldowns and invalid-state handling,1,interaction,InteractionService cooldown/busy/cancel,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,IMPLEMENTED_NOT_VERIFIED,Cooldown coded; light play evidence
+P1-1.1-05,DEVELOPMENT_ROADMAP Sec 1.1,Basic NPC interaction foundation,1,interaction,Talk handler on InteractionMarker,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,PARTIAL,Talk stub only
+P1-1.2-01,DEVELOPMENT_ROADMAP Sec 1.2,Resource-node definitions,1,mining,src/shared/definitions/Nodes.luau,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,VERIFIED_COMPLETE,
+P1-1.2-02,DEVELOPMENT_ROADMAP Sec 1.2,Initial ore/resource types,1,mining,ore_copper item def,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,VERIFIED_COMPLETE,
+P1-1.2-03,DEVELOPMENT_ROADMAP Sec 1.2,Node interaction and progress feedback,1,mining,GatheringService nodeHealth payload,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.2-04,DEVELOPMENT_ROADMAP Sec 1.2,Tool requirements and mining speed,1,mining,Pickaxe toolType + miningPower,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.2-05,DEVELOPMENT_ROADMAP Sec 1.2,Successful resource rewards,1,mining,server ore grant on deplete,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.2-06,DEVELOPMENT_ROADMAP Sec 1.2,Mining XP and progress feedback,1,mining,ProgressionService + HUD,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.2-07,DEVELOPMENT_ROADMAP Sec 1.2,Node depletion and regeneration,1,mining,Depleted state + respawnSeconds,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,NODE_DEPLETED evidenced; respawn timer coded
+P1-1.2-08,DEVELOPMENT_ROADMAP Sec 1.2,Server-side reward validation,1,mining,no client reward fields,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.2-09,DEVELOPMENT_ROADMAP Sec 1.2,Failure/cooldown/success feedback,1,mining,InteractionResult + toast,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.3-01,DEVELOPMENT_ROADMAP Sec 1.3,Item definitions and stable item identifiers,1,inventory,Items.luau,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,VERIFIED_COMPLETE,
+P1-1.3-02,DEVELOPMENT_ROADMAP Sec 1.3,Stackable material handling,1,inventory,InventoryService stackLimit,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.3-03,DEVELOPMENT_ROADMAP Sec 1.3,Non-stackable/equipment instance handling,1,inventory,stackLimit 1 tools/equip,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.3-04,DEVELOPMENT_ROADMAP Sec 1.3,Central inventory add/remove/count/transfer API,1,inventory,InventoryService,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,move/split APIs deferred; add/remove/count done
+P1-1.3-05,DEVELOPMENT_ROADMAP Sec 1.3,Inventory capacity rules,1,inventory,Config.INVENTORY_CAPACITY=20,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,IMPLEMENTED_NOT_VERIFIED,Coded; overflow unit case not separate
+P1-1.3-06,DEVELOPMENT_ROADMAP Sec 1.3,Basic inventory interface,1,inventory,InventoryController UI,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,IMPLEMENTED_NOT_VERIFIED,UI present; Bag button may overlap debug
+P1-1.3-07,DEVELOPMENT_ROADMAP Sec 1.3,Item icons/names/rarity/descriptions for prototype items,1,inventory,Items.luau iconKey text UI,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,PARTIAL,Text names; icons placeholder keys
+P1-1.3-08,DEVELOPMENT_ROADMAP Sec 1.3,Inventory persistence,1,inventory,profile inventory fields,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,DataStore ore/inv after KI-006
+P1-1.3-09,DEVELOPMENT_ROADMAP Sec 1.3,Full inventory and invalid request handling,1,inventory,INVALID_ITEM INVALID_QUANTITY,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.4-01,DEVELOPMENT_ROADMAP Sec 1.4,XP award API,1,progression,ProgressionService.AwardSkillXP,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.4-02,DEVELOPMENT_ROADMAP Sec 1.4,Level calculation and XP requirements,1,progression,ProgressionCurves,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,VERIFIED_COMPLETE,
+P1-1.4-03,DEVELOPMENT_ROADMAP Sec 1.4,Mining skill progression,1,progression,Mining XP grants,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.4-04,DEVELOPMENT_ROADMAP Sec 1.4,Level-up feedback,1,progression,ProgressionNotify + toast,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,IMPLEMENTED_NOT_VERIFIED,Notify wired; level-up toast path coded
+P1-1.4-05,DEVELOPMENT_ROADMAP Sec 1.4,Basic unlock/reward example,1,progression,milestone hook + intro quest + Unlocks,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,Milestones grant unlockIds via ProgressionService
+P1-1.4-06,DEVELOPMENT_ROADMAP Sec 1.4,Progress persistence,1,progression,profile progression fields,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,DataStore miningXP/adventurerXP
+P1-1.4-07,DEVELOPMENT_ROADMAP Sec 1.4,Server-side XP grant validation,1,progression,server-only award API,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-01,DEVELOPMENT_ROADMAP Sec 1.5,Central recipe definitions,1,smithing,Recipes.luau,TE-2026-12-21-UNIT-PHASE1,TEST_EVIDENCE.md#TE-2026-12-21-UNIT-PHASE1,VERIFIED_COMPLETE,
+P1-1.5-02,DEVELOPMENT_ROADMAP Sec 1.5,Material and quantity requirements,1,smithing,recipe ingredients,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-03,DEVELOPMENT_ROADMAP Sec 1.5,Workstation interaction,1,smithing,ForgeAnvil_PH Craft type,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-04,DEVELOPMENT_ROADMAP Sec 1.5,Server crafting validation,1,smithing,CraftingService,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-05,DEVELOPMENT_ROADMAP Sec 1.5,Atomic material consumption and item output,1,smithing,consume then grant,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-06,DEVELOPMENT_ROADMAP Sec 1.5,Basic crafting interface,1,smithing,CraftingController,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,IMPLEMENTED_NOT_VERIFIED,UI coded; probe used service API
+P1-1.5-07,DEVELOPMENT_ROADMAP Sec 1.5,Crafting feedback and error states,1,smithing,MISSING_MATERIALS etc,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.5-08,DEVELOPMENT_ROADMAP Sec 1.5,Crafted item persistence,1,smithing,profile inventory,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,Inventory persisted in DataStore envelope
+P1-1.6-01,DEVELOPMENT_ROADMAP Sec 1.6,Initial equipment slot model,1,equipment,EquipmentSlots.luau,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.6-02,DEVELOPMENT_ROADMAP Sec 1.6,Equip and unequip operations,1,equipment,InventoryService Equip/Unequip,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.6-03,DEVELOPMENT_ROADMAP Sec 1.6,Equipment-derived statistic calculations,1,equipment,GetDerivedStats,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,miningPower+defense observed
+P1-1.6-04,DEVELOPMENT_ROADMAP Sec 1.6,One meaningful craftable upgrade,1,equipment,equip_copper_bracelet,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,VERIFIED_COMPLETE,
+P1-1.6-05,DEVELOPMENT_ROADMAP Sec 1.6,Equipment interface and comparison basics,1,equipment,InventoryController side panel,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-SLICE,PARTIAL,Stats/tooltip; no compare deltas UI
+P1-1.6-06,DEVELOPMENT_ROADMAP Sec 1.6,Equipment persistence,1,equipment,equipment map in profile,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,equipTool uuid in DataStore
+P1-1.7-01,DEVELOPMENT_ROADMAP Sec 1.7,Save inventory and material quantities,1,persistence,ProfileService SaveCheckpoint,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,GetAsync ore=7 invN=13
+P1-1.7-02,DEVELOPMENT_ROADMAP Sec 1.7,Save player and skill XP/levels,1,persistence,ProfileService,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,miningXP=45 adventurerXP=55
+P1-1.7-03,DEVELOPMENT_ROADMAP Sec 1.7,Save equipment,1,persistence,ProfileService,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,equipment.Tool persisted
+P1-1.7-04,DEVELOPMENT_ROADMAP Sec 1.7,Save relevant unlocks,1,persistence,quests/milestones fields,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,quest_intro_first_ore completed in DS
+P1-1.7-05,DEVELOPMENT_ROADMAP Sec 1.7,Rejoin and restore same state,1,persistence,Profile Load ok from DataStore,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,Load ok latencyMs=687 then live matches DS
+P1-1.7-06,DEVELOPMENT_ROADMAP Sec 1.7,Abrupt disconnect / failed save scenarios (dev data),1,persistence,Save retries coded,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,IMPLEMENTED_NOT_VERIFIED,Retries coded; chaos disconnect not playtested
+P1-1.7-07,DEVELOPMENT_ROADMAP Sec 1.7,Failed load never creates/saves blank replacement,1,persistence,fail-closed ProfileService,TE-2026-12-21-PHASE1-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE1-CLOSEOUT,VERIFIED_COMPLETE,Fail-closed coded; durable Load ok path verified
+P2-2.1-01,DEVELOPMENT_ROADMAP Sec 2.1,Basic weapon attack framework,2,combat,CombatService; CombatController; hotbar,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-02,DEVELOPMENT_ROADMAP Sec 2.1,Weapon definitions and attack properties,2,combat,Items.luau weapon defs,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-03,DEVELOPMENT_ROADMAP Sec 2.1,Hit detection and server-side damage validation,2,combat,CombatService.Attack validation,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-04,DEVELOPMENT_ROADMAP Sec 2.1,Damage/stat calculation rules,2,combat,CombatService damage calc + sets,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-05,DEVELOPMENT_ROADMAP Sec 2.1,Player health and defeat handling,2,combat,CombatService health/death/respawn,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-06,DEVELOPMENT_ROADMAP Sec 2.1,Enemy health and damage handling,2,combat,EnemyService ApplyDamage,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-07,DEVELOPMENT_ROADMAP Sec 2.1,Cooldowns and attack-state validation,2,combat,CombatService cooldown gate,TE-2026-12-21-HOTBAR,TEST_EVIDENCE.md#TE-2026-12-21-HOTBAR,VERIFIED_COMPLETE,
+P2-2.1-08,DEVELOPMENT_ROADMAP Sec 2.1,Attack animations and readable hit feedback,2,combat,CombatFeedback + ATK UI,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,PARTIAL,Readable feedback; attack anims PLACEHOLDER (KI-011)
+P2-2.1-09,DEVELOPMENT_ROADMAP Sec 2.1,Combat XP and reward framework,2,combat,AwardSkillXP Combat + mastery,TE-2026-12-21-HOTBAR,TEST_EVIDENCE.md#TE-2026-12-21-HOTBAR,VERIFIED_COMPLETE,
+P2-2.1-10,DEVELOPMENT_ROADMAP Sec 2.1,Respawn behavior and safe recovery,2,combat,CombatService respawn/invuln,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.1-11,DEVELOPMENT_ROADMAP Sec 2.1,Basic combat balance pass,2,combat,Config TEMPORARY combat numbers,,,IMPLEMENTED_NOT_VERIFIED,Needs dedicated balance pass
+P2-2.2-01,DEVELOPMENT_ROADMAP Sec 2.2,Data-driven enemy definitions,2,enemies,Enemies.luau,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-02,DEVELOPMENT_ROADMAP Sec 2.2,Health/damage/movement/reward configuration,2,enemies,Enemies.luau + EnemyService,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-03,DEVELOPMENT_ROADMAP Sec 2.2,AI states idle/patrol/alert/chase/attack/return/defeat,2,enemies,EnemyService AI states,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-04,DEVELOPMENT_ROADMAP Sec 2.2,Target selection and aggro rules,2,enemies,EnemyService aggro,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-05,DEVELOPMENT_ROADMAP Sec 2.2,Attack patterns and telegraphs,2,enemies,Windup telegraph via state replicate,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,PARTIAL,No authored telegraph VFX
+P2-2.2-06,DEVELOPMENT_ROADMAP Sec 2.2,Enemy movement and navigation,2,enemies,EnemyService move + stuck snap,,,IMPLEMENTED_NOT_VERIFIED,No PathfindingService
+P2-2.2-07,DEVELOPMENT_ROADMAP Sec 2.2,Spawn/despawn and respawn handling,2,enemies,EnemyService spawn/respawn/pop cap,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-08,DEVELOPMENT_ROADMAP Sec 2.2,Loot/drop tables,2,enemies,LootTables + LootService,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-09,DEVELOPMENT_ROADMAP Sec 2.2,Distinct enemy families and variants,2,enemies,Enemies families/variants,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,PLACEHOLDER meshes
+P2-2.2-10,DEVELOPMENT_ROADMAP Sec 2.2,Elite enemy configuration,2,enemies,Elite modifiers in Enemies/EnemyService,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.2-11,DEVELOPMENT_ROADMAP Sec 2.2,Difficulty and group-scaling hooks,2,enemies,,,,MISSING,Group-scaling hooks not implemented
+P2-2.3-01,DEVELOPMENT_ROADMAP Sec 2.3,Six rarity tiers Common through Mythic,2,equipment-loot,Rarity.luau,TE-2026-12-21-UNIT,tests/UnitTest,VERIFIED_COMPLETE,
+P2-2.3-02,DEVELOPMENT_ROADMAP Sec 2.3,Named unique items outside standard rarity ladder,2,equipment-loot,Items named unique,TE-2026-12-21-UNIT,tests/UnitTest,VERIFIED_COMPLETE,
+P2-2.3-03,DEVELOPMENT_ROADMAP Sec 2.3,Weapons armour accessories gathering tools consumables,2,equipment-loot,Items catalogue,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.3-04,DEVELOPMENT_ROADMAP Sec 2.3,Approved equipment slot model including two weapons and two accessories,2,equipment-loot,EquipmentSlots.luau,TE-2026-12-21-UNIT,tests/UnitTest,VERIFIED_COMPLETE,
+P2-2.3-05,DEVELOPMENT_ROADMAP Sec 2.3,Stable item instance identifiers for unique equipment,2,equipment-loot,ItemInstance.instanceId,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.3-06,DEVELOPMENT_ROADMAP Sec 2.3,Item statistics and requirements,2,equipment-loot,Items stats/requirements,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.3-07,DEVELOPMENT_ROADMAP Sec 2.3,Tier-based upgrades with defined caps,2,equipment-loot,LootService.EnhanceItem + bag Enhance,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,Cap ENHANCE_MAX_LEVEL=10
+P2-2.3-08,DEVELOPMENT_ROADMAP Sec 2.3,No item durability system,2,equipment-loot,No durability fields/systems,,,VERIFIED_COMPLETE,By design
+P2-2.3-09,DEVELOPMENT_ROADMAP Sec 2.3,No item destruction on failed upgrades,2,equipment-loot,Enhance always succeeds,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.3-10,DEVELOPMENT_ROADMAP Sec 2.3,Enchantments with limited replaceable slots,2,equipment-loot,enchantmentIds schema + sanitize,,,PARTIAL,No playable enchant picker yet
+P2-2.3-11,DEVELOPMENT_ROADMAP Sec 2.3,Equipment/set bonuses,2,equipment-loot,Sets.luau + GetDerivedStats,TE-2026-12-21-UNIT,tests/UnitTest,VERIFIED_COMPLETE,
+P2-2.3-12,DEVELOPMENT_ROADMAP Sec 2.3,Multiple loadouts if in MVP scope,2,equipment-loot,InventoryService loadouts + LoadoutAction,,,IMPLEMENTED_NOT_VERIFIED,Server APIs; no dedicated loadout UI
+P2-2.3-13,DEVELOPMENT_ROADMAP Sec 2.3,Permanent transmog unlock foundation if in MVP,2,equipment-loot,transmogUnlocks + SetAppearance,,,IMPLEMENTED_NOT_VERIFIED,Foundation; no transmog UI
+P2-2.3-14,DEVELOPMENT_ROADMAP Sec 2.3,Personal/hybrid loot rules,2,equipment-loot,LootService personal pending loot,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.3-15,DEVELOPMENT_ROADMAP Sec 2.3,Boss/event participation eligibility,2,equipment-loot,Loot eligibility hooks,,,IMPLEMENTED_NOT_VERIFIED,Boss participation thin without dungeon
+P2-2.3-16,DEVELOPMENT_ROADMAP Sec 2.3,Reward eligibility / bad-luck protection,2,equipment-loot,LootService pity,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.3-17,DEVELOPMENT_ROADMAP Sec 2.3,Distinct feedback for rare/special drops,2,equipment-loot,LootNotify valuable presentation,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,PARTIAL,Draft toast UI
+P2-2.4-Mining-01,DEVELOPMENT_ROADMAP Sec 2.4-Mining,Multiple ore/resource types and tiers,2,skills-mining,Nodes copper/iron/rare,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Mining-02,DEVELOPMENT_ROADMAP Sec 2.4-Mining,Tool requirements and speed progression,2,skills-mining,GatheringService tool/skill gates,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md,VERIFIED_COMPLETE,
+P2-2.4-Mining-03,DEVELOPMENT_ROADMAP Sec 2.4-Mining,Mining skill XP and unlocks,2,skills-mining,Mining XP + milestones,TE-2026-12-21-PHASE1-SLICE,TEST_EVIDENCE.md,VERIFIED_COMPLETE,
+P2-2.4-Mining-04,DEVELOPMENT_ROADMAP Sec 2.4-Mining,Resource locations and rare discoveries,2,skills-mining,discoveries/collections hooks,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Woodcutting-01,DEVELOPMENT_ROADMAP Sec 2.4-Woodcutting,Multiple tree types and tiers,2,skills-woodcutting,softwood + oak nodes,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Woodcutting-02,DEVELOPMENT_ROADMAP Sec 2.4-Woodcutting,Tool requirements and speed progression,2,skills-woodcutting,Chop channel + axe req,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Woodcutting-03,DEVELOPMENT_ROADMAP Sec 2.4-Woodcutting,Wood resources and Woodcutting XP,2,skills-woodcutting,logs + wood XP,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Woodcutting-04,DEVELOPMENT_ROADMAP Sec 2.4-Woodcutting,Unlocks and rare discoveries,2,skills-woodcutting,unlocks/discovery hooks,,,IMPLEMENTED_NOT_VERIFIED,
+P2-2.4-Fishing-01,DEVELOPMENT_ROADMAP Sec 2.4-Fishing,Multiple fishing locations,2,skills-fishing,spot_pond_01 + spot_lake_deep_01,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.4-Fishing-02,DEVELOPMENT_ROADMAP Sec 2.4-Fishing,Fish varieties and location-specific catches,2,skills-fishing,FishingSpots catch tables,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.4-Fishing-03,DEVELOPMENT_ROADMAP Sec 2.4-Fishing,Rod requirements/progression,2,skills-fishing,Rod validation + skill level,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.4-Fishing-04,DEVELOPMENT_ROADMAP Sec 2.4-Fishing,Fishing XP and reward feedback,2,skills-fishing,FishingService reel XP,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,KI-012 closed
+P2-2.4-Fishing-05,DEVELOPMENT_ROADMAP Sec 2.4-Fishing,Rare catches and discoveries,2,skills-fishing,rare golden + collections,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,Odds via catch tables
+P2-2.4-Smithing-01,DEVELOPMENT_ROADMAP Sec 2.4-Smithing,Ore processing/refining,2,skills-smithing,Recipes refining,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Smithing-02,DEVELOPMENT_ROADMAP Sec 2.4-Smithing,Ingots and intermediate materials,2,skills-smithing,ingot_copper etc,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Smithing-03,DEVELOPMENT_ROADMAP Sec 2.4-Smithing,Equipment and tool recipes,2,skills-smithing,weapon/tool recipes,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Smithing-04,DEVELOPMENT_ROADMAP Sec 2.4-Smithing,Smithing progression and unlocks,2,skills-smithing,recipe unlocks + XP,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Smithing-05,DEVELOPMENT_ROADMAP Sec 2.4-Smithing,Batch crafting for supported recipes,2,skills-smithing,CraftingService batch,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Combat-01,DEVELOPMENT_ROADMAP Sec 2.4-Combat,Enemy progression for first region,2,skills-combat,Enemy tiers/families,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Combat-02,DEVELOPMENT_ROADMAP Sec 2.4-Combat,Combat XP and unlocks,2,skills-combat,Combat XP + unlocks data,TE-2026-12-21-HOTBAR,TEST_EVIDENCE.md#TE-2026-12-21-HOTBAR,VERIFIED_COMPLETE,
+P2-2.4-Combat-03,DEVELOPMENT_ROADMAP Sec 2.4-Combat,Weapon progression and build choices,2,skills-combat,weapon categories + specs,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.4-Combat-04,DEVELOPMENT_ROADMAP Sec 2.4-Combat,Multiple enemy types and difficulty tiers,2,skills-combat,multiple enemies + elite,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.5-01,DEVELOPMENT_ROADMAP Sec 2.5,One primary currency (name TBD/approved),2,economy,wallet.primary HUD coin,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,Display name TBD
+P2-2.5-02,DEVELOPMENT_ROADMAP Sec 2.5,Specialized account-bound currencies only where justified,2,economy,wallet.specialized container,,,VERIFIED_COMPLETE,Unused unless justified
+P2-2.5-03,DEVELOPMENT_ROADMAP Sec 2.5,Currency reward sources and optional sinks,2,economy,contracts/sell/enhance sinks+sources,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.5-04,DEVELOPMENT_ROADMAP Sec 2.5,No mandatory upkeep costs,2,economy,No upkeep systems,,,VERIFIED_COMPLETE,By design
+P2-2.5-05,DEVELOPMENT_ROADMAP Sec 2.5,NPC merchant framework and reference pricing,2,economy,MerchantService + Merchants.luau,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.5-06,DEVELOPMENT_ROADMAP Sec 2.5,Central transaction service,2,economy,TransactionService,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.5-07,DEVELOPMENT_ROADMAP Sec 2.5,Server-side transaction validation and logging,2,economy,tx tokens + RemoteGate,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.5-08,DEVELOPMENT_ROADMAP Sec 2.5,Basic economy safeguards,2,economy,wallet clamps + rate limits,,,IMPLEMENTED_NOT_VERIFIED,
+P2-2.6-01,DEVELOPMENT_ROADMAP Sec 2.6,Player level and progression,2,progression,adventurer level/XP,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.6-02,DEVELOPMENT_ROADMAP Sec 2.6,Individual skill levels,2,progression,5 skill tracks,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.6-03,DEVELOPMENT_ROADMAP Sec 2.6,Equipment and item progression,2,progression,equipment + enhance progression,TE-2026-12-21-PHASE2-GATE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-GATE,VERIFIED_COMPLETE,
+P2-2.6-04,DEVELOPMENT_ROADMAP Sec 2.6,Content unlock prerequisites,2,progression,Unlocks.luau + recipe/skill gates,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.6-05,DEVELOPMENT_ROADMAP Sec 2.6,Collection/region discovery tracking,2,progression,world.discoveries + collections,TE-2026-12-21-PHASE2-CORE,TEST_EVIDENCE.md#TE-2026-12-21-PHASE2-CORE,VERIFIED_COMPLETE,
+P2-2.6-06,DEVELOPMENT_ROADMAP Sec 2.6,Basic player profile display,2,progression,HUD + Skills panel,,,PARTIAL,No dedicated profile screen
+P2-2.6-07,DEVELOPMENT_ROADMAP Sec 2.6,Achievement/title framework where practical,2,progression,achievements{} flags via unlocks,,,PARTIAL,Where practical; no titles UI
+P3-3.1-01,DEVELOPMENT_ROADMAP Sec 3.1,Main town layout and spawn point,3,hub,Workspace.World.Hub spawn plaza + SpawnLocation,TE-2026-12-22-HUB-HALF,TEST_EVIDENCE.md#TE-2026-12-22-HUB-HALF,VERIFIED_COMPLETE,Graybox town hub 800; gathering districts unchanged
+P3-3.1-02,DEVELOPMENT_ROADMAP Sec 3.1,Distinctive magical landmark,3,hub,Workspace.World.Hub.TownBeacon_PH,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,PLACEHOLDER beacon
+P3-3.1-03,DEVELOPMENT_ROADMAP Sec 3.1,Main NPC locations,3,hub,Workspace.World.NPCs + runtime PLACEHOLDER cast,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Named talk NPCs spawned at authored locations; final rigs missing
+P3-3.1-04,DEVELOPMENT_ROADMAP Sec 3.1,Blacksmith and workstations,3,hub,Hub ForgeAnvil_PH + training dummies,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Regional forge also in Oldwatch
+P3-3.1-05,DEVELOPMENT_ROADMAP Sec 3.1,Merchant and bank/storage access,3,hub,MerchantStall_PH + BankKioskTalk_PH,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Merchant live; bank is coming-later kiosk
+P3-3.1-06,DEVELOPMENT_ROADMAP Sec 3.1,Marketplace access point,3,hub,MarketKioskTalk_PH,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Kiosk present; marketplace economy later
+P3-3.1-07,DEVELOPMENT_ROADMAP Sec 3.1,Skill activity/training areas,3,hub,Hub.TrainingYard + relocated skill nodes,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Dummies + nearby copper vein
+P3-3.1-08,DEVELOPMENT_ROADMAP Sec 3.1,Portals/travel points,3,hub,RegionGateMarker; no fast travel,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Walking gate only; Decision 109 fast travel not this phase
+P3-3.1-09,DEVELOPMENT_ROADMAP Sec 3.1,Signage landmarks and navigation,3,hub,Hub signs + compass/map,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,WorldController compass
+P3-3.1-10,DEVELOPMENT_ROADMAP Sec 3.1,Social/gathering spaces,3,hub,PartyGatherPad_PH + benches,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Social pad graybox
+P3-3.1-11,DEVELOPMENT_ROADMAP Sec 3.1,Ambient sounds lighting and VFX,3,hub,Day/night lighting cycle; silent audio,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Lighting cycle only; audio/VFX placeholders
+P3-3.2-01,DEVELOPMENT_ROADMAP Sec 3.2,Region entrance and hub transition,3,region,North gate z=368 + region discovery,TE-2026-12-22-HUB-HALF,TEST_EVIDENCE.md#TE-2026-12-22-HUB-HALF,VERIFIED_COMPLETE,Walked spawn to closer gate
+P3-3.2-02,DEVELOPMENT_ROADMAP Sec 3.2,Four recognizable subareas,3,region,Four provisional subarea folders,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Names unlocked
+P3-3.2-03,DEVELOPMENT_ROADMAP Sec 3.2,Resource-gathering districts for core skills,3,region,World.ResourceNodes districts,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Mine/chop/fish in-world
+P3-3.2-04,DEVELOPMENT_ROADMAP Sec 3.2,Enemy camps and patrol routes,3,region,World.EnemySpawns camps,TE-2026-12-21-MAP-5X,TEST_EVIDENCE.md#TE-2026-12-21-MAP-5X,VERIFIED_COMPLETE,12 spawns; no hub fallback
+P3-3.2-05,DEVELOPMENT_ROADMAP Sec 3.2,Roaming enemies and elite encounters,3,region,Elite slime spawn + roam AI,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Roam/leash exist; polish later
+P3-3.2-06,DEVELOPMENT_ROADMAP Sec 3.2,Outpost or secondary POI,3,region,Region.Outpost services,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Safe CP + limited merchant + contracts
+P3-3.2-07,DEVELOPMENT_ROADMAP Sec 3.2,Hidden locations and secrets,3,region,Hidden chests + region overlook,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,
+P3-3.2-08,DEVELOPMENT_ROADMAP Sec 3.2,Looping/branching paths shortcuts verticality,3,region,Loops/branches/shortcut gates/overlook ramp,TE-2026-12-21-PHASE3-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-CLOSEOUT,VERIFIED_COMPLETE,Oldwatch east/west loops + BranchWest walked; shortcuts discovery-gated
+P3-3.2-09,DEVELOPMENT_ROADMAP Sec 3.2,Landmarks and environmental storytelling,3,region,Landmarks per subarea,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Graybox silhouettes
+P3-3.2-10,DEVELOPMENT_ROADMAP Sec 3.2,Collectibles and exploration rewards,3,region,Collectibles + one-time rewards,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Server grant + anti-duplicate
+P3-3.2-11,DEVELOPMENT_ROADMAP Sec 3.2,Region discovery/journal tracking,3,region,world.discoveries + map panel,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,
+P3-3.3-01,DEVELOPMENT_ROADMAP Sec 3.3,Resource regeneration rules,3,world-interaction,Nodes.luau respawn data,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Existing gather runtime
+P3-3.3-02,DEVELOPMENT_ROADMAP Sec 3.3,NPC interaction points,3,world-interaction,59 FF_Interactable registrations,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,
+P3-3.3-03,DEVELOPMENT_ROADMAP Sec 3.3,Quest and objective locations,3,world-interaction,Quest/contract boards + dungeon stub quest,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Story catalogue is Phase 4
+P3-3.3-04,DEVELOPMENT_ROADMAP Sec 3.3,Chests/discoveries,3,world-interaction,Discover chests/journals/collectibles,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,
+P3-3.3-05,DEVELOPMENT_ROADMAP Sec 3.3,Travel/return-to-hub path,3,world-interaction,ReturnWest/ReturnEast + hub gate,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Walked copper->hub
+P3-3.3-06,DEVELOPMENT_ROADMAP Sec 3.3,Unlockable area access and prerequisites,3,world-interaction,Shortcut discoveries; no hard subarea locks,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Decision 130 locks deferred so four areas stay reachable
+P3-3.3-07,DEVELOPMENT_ROADMAP Sec 3.3,Region boundaries and safe transitions,3,world-interaction,Boundaries + safe zones + fall recovery,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,
+P3-3.3-08,DEVELOPMENT_ROADMAP Sec 3.3,Server/world-state for repeatable content,3,world-interaction,WorldService persist + node respawn,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,Additive schema v1
+P3-3.4-01,DEVELOPMENT_ROADMAP Sec 3.4,Reusable modular environment kits,3,env-art,ServerStorage.Templates.Kits.Hub,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,VERIFIED_COMPLETE,10-piece kit
+P3-3.4-02,DEVELOPMENT_ROADMAP Sec 3.4,Handcrafted POI combinations,3,env-art,Kit-assembled hub POIs,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Graybox combinations
+P3-3.4-03,DEVELOPMENT_ROADMAP Sec 3.4,Terrain and landscaping,3,env-art,Part grounds; Terrain empty,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,Graybox landscaping
+P3-3.4-04,DEVELOPMENT_ROADMAP Sec 3.4,Trees plants rocks buildings props,3,env-art,Placeholder trees/rocks/buildings,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,
+P3-3.4-05,DEVELOPMENT_ROADMAP Sec 3.4,Lighting and atmospheric effects,3,env-art,Day/night ClockTime cycle,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,No weather VFX
+P3-3.4-06,DEVELOPMENT_ROADMAP Sec 3.4,Environmental animation,3,env-art,None,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,MISSING,No environmental animation yet
+P3-3.4-07,DEVELOPMENT_ROADMAP Sec 3.4,Ambient audio,3,env-art,Silent placeholders,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,MISSING,KI-013
+P3-3.4-08,DEVELOPMENT_ROADMAP Sec 3.4,Visual navigation cues,3,env-art,Signs + compass + landmarks,TE-2026-12-21-PHASE3-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-CLOSEOUT,VERIFIED_COMPLETE,Signs de-collided and moved off 12-stud paths
+P3-3.4-09,DEVELOPMENT_ROADMAP Sec 3.4,Streaming/performance review for target devices,3,env-art,StreamingEnabled + scene analysis + device sim,TE-2026-12-21-PHASE3-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-CLOSEOUT,PARTIAL,Galaxy A06 compact HUD readable; physical phone not tested
+P3-3.4-10,DEVELOPMENT_ROADMAP Sec 3.4,Remove unused assets and instances,3,env-art,Blockout interactables relocated; mesh samples parked,TE-2026-12-21-PHASE3-WORLD,TEST_EVIDENCE.md#TE-2026-12-21-PHASE3-WORLD,PARTIAL,TestFloor remains in Development
+P4-4.1-01,DEVELOPMENT_ROADMAP Sec 4.1,Opening premise and player introduction,4,story,quest_main_arrival + Mara dialogue,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Provisional names pending owner approval
+P4-4.1-02,DEVELOPMENT_ROADMAP Sec 4.1,Short onboarding/introductory quest arc,4,story,MAIN_ORDER arrival through first craft,TE-2026-12-22-PHASE4-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-CLOSEOUT,VERIFIED_COMPLETE,Cleaned profile kept first ore incomplete until mine
+P4-4.1-03,DEVELOPMENT_ROADMAP Sec 4.1,Regional mystery and local stakes,4,story,Missing Watch Seals arc,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Lore provisional [PH]
+P4-4.1-04,DEVELOPMENT_ROADMAP Sec 4.1,Recognizable NPC cast,4,story,9 named + 4 ambient runtime PLACEHOLDER NPCs,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Playable cast; final rigs/anims missing
+P4-4.1-05,DEVELOPMENT_ROADMAP Sec 4.1,Short readable dialogue and environmental lore,4,story,Dialogue.luau + journal lore + discoveries,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Placeholder portraits/lore props
+P4-4.1-06,DEVELOPMENT_ROADMAP Sec 4.1,Main first-region questline,4,story,8-quest MAIN_ORDER,TE-2026-12-22-PHASE4-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-CLOSEOUT,VERIFIED_COMPLETE,Cleaned probe playthrough including fish and slime on skill tour
+P4-4.1-07,DEVELOPMENT_ROADMAP Sec 4.1,Satisfying local conclusion,4,story,quest_main_resolution,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,HUD: Local mystery resolved
+P4-4.1-08,DEVELOPMENT_ROADMAP Sec 4.1,Larger mystery hook without requiring sequel,4,story,Sealed gate / lock-network hook,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Dungeon interior remains Phase 5
+P4-4.2-01,DEVELOPMENT_ROADMAP Sec 4.2,Gathering quests,4,side-quests,copper/timber/catch sides,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Completed via gather/catch reports
+P4-4.2-02,DEVELOPMENT_ROADMAP Sec 4.2,Combat quests,4,side-quests,slime/boar/bandit sides,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Kill reports + auto turn-in
+P4-4.2-03,DEVELOPMENT_ROADMAP Sec 4.2,Crafting quests,4,side-quests,bracelet commission + first craft,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Forge craft probe
+P4-4.2-04,DEVELOPMENT_ROADMAP Sec 4.2,Exploration quests,4,side-quests,overlook + skill tour visits,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.2-05,DEVELOPMENT_ROADMAP Sec 4.2,NPC-specific questlines,4,side-quests,Orin lore + Sela delivery,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.2-06,DEVELOPMENT_ROADMAP Sec 4.2,Multi-stage quests,4,side-quests,Main arc multi-objective stages,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Most quests are single-stage multi-objective
+P4-4.2-07,DEVELOPMENT_ROADMAP Sec 4.2,Optional rewards and unlocks,4,side-quests,bonus objectives + charm reward,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Resolution granted unique_frontier_charm
+P4-4.2-08,DEVELOPMENT_ROADMAP Sec 4.2,Quest completion feedback,4,side-quests,toasts + journal status,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Text toasts only; VFX/SFX missing
+P4-4.2-09,DEVELOPMENT_ROADMAP Sec 4.2,Dialogue skip/advance reliability,4,side-quests,Continue / Escape / ButtonB,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Panel opened in Play; controller skip not device-tested
+P4-4.3-01,DEVELOPMENT_ROADMAP Sec 4.3,Data-driven quest definitions,4,quest-system,Quests.luau + QuestDefinitions_Test,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.3-02,DEVELOPMENT_ROADMAP Sec 4.3,Objective types and progress tracking,4,quest-system,QuestLogic + QuestService.Report,TE-2026-12-22-PHASE4-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-CLOSEOUT,VERIFIED_COMPLETE,All used types unit-matched; complete_dungeon Studio probe rewarded locked quest
+P4-4.3-03,DEVELOPMENT_ROADMAP Sec 4.3,Quest prerequisites and stages,4,quest-system,MAIN_ORDER chain + eligibility,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.3-04,DEVELOPMENT_ROADMAP Sec 4.3,Quest journal and active tracking,4,quest-system,QuestJournalController,TE-2026-12-22-PHASE4-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-CLOSEOUT,VERIFIED_COMPLETE,Desktop and Galaxy A06 landscape screenshots; rewards/notes visible
+P4-4.3-05,DEVELOPMENT_ROADMAP Sec 4.3,World markers/prompts,4,quest-system,compass distance + map quest marker list + Talk prompts,TE-2026-12-22-PHASE4-CLOSEOUT,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-CLOSEOUT,PARTIAL,Compass/map text markers work; authored world billboard icons still missing
+P4-4.3-06,DEVELOPMENT_ROADMAP Sec 4.3,Server-authoritative objective completion,4,quest-system,QuestService event hooks,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.3-07,DEVELOPMENT_ROADMAP Sec 4.3,Reward validation and delivery,4,quest-system,rewarded flag + duplicate TurnIn reject,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.3-08,DEVELOPMENT_ROADMAP Sec 4.3,Quest state persistence,4,quest-system,rejoin snapshot questMainDone,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Dev DataStore only
+P4-4.3-09,DEVELOPMENT_ROADMAP Sec 4.3,Party objective sharing with participation validation,4,quest-system,QuestLogic.participationOk + partyShare,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Unit-tested; two-client Play not run
+P4-4.3-10,DEVELOPMENT_ROADMAP Sec 4.3,Recovery from disconnects/interrupted interactions,4,quest-system,abandon/resume + rejoin,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Abandon kept slime kill progress
+P4-4.4-01,DEVELOPMENT_ROADMAP Sec 4.4,Regional contracts,4,repeatables,permanent + daily/weekly contract pools,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Refresh copy visible on Skills panel
+P4-4.4-02,DEVELOPMENT_ROADMAP Sec 4.4,Gathering objectives,4,repeatables,permanent mine/chop/catch contracts,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Existing ContractService
+P4-4.4-03,DEVELOPMENT_ROADMAP Sec 4.4,Combat bounties,4,repeatables,slime contract + weekly elite,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.4-04,DEVELOPMENT_ROADMAP Sec 4.4,Optional daily welcome/activity reward structure,4,repeatables,optional daily rotation; no login streak,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,No attendance reward added
+P4-4.4-05,DEVELOPMENT_ROADMAP Sec 4.4,Weekly objectives,4,repeatables,quest_repeat_frontier_muster + weekly contract,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,Muster completed in Play
+P4-4.4-06,DEVELOPMENT_ROADMAP Sec 4.4,Rotating bonus activities,4,repeatables,UTC daily 3 / weekly 1 pools,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P4-4.4-07,DEVELOPMENT_ROADMAP Sec 4.4,Participation-based event rewards,4,repeatables,contribute_event muster,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,PARTIAL,Stand-in muster only; regional event boss is Phase 5
+P4-4.4-08,DEVELOPMENT_ROADMAP Sec 4.4,No punitive attendance streak,4,repeatables,permanent contracts remain; refresh explanation,TE-2026-12-22-PHASE4-NARRATIVE,TEST_EVIDENCE.md#TE-2026-12-22-PHASE4-NARRATIVE,VERIFIED_COMPLETE,
+P5-5.1-01,DEVELOPMENT_ROADMAP Sec 5.1,Dungeon entrance and requirements,5,dungeon,DungeonService eligibility + WorldService gate,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Probe entered after discovery/resolution flags; live gate talk path coded
+P5-5.1-02,DEVELOPMENT_ROADMAP Sec 5.1,Reserved/private instance creation,5,dungeon,TeleportHelper ReservedServerId + Studio in-place fallback,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Reserved hop arrived and started instance cf30ae2f; Studio gate entry still in-place
+P5-5.1-03,DEVELOPMENT_ROADMAP Sec 5.1,Solo and flexible party entry,5,dungeon,Gate-group ready check max 4,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Solo probe verified; two-client gate-group not run
+P5-5.1-04,DEVELOPMENT_ROADMAP Sec 5.1,Party-size rules and readiness checks,5,dungeon,Dungeons.maxPartySize=4 readySeconds=20,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,IMPLEMENTED_NOT_VERIFIED,Unit clamp tested; live ready-check UI not two-client verified
+P5-5.1-05,DEVELOPMENT_ROADMAP Sec 5.1,Difficulty/scaling preserving solo viability,5,dungeon,EncounterLogic.scaleForParty,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,PARTIAL,Party-size 2 probe spawned 4 slimes; two-client live party not run
+P5-5.1-06,DEVELOPMENT_ROADMAP Sec 5.1,Dungeon layout and navigation,5,dungeon,DungeonInterior runtime + ServerStorage template,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,7 rooms spawned; slime/boss rooms reached in Play
+P5-5.1-07,DEVELOPMENT_ROADMAP Sec 5.1,Encounter progression and checkpoints,5,dungeon,EncounterService stages + entrance safe volume,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Slimes then mixed then boss stages spawned in order
+P5-5.1-08,DEVELOPMENT_ROADMAP Sec 5.1,Enemy groups and encounter mechanics,5,dungeon,Owned dungeon slime/bandit/boar spawns,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Solo slime nest spawned 3; mixed spawned 3
+P5-5.1-09,DEVELOPMENT_ROADMAP Sec 5.1,Reward and completion conditions,5,dungeon,DungeonService completion grant + quest complete_dungeon,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Reward door opened; HUD coins 1904 to 1949; duplicate grant ignored
+P5-5.1-10,DEVELOPMENT_ROADMAP Sec 5.1,Failure reset and re-entry rules,5,dungeon,Wipe/abandon return to checkpoint_dungeon,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Solo wipe and abandon returned to z=2788 and cleaned interior
+P5-5.1-11,DEVELOPMENT_ROADMAP Sec 5.1,Instance cleanup and lifecycle,5,dungeon,DungeonInterior.destroy + owned despawn,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Success exit and expire cleanup removed FF_DungeonInterior
+P5-5.1-12,DEVELOPMENT_ROADMAP Sec 5.1,Reconnect behavior where feasible,5,dungeon,90s rejoin store + roster admission,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Reserved rejoin after 37s restored instance cf30ae2f
+P5-5.2-01,DEVELOPMENT_ROADMAP Sec 5.2,Dungeon boss distinct silhouette,5,dungeon-boss,boss_bound_warden large gold PLACEHOLDER,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Play screenshot shows oversized gold boss cube
+P5-5.2-02,DEVELOPMENT_ROADMAP Sec 5.2,Readable attack patterns and telegraphs,5,dungeon-boss,BossService ground telegraphs,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Red telegraph visible; telegraphCount=1 during Windup
+P5-5.2-03,DEVELOPMENT_ROADMAP Sec 5.2,Multiple meaningful phases/behaviors,5,dungeon-boss,Phase 2 at 50% HP,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Damage to 200/420 set boss state Alert
+P5-5.2-04,DEVELOPMENT_ROADMAP Sec 5.2,Server-authoritative damage and completion,5,dungeon-boss,CombatService + BossService,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Server ApplyDamage cleared boss; client cannot grant completion
+P5-5.2-05,DEVELOPMENT_ROADMAP Sec 5.2,Solo/party tuning,5,dungeon-boss,Boss HP/damage party multipliers,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,PARTIAL,Party-size 2 boss maxHealth 651; two-client live party not run
+P5-5.2-06,DEVELOPMENT_ROADMAP Sec 5.2,Defeat conditions and reward distribution,5,dungeon-boss,Contribution floor + loot_boss_bound_warden,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Eligible solo contributor received completion grant
+P5-5.2-07,DEVELOPMENT_ROADMAP Sec 5.2,Replayability and re-entry rules,5,dungeon-boss,Repeatable clear after intro,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Reserved rejoin and later reserved hops started new/same instances successfully
+P5-5.3-01,DEVELOPMENT_ROADMAP Sec 5.3,Reusable event framework,5,events,EventService,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Probe start/resolve for both templates
+P5-5.3-02,DEVELOPMENT_ROADMAP Sec 5.3,One or two regional event types,5,events,event_frontier_muster + event_lock_surge,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Muster spawned raiders; lock surge spawned event boss
+P5-5.3-03,DEVELOPMENT_ROADMAP Sec 5.3,Event announcements start/end state,5,events,EventUpdate banner + compass,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Announce banner began in 20s; raiders spawned after delay
+P5-5.3-04,DEVELOPMENT_ROADMAP Sec 5.3,Participation tracking and anti-AFK validation,5,events,ContributionService + EncounterLogic.eventTier,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Zero-score resolve granted no coins; idle 20s window unit-tested
+P5-5.3-05,DEVELOPMENT_ROADMAP Sec 5.3,Contribution/participation reward rules,5,events,Baseline/milestone/full tiers,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Contributor resolve granted +12 baseline; full tier not live-farmed
+P5-5.3-06,DEVELOPMENT_ROADMAP Sec 5.3,One regional event boss,5,events,boss_lock_surge,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Lock Surge Warden spawned on EventGround
+P5-5.3-07,DEVELOPMENT_ROADMAP Sec 5.3,Predictable event windows/scheduling,5,events,Interval/initial delay scheduler,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,IMPLEMENTED_NOT_VERIFIED,Scheduler coded; natural 25 min window not waited
+P5-5.3-08,DEVELOPMENT_ROADMAP Sec 5.3,Event cooldown and reset behavior,5,events,Resolve despawn + cooldown,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Muster resolve cleared raiders; second event could start
+P5-5.4-01,DEVELOPMENT_ROADMAP Sec 5.4,Guaranteed relevant participation rewards,5,reward-balance,Dungeon completion currency/items/XP,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,VERIFIED_COMPLETE,Solo completion granted 45 currency and iron ingots
+P5-5.4-02,DEVELOPMENT_ROADMAP Sec 5.4,Rare drops with disclosed rules,5,reward-balance,loot tables with pity keys,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,Pity force granted unique_frontier_charm as pending valuable loot
+P5-5.4-03,DEVELOPMENT_ROADMAP Sec 5.4,Eligibility based on meaningful contribution,5,reward-balance,dungeonEligible / eventTier,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Unit floors tested; live AFK dungeon chest not separately walked
+P5-5.4-04,DEVELOPMENT_ROADMAP Sec 5.4,Selected bad-luck protection,5,reward-balance,pityThreshold on boss/event rares,TE-2026-12-22-PHASE5-BLOCKERS,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5-BLOCKERS,VERIFIED_COMPLETE,lootSetPity 7 then lootRoll forced charm and reset pity to 0
+P5-5.4-05,DEVELOPMENT_ROADMAP Sec 5.4,No rewards for passive AFK alone,5,reward-balance,Idle and score floors,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Muster resolve with no contribution left coins unchanged
+P5-5.4-06,DEVELOPMENT_ROADMAP Sec 5.4,Fair solo and group rewards,5,reward-balance,Personal baseline independent of party size,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,PARTIAL,Solo personal grant verified; group comparison not two-client
+P5-5.4-07,DEVELOPMENT_ROADMAP Sec 5.4,Rewards do not invalidate progression curve,5,reward-balance,PHASE5_BALANCE_ASSUMPTIONS playtest numbers,TE-2026-12-22-PHASE5,TEST_EVIDENCE.md#TE-2026-12-22-PHASE5,IMPLEMENTED_NOT_VERIFIED,Provisional numbers; owner lock pending
+
+P6-6.1-01,DEVELOPMENT_ROADMAP Sec 6.1,Party creation and disbanding,6,party,PartyService.Create/Disband + PartyController,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Studio Play Solo create/disband
+P6-6.1-02,DEVELOPMENT_ROADMAP Sec 6.1,Party invitations accept/decline,6,party,PartyService invite expiry/replay + UI,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Self-invite and stale invite rejected; two-client accept/decline not run
+P6-6.1-03,DEVELOPMENT_ROADMAP Sec 6.1,Party member list and status,6,party,PartyUpdate snapshot + member cards,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Solo Play showed leader card and cap 4
+P6-6.1-04,DEVELOPMENT_ROADMAP Sec 6.1,Party leader and transfer,6,party,PartyLogic.nextLeader + TransferLeader,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Unit leader order; solo TransferLeader INVALID_TARGET; two-client transfer not run
+P6-6.1-05,DEVELOPMENT_ROADMAP Sec 6.1,Joining/leaving behavior,6,party,PartyService Leave/Accept/RequestJoin,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Solo leave/disband verified; two-client join not run
+P6-6.1-06,DEVELOPMENT_ROADMAP Sec 6.1,Privacy and invitation settings,6,party,InviteOnly default + SetPrivacy,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Default InviteOnly; invalid privacy rejected; Open accepted
+P6-6.1-07,DEVELOPMENT_ROADMAP Sec 6.1,Ready checks,6,party,PartyService.SetReady + dungeon party ready,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Ready UI present; two-client dungeon ready not run
+P6-6.1-08,DEVELOPMENT_ROADMAP Sec 6.1,Dungeon party entry,6,party,DungeonService party roster ready-check,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Code uses experience party members; two-client entry not run
+P6-6.1-09,DEVELOPMENT_ROADMAP Sec 6.1,Shared objective progress with participation validation,6,party,QuestService._shareParty uses PartyService,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Share now uses experience party; two-client Play not run
+P6-6.1-10,DEVELOPMENT_ROADMAP Sec 6.1,Modest cooperative bonuses,6,party,Config.COOP_BONUS_COMBAT_XP + group achievement,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,IMPLEMENTED_NOT_VERIFIED,[PH] +4 Combat XP when two eligible contributors
+P6-6.1-11,DEVELOPMENT_ROADMAP Sec 6.1,Reconnect handling,6,party,90s disconnect + MemoryStore hop restore,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Hub leftover party not restored after Play restart; reserved hop restore not re-run this pass
+P6-6.2-01,DEVELOPMENT_ROADMAP Sec 6.2,Player profiles and progression display,6,social,SocialService curated inspect card,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Self-inspect returned level/skills; wallet/inventory absent
+P6-6.2-02,DEVELOPMENT_ROADMAP Sec 6.2,Titles and selected achievements,6,social,inspect selectedTitleId + achievements,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Inspect returns title and unlocked achievements; title picker UI not added
+P6-6.2-03,DEVELOPMENT_ROADMAP Sec 6.2,Roblox friends integration,6,social,GetFriendsAsync + JoinFriend,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Studio friends list Ready; cross-server join not proven in Studio
+P6-6.2-04,DEVELOPMENT_ROADMAP Sec 6.2,Player inspection,6,social,SocialAction InspectProfile,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Self-inspect and missing-player unavailable
+P6-6.2-05,DEVELOPMENT_ROADMAP Sec 6.2,Secure direct trading,6,social,,,,MISSING,Owner deferred: Prompt 7 social only
+P6-6.2-06,DEVELOPMENT_ROADMAP Sec 6.2,Marketplace interactions,6,social,,,,MISSING,Owner deferred: Prompt 7 social only
+P6-6.2-07,DEVELOPMENT_ROADMAP Sec 6.2,Leaderboards if in launch scope,6,social,,,,MISSING,Live boards deferred; native tabs need a published experience
+P6-6.2-08,DEVELOPMENT_ROADMAP Sec 6.2,Mute/block controls,6,social,Mute /mute + PromptBlockPlayer,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,PARTIAL,Controls discoverable in Solo UI; live mute/block needs a second player
+P6-6.2-09,DEVELOPMENT_ROADMAP Sec 6.2,Report pathway and moderation process,6,social,Report explains Roblox reporting + SOCIAL_SAFETY_REPORT,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,No in-game free-text report; UI explains Roblox report
+P6-6.2-10,DEVELOPMENT_ROADMAP Sec 6.2,Privacy controls,6,social,settings.profileVisibility Public/Friends/Private,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,SetPrivacy Friends then restored Public
+P6-6.2-11,DEVELOPMENT_ROADMAP Sec 6.2,Use Roblox-supported chat/safety features only,6,social,TextChatService kept; curated signals,TE-2026-12-22-PHASE6,TEST_EVIDENCE.md#TE-2026-12-22-PHASE6,VERIFIED_COMPLETE,Chat CoreGui enabled; unknown signal rejected; presets labelled system
+
+P6-6.3-01,DEVELOPMENT_ROADMAP Sec 6.3,Guilds post-MVP unless owner changes scope,6,post-mvp-social,,,,POST_MVP,
+P6-6.3-02,DEVELOPMENT_ROADMAP Sec 6.3,Player housing post-MVP unless owner changes scope,6,post-mvp-social,,,,POST_MVP,
+P7-7.1-01,DEVELOPMENT_ROADMAP Sec 7.1,Loading screen and loading/error states,7,ui,,,,MISSING,
+P7-7.1-02,DEVELOPMENT_ROADMAP Sec 7.1,Main HUD,7,ui,,,,MISSING,
+P7-7.1-03,DEVELOPMENT_ROADMAP Sec 7.1,Health and combat state display,7,ui,,,,MISSING,
+P7-7.1-04,DEVELOPMENT_ROADMAP Sec 7.1,Currency display,7,ui,,,,MISSING,
+P7-7.1-05,DEVELOPMENT_ROADMAP Sec 7.1,XP and skill progression display,7,ui,,,,MISSING,
+P7-7.1-06,DEVELOPMENT_ROADMAP Sec 7.1,Hotbar/action controls,7,ui,,,,MISSING,
+P7-7.1-07,DEVELOPMENT_ROADMAP Sec 7.1,Inventory UI,7,ui,,,,MISSING,
+P7-7.1-08,DEVELOPMENT_ROADMAP Sec 7.1,Equipment UI,7,ui,,,,MISSING,
+P7-7.1-09,DEVELOPMENT_ROADMAP Sec 7.1,Skill menu,7,ui,,,,MISSING,
+P7-7.1-10,DEVELOPMENT_ROADMAP Sec 7.1,Quest journal and objective tracking,7,ui,,,,MISSING,
+P7-7.1-11,DEVELOPMENT_ROADMAP Sec 7.1,Map/navigation UI,7,ui,,,,MISSING,
+P7-7.1-12,DEVELOPMENT_ROADMAP Sec 7.1,Player profile UI,7,ui,,,,MISSING,
+P7-7.1-13,DEVELOPMENT_ROADMAP Sec 7.1,Settings UI,7,ui,,,,MISSING,
+P7-7.1-14,DEVELOPMENT_ROADMAP Sec 7.1,Notifications and reward feedback,7,ui,,,,MISSING,
+P7-7.1-15,DEVELOPMENT_ROADMAP Sec 7.1,Dialogue UI,7,ui,,,,MISSING,
+P7-7.1-16,DEVELOPMENT_ROADMAP Sec 7.1,Crafting/refining UI,7,ui,,,,MISSING,
+P7-7.1-17,DEVELOPMENT_ROADMAP Sec 7.1,Trading UI,7,ui,,,,MISSING,
+P7-7.1-18,DEVELOPMENT_ROADMAP Sec 7.1,Marketplace UI,7,ui,,,,MISSING,
+P7-7.1-19,DEVELOPMENT_ROADMAP Sec 7.1,Dungeon/event interface and announcements,7,ui,,,,MISSING,
+P7-7.2-01,DEVELOPMENT_ROADMAP Sec 7.2,Consistent item icon style,7,item-presentation,,,,MISSING,
+P7-7.2-02,DEVELOPMENT_ROADMAP Sec 7.2,Rarity colours plus symbols/borders (not colour-only),7,item-presentation,,,,MISSING,
+P7-7.2-03,DEVELOPMENT_ROADMAP Sec 7.2,Readable tooltips and descriptions,7,item-presentation,,,,MISSING,
+P7-7.2-04,DEVELOPMENT_ROADMAP Sec 7.2,Equipment comparison,7,item-presentation,,,,MISSING,
+P7-7.2-05,DEVELOPMENT_ROADMAP Sec 7.2,Reward notifications,7,item-presentation,,,,MISSING,
+P7-7.2-06,DEVELOPMENT_ROADMAP Sec 7.2,Loot presentation and special drop feedback,7,item-presentation,,,,MISSING,
+P7-7.2-07,DEVELOPMENT_ROADMAP Sec 7.2,Upgrade feedback,7,item-presentation,,,,MISSING,
+P7-7.2-08,DEVELOPMENT_ROADMAP Sec 7.2,Collection log presentation,7,item-presentation,,,,MISSING,
+P7-7.3-01,DEVELOPMENT_ROADMAP Sec 7.3,Final logo after world identity established,7,visual-identity,,,,MISSING,
+P7-7.3-02,DEVELOPMENT_ROADMAP Sec 7.3,Consistent colour palette and typography,7,visual-identity,,,,MISSING,
+P7-7.3-03,DEVELOPMENT_ROADMAP Sec 7.3,Shared fantasy design language with regional identities,7,visual-identity,,,,MISSING,
+P7-7.3-04,DEVELOPMENT_ROADMAP Sec 7.3,Finished hub and first-region art pass,7,visual-identity,,,,MISSING,
+P7-7.3-05,DEVELOPMENT_ROADMAP Sec 7.3,Recognizable NPC designs,7,visual-identity,,,,MISSING,
+P7-7.3-06,DEVELOPMENT_ROADMAP Sec 7.3,Distinct enemy silhouettes and families,7,visual-identity,,,,MISSING,
+P7-7.3-07,DEVELOPMENT_ROADMAP Sec 7.3,Weapons armour tools and item icons,7,visual-identity,,,,MISSING,
+P7-7.3-08,DEVELOPMENT_ROADMAP Sec 7.3,Gathering and combat VFX,7,visual-identity,,,,MISSING,
+P7-7.3-09,DEVELOPMENT_ROADMAP Sec 7.3,UI iconography and visual feedback,7,visual-identity,,,,MISSING,
+P7-7.3-10,DEVELOPMENT_ROADMAP Sec 7.3,Consistent lighting and material treatment,7,visual-identity,,,,MISSING,
+P7-7.4-01,DEVELOPMENT_ROADMAP Sec 7.4,Player gathering animations,7,anim-audio,,,,MISSING,
+P7-7.4-02,DEVELOPMENT_ROADMAP Sec 7.4,Core combat animations,7,anim-audio,,,,MISSING,
+P7-7.4-03,DEVELOPMENT_ROADMAP Sec 7.4,Crafting/workstation animations,7,anim-audio,,,,MISSING,
+P7-7.4-04,DEVELOPMENT_ROADMAP Sec 7.4,Enemy movement and attack animations,7,anim-audio,,,,MISSING,
+P7-7.4-05,DEVELOPMENT_ROADMAP Sec 7.4,Boss animations and readable cues,7,anim-audio,,,,MISSING,
+P7-7.4-06,DEVELOPMENT_ROADMAP Sec 7.4,Core VFX timing aligned with gameplay,7,anim-audio,,,,MISSING,
+P7-7.4-07,DEVELOPMENT_ROADMAP Sec 7.4,Hub and regional ambience,7,anim-audio,,,,MISSING,
+P7-7.4-08,DEVELOPMENT_ROADMAP Sec 7.4,Gathering combat crafting and UI SFX,7,anim-audio,,,,MISSING,
+P7-7.4-09,DEVELOPMENT_ROADMAP Sec 7.4,Level-up and reward sounds,7,anim-audio,,,,MISSING,
+P7-7.4-10,DEVELOPMENT_ROADMAP Sec 7.4,Music for hub region and combat,7,anim-audio,,,,MISSING,
+P7-7.4-11,DEVELOPMENT_ROADMAP Sec 7.4,Volume controls and sensible defaults,7,anim-audio,,,,MISSING,
+P7-7.5-01,DEVELOPMENT_ROADMAP Sec 7.5,Readable text sizing and contrast,7,a11y,,,,MISSING,
+P7-7.5-02,DEVELOPMENT_ROADMAP Sec 7.5,Clear interaction prompts,7,a11y,,,,MISSING,
+P7-7.5-03,DEVELOPMENT_ROADMAP Sec 7.5,Rarity not colour-only,7,a11y,,,,MISSING,
+P7-7.5-04,DEVELOPMENT_ROADMAP Sec 7.5,Adjustable music and effects volume,7,a11y,,,,MISSING,
+P7-7.5-05,DEVELOPMENT_ROADMAP Sec 7.5,Camera settings where appropriate,7,a11y,,,,MISSING,
+P7-7.5-06,DEVELOPMENT_ROADMAP Sec 7.5,Responsive UI scaling,7,a11y,,,,MISSING,
+P7-7.5-07,DEVELOPMENT_ROADMAP Sec 7.5,Mobile interaction and combat controls,7,a11y,,,,MISSING,
+P7-7.5-08,DEVELOPMENT_ROADMAP Sec 7.5,Controller navigation and interactions,7,a11y,,,,MISSING,
+P7-7.5-09,DEVELOPMENT_ROADMAP Sec 7.5,Touch targets large enough on mobile,7,a11y,,,,MISSING,
+P7-7.5-10,DEVELOPMENT_ROADMAP Sec 7.5,Localization-ready text separated from code,7,a11y,,,,MISSING,
+P8-8.1-01,DEVELOPMENT_ROADMAP Sec 8.1,Approve primary currency name and rules,8,economy-completion,,,,MISSING,
+P8-8.1-02,DEVELOPMENT_ROADMAP Sec 8.1,Confirm sources and sinks for all currencies,8,economy-completion,,,,MISSING,
+P8-8.1-03,DEVELOPMENT_ROADMAP Sec 8.1,Confirm regional NPC merchant/reference pricing,8,economy-completion,,,,MISSING,
+P8-8.1-04,DEVELOPMENT_ROADMAP Sec 8.1,Global fixed-price marketplace for launch,8,economy-completion,,,,MISSING,
+P8-8.1-05,DEVELOPMENT_ROADMAP Sec 8.1,Partial stacks where designed,8,economy-completion,,,,MISSING,
+P8-8.1-06,DEVELOPMENT_ROADMAP Sec 8.1,Listing fees and transparent transaction fees,8,economy-completion,,,,MISSING,
+P8-8.1-07,DEVELOPMENT_ROADMAP Sec 8.1,Listing state and transaction outcomes clear,8,economy-completion,,,,MISSING,
+P8-8.1-08,DEVELOPMENT_ROADMAP Sec 8.1,Price history/average if in launch scope,8,economy-completion,,,,MISSING,
+P8-8.1-09,DEVELOPMENT_ROADMAP Sec 8.1,Direct trade with double confirmation,8,economy-completion,,,,MISSING,
+P8-8.1-10,DEVELOPMENT_ROADMAP Sec 8.1,Recipient/quantity confirmation and trade-change invalidation,8,economy-completion,,,,MISSING,
+P8-8.1-11,DEVELOPMENT_ROADMAP Sec 8.1,Transaction logs and recovery path,8,economy-completion,,,,MISSING,
+P8-8.1-12,DEVELOPMENT_ROADMAP Sec 8.1,Safeguards against duplication spoofed values replay,8,economy-completion,,,,MISSING,
+P8-8.1-13,DEVELOPMENT_ROADMAP Sec 8.1,Account-bound specialized currencies where required,8,economy-completion,,,,MISSING,
+P8-8.1-14,DEVELOPMENT_ROADMAP Sec 8.1,Buy orders remain post-MVP,8,economy-completion,,,,POST_MVP,
+P8-8.2-01,DEVELOPMENT_ROADMAP Sec 8.2,Curated shop after core gameplay testing,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-02,DEVELOPMENT_ROADMAP Sec 8.2,Earnable cosmetics through play,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-03,DEVELOPMENT_ROADMAP Sec 8.2,Cosmetic outfits,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-04,DEVELOPMENT_ROADMAP Sec 8.2,Weapon appearances,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-05,DEVELOPMENT_ROADMAP Sec 8.2,Emotes,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-06,DEVELOPMENT_ROADMAP Sec 8.2,Titles,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-07,DEVELOPMENT_ROADMAP Sec 8.2,Cosmetic pet items/appearances,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-08,DEVELOPMENT_ROADMAP Sec 8.2,Temporary visual effects/transformations,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-09,DEVELOPMENT_ROADMAP Sec 8.2,Cosmetic presets/loadouts,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-10,DEVELOPMENT_ROADMAP Sec 8.2,Three or four cohesive permanent cosmetic gamepasses if justified,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-11,DEVELOPMENT_ROADMAP Sec 8.2,Recipient-bound cosmetic gifting if included,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-12,DEVELOPMENT_ROADMAP Sec 8.2,Clear product names descriptions prices,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-13,DEVELOPMENT_ROADMAP Sec 8.2,Secure server-side purchase receipt processing,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-14,DEVELOPMENT_ROADMAP Sec 8.2,Idempotent receipt handling and purchase recovery,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-15,DEVELOPMENT_ROADMAP Sec 8.2,Test purchases in correct test environment,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-16,DEVELOPMENT_ROADMAP Sec 8.2,No paid XP/damage/drop-rate/progression boosts,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-17,DEVELOPMENT_ROADMAP Sec 8.2,No paid randomized loot,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.2-18,DEVELOPMENT_ROADMAP Sec 8.2,No misleading urgency or opaque bundles,8,monetization,,,,MISSING,Owner approval required before activating monetization
+P8-8.3-01,DEVELOPMENT_ROADMAP Sec 8.3,First-session completion milestones telemetry,8,analytics,,,,MISSING,
+P8-8.3-02,DEVELOPMENT_ROADMAP Sec 8.3,Tutorial/introduction completion telemetry,8,analytics,,,,MISSING,
+P8-8.3-03,DEVELOPMENT_ROADMAP Sec 8.3,Time/reach to first meaningful reward,8,analytics,,,,MISSING,
+P8-8.3-04,DEVELOPMENT_ROADMAP Sec 8.3,Skill activity and progression distribution,8,analytics,,,,MISSING,
+P8-8.3-05,DEVELOPMENT_ROADMAP Sec 8.3,Quest start/completion/abandonment,8,analytics,,,,MISSING,
+P8-8.3-06,DEVELOPMENT_ROADMAP Sec 8.3,Dungeon/event participation and completion,8,analytics,,,,MISSING,
+P8-8.3-07,DEVELOPMENT_ROADMAP Sec 8.3,Session duration and return rates,8,analytics,,,,MISSING,
+P8-8.3-08,DEVELOPMENT_ROADMAP Sec 8.3,Menu/UI friction metrics,8,analytics,,,,MISSING,
+P8-8.3-09,DEVELOPMENT_ROADMAP Sec 8.3,Marketplace and economy activity,8,analytics,,,,MISSING,
+P8-8.3-10,DEVELOPMENT_ROADMAP Sec 8.3,Purchase outcomes if monetization enabled,8,analytics,,,,MISSING,
+P8-8.3-11,DEVELOPMENT_ROADMAP Sec 8.3,Error rates and critical failures,8,analytics,,,,MISSING,
+P8-8.3-12,DEVELOPMENT_ROADMAP Sec 8.3,Documented analytics review process,8,analytics,,,,MISSING,
+P8-8.4-01,DEVELOPMENT_ROADMAP Sec 8.4,Event scheduling/configuration process,8,live-ops,,,,MISSING,
+P8-8.4-02,DEVELOPMENT_ROADMAP Sec 8.4,Content configuration without risky code for small adjustments,8,live-ops,,,,MISSING,
+P8-8.4-03,DEVELOPMENT_ROADMAP Sec 8.4,Update and deployment procedure,8,live-ops,,,,MISSING,
+P8-8.4-04,DEVELOPMENT_ROADMAP Sec 8.4,Server/error monitoring,8,live-ops,,,,MISSING,
+P8-8.4-05,DEVELOPMENT_ROADMAP Sec 8.4,Bug-report process,8,live-ops,,,,MISSING,
+P8-8.4-06,DEVELOPMENT_ROADMAP Sec 8.4,Player feedback process,8,live-ops,,,,MISSING,
+P8-8.4-07,DEVELOPMENT_ROADMAP Sec 8.4,Community moderation procedure,8,live-ops,,,,MISSING,
+P8-8.4-08,DEVELOPMENT_ROADMAP Sec 8.4,Update announcement process,8,live-ops,,,,MISSING,
+P8-8.4-09,DEVELOPMENT_ROADMAP Sec 8.4,Rollback procedure,8,live-ops,,,,MISSING,
+P8-8.4-10,DEVELOPMENT_ROADMAP Sec 8.4,Incident response for data/economy/security,8,live-ops,,,,MISSING,
+P8-8.4-11,DEVELOPMENT_ROADMAP Sec 8.4,Restricted staff/developer permissions,8,live-ops,,,,MISSING,
+P9-9.1-01,DEVELOPMENT_ROADMAP Sec 9.1,Functional playthrough of all five skill loops,9,qa,,,,MISSING,
+P9-9.1-02,DEVELOPMENT_ROADMAP Sec 9.1,Combat encounter suite,9,qa,,,,MISSING,
+P9-9.1-03,DEVELOPMENT_ROADMAP Sec 9.1,Quest suite,9,qa,,,,MISSING,
+P9-9.1-04,DEVELOPMENT_ROADMAP Sec 9.1,Dungeon and boss suite,9,qa,,,,MISSING,
+P9-9.1-05,DEVELOPMENT_ROADMAP Sec 9.1,Event suite,9,qa,,,,MISSING,
+P9-9.1-06,DEVELOPMENT_ROADMAP Sec 9.1,Inventory equipment crafting economy suite,9,qa,,,,MISSING,
+P9-9.1-07,DEVELOPMENT_ROADMAP Sec 9.1,Party trade marketplace suite,9,qa,,,,MISSING,
+P9-9.1-08,DEVELOPMENT_ROADMAP Sec 9.1,Save/rejoin suite,9,qa,,,,MISSING,
+P9-9.1-09,DEVELOPMENT_ROADMAP Sec 9.1,Failure and invalid-input suite,9,qa,,,,MISSING,
+P9-9.1-10,DEVELOPMENT_ROADMAP Sec 9.1,Security/exploit attempt suite (authorized),9,qa,,,,MISSING,
+P9-9.1-11,DEVELOPMENT_ROADMAP Sec 9.1,Performance suite PC/mobile/controller,9,qa,,,,MISSING,
+P9-9.1-12,DEVELOPMENT_ROADMAP Sec 9.1,Accessibility and readability suite,9,qa,,,,MISSING,
+P9-9.2-01,DEVELOPMENT_ROADMAP Sec 9.2,Closed playtest with unfamiliar players,9,playtest,,,,MISSING,
+P9-9.2-02,DEVELOPMENT_ROADMAP Sec 9.2,Feedback triage into tasks,9,playtest,,,,MISSING,
+P9-9.2-03,DEVELOPMENT_ROADMAP Sec 9.2,Critical bugs fixed or accepted with mitigation,9,playtest,,,,MISSING,
+P9-9.2-04,DEVELOPMENT_ROADMAP Sec 9.2,Onboarding clarity validated,9,playtest,,,,MISSING,
+P9-9.2-05,DEVELOPMENT_ROADMAP Sec 9.2,Economy and progression feel validated,9,playtest,,,,MISSING,
+P9-9.2-06,DEVELOPMENT_ROADMAP Sec 9.2,No known critical data-loss paths,9,playtest,,,,MISSING,
+P9-9.3-01,DEVELOPMENT_ROADMAP Sec 9.3,Store page assets and copy prepared,9,publicity,,,,MISSING,
+P9-9.3-02,DEVELOPMENT_ROADMAP Sec 9.3,Experience icon and thumbnails accurate,9,publicity,,,,MISSING,
+P9-9.3-03,DEVELOPMENT_ROADMAP Sec 9.3,Short trailer/screenshots from real gameplay,9,publicity,,,,MISSING,
+P9-9.3-04,DEVELOPMENT_ROADMAP Sec 9.3,Community rules and support pathway,9,publicity,,,,MISSING,
+P9-9.3-05,DEVELOPMENT_ROADMAP Sec 9.3,Launch announcement plan,9,publicity,,,,MISSING,
+P9-9.3-06,DEVELOPMENT_ROADMAP Sec 9.3,No promises of unfinished features,9,publicity,,,,MISSING,
+P9-9.4-01,DEVELOPMENT_ROADMAP Sec 9.4,Production place/environment configured separately,9,launch-ops,,,,MISSING,
+P9-9.4-02,DEVELOPMENT_ROADMAP Sec 9.4,Production DataStores isolated from development,9,launch-ops,,,,MISSING,
+P9-9.4-03,DEVELOPMENT_ROADMAP Sec 9.4,Permissions and publish rights confirmed,9,launch-ops,,,,MISSING,
+P9-9.4-04,DEVELOPMENT_ROADMAP Sec 9.4,Monetization products inactive until approved,9,launch-ops,,,,MISSING,
+P9-9.4-05,DEVELOPMENT_ROADMAP Sec 9.4,Rollback plan documented,9,launch-ops,,,,MISSING,
+P9-9.4-06,DEVELOPMENT_ROADMAP Sec 9.4,Launch checklist completed and owner-approved,9,launch-ops,,,,MISSING,
+PPOST_MVP-POST-MVP-01,DEVELOPMENT_ROADMAP Sec POST-MVP,No Roblox private servers in planned feature set,POST_MVP,scope,,,,POST_MVP,Decision #257 supersedes #217
+PPOST_MVP-POST-MVP-02,DEVELOPMENT_ROADMAP Sec POST-MVP,Guilds out of MVP,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-03,DEVELOPMENT_ROADMAP Sec POST-MVP,Housing out of MVP,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-04,DEVELOPMENT_ROADMAP Sec POST-MVP,Extra regions beyond hub+first region out of MVP,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-05,DEVELOPMENT_ROADMAP Sec POST-MVP,Extra skills beyond five launch skills out of MVP,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-06,DEVELOPMENT_ROADMAP Sec POST-MVP,Buy orders out of MVP,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-07,DEVELOPMENT_ROADMAP Sec POST-MVP,No paid gameplay boosts / XP / damage / drop-rate advantages,POST_MVP,scope,,,,POST_MVP,Decisions #272/#274 supersede #266
+PPOST_MVP-POST-MVP-08,DEVELOPMENT_ROADMAP Sec POST-MVP,No paid randomized rewards,POST_MVP,scope,,,,POST_MVP,
+PPOST_MVP-POST-MVP-09,DEVELOPMENT_ROADMAP Sec POST-MVP,No additional premium currency or MVP subscription,POST_MVP,scope,,,,POST_MVP,
+ASSET-001,PROMPT PACK Part II,Town entry arch/gate and sign,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-ENTRY-ARCH
+ASSET-002,PROMPT PACK Part II,Central plaza landmark fountain or magical beacon,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-PLAZA-LANDMARK
+ASSET-003,PROMPT PACK Part II,Notice board,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-NOTICE-BOARD
+ASSET-004,PROMPT PACK Part II,Main road,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-MAIN-ROAD
+ASSET-005,PROMPT PACK Part II,Secondary lanes,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SECONDARY-LANES
+ASSET-006,PROMPT PACK Part II,Stairs/ramps,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-STAIRS-RAMPS
+ASSET-007,PROMPT PACK Part II,Safe spawn area,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SAFE-SPAWN
+ASSET-008,PROMPT PACK Part II,Building shells,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-BUILDING-SHELLS
+ASSET-009,PROMPT PACK Part II,Modular wall/roof/door/window kit,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-MODULAR-WALL-KIT
+ASSET-010,PROMPT PACK Part II,Inn/rest area exterior,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-INN-EXTERIOR
+ASSET-011,PROMPT PACK Part II,Inn/rest area interior,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-INN-INTERIOR
+ASSET-012,PROMPT PACK Part II,Blacksmith exterior,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-BLACKSMITH-EXTERIOR
+ASSET-013,PROMPT PACK Part II,Forge interior,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-FORGE-INTERIOR
+ASSET-014,PROMPT PACK Part II,Anvil,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-ANVIL
+ASSET-015,PROMPT PACK Part II,Furnace,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-FURNACE
+ASSET-016,PROMPT PACK Part II,Bellows,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-BELLOWS
+ASSET-017,PROMPT PACK Part II,Tool racks,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-TOOL-RACKS
+ASSET-018,PROMPT PACK Part II,General merchant stall/shop,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-MERCHANT-STALL
+ASSET-019,PROMPT PACK Part II,Merchant shop interior,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-MERCHANT-INTERIOR
+ASSET-020,PROMPT PACK Part II,Display counters/shelves/signage,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-DISPLAY-COUNTERS
+ASSET-021,PROMPT PACK Part II,Fishing access/waterfront,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-FISHING-WATERFRONT
+ASSET-022,PROMPT PACK Part II,Bank/storage building or kiosk,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-BANK-KIOSK
+ASSET-023,PROMPT PACK Part II,Marketplace access kiosk/board,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-MARKETPLACE-KIOSK
+ASSET-024,PROMPT PACK Part II,Quest/contract board,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-QUEST-BOARD
+ASSET-025,PROMPT PACK Part II,Training area/target dummies,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-TRAINING-AREA
+ASSET-026,PROMPT PACK Part II,Skill station props,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SKILL-STATIONS
+ASSET-027,PROMPT PACK Part II,Party/social gathering area,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-PARTY-AREA
+ASSET-028,PROMPT PACK Part II,NPC homes/workstations,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-NPC-HOMES
+ASSET-029,PROMPT PACK Part II,Lanterns,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-LANTERNS
+ASSET-030,PROMPT PACK Part II,Banners/flags,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-BANNERS
+ASSET-031,PROMPT PACK Part II,Crates/barrels,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-CRATES
+ASSET-032,PROMPT PACK Part II,Carts,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-CARTS
+ASSET-033,PROMPT PACK Part II,Benches/planters,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-BENCHES
+ASSET-034,PROMPT PACK Part II,Fences/bridges,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-FENCES
+ASSET-035,PROMPT PACK Part II,Lamps/signs/clutter props,3,asset-sourcing,,,,MISSING,World/HubProps; see ASSET_SOURCING_REGISTER.csv#HUB-PROP-LAMPS-SIGNS
+ASSET-036,PROMPT PACK Part II,Hub ambient NPC paths/idle spots,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-AMBIENT-NPC-PATHS
+ASSET-037,PROMPT PACK Part II,Hub background skyline and distant mountains,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SKYLINE
+ASSET-038,PROMPT PACK Part II,Spawn VFX,3,asset-sourcing,,,,MISSING,VFX/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SPAWN-VFX
+ASSET-039,PROMPT PACK Part II,Safe-zone marker,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-SAFEZONE-MARKER
+ASSET-040,PROMPT PACK Part II,Travel portal/gate,3,asset-sourcing,,,,MISSING,World/Hub; see ASSET_SOURCING_REGISTER.csv#HUB-TRAVEL-PORTAL
+ASSET-041,PROMPT PACK Part II,Subarea 1 — Dominant landmark silhouette,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-LANDMARK
+ASSET-042,PROMPT PACK Part II,Subarea 1 — Subarea entrance/transition landmark,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-ENTRANCE
+ASSET-043,PROMPT PACK Part II,Subarea 1 — Main path,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-MAIN-PATH
+ASSET-044,PROMPT PACK Part II,Subarea 1 — Loop/branch A,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-LOOP-A
+ASSET-045,PROMPT PACK Part II,Subarea 1 — Loop/branch B,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-LOOP-B
+ASSET-046,PROMPT PACK Part II,Subarea 1 — Shortcut or traversal unlock,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-SHORTCUT
+ASSET-047,PROMPT PACK Part II,Subarea 1 — Resource district,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-RESOURCE-DISTRICT
+ASSET-048,PROMPT PACK Part II,Subarea 1 — Enemy encounter space/camp/patrol,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-ENEMY-SPACE
+ASSET-049,PROMPT PACK Part II,Subarea 1 — Exploration collectible/lore landmark,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-LORE-LANDMARK
+ASSET-050,PROMPT PACK Part II,Subarea 1 — Secret/hidden location,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-SECRET
+ASSET-051,PROMPT PACK Part II,Subarea 1 — Environmental storytelling vignette,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-VIGNETTE
+ASSET-052,PROMPT PACK Part II,Subarea 1 — Palette/material/foliage set,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-PALETTE
+ASSET-053,PROMPT PACK Part II,Subarea 1 — Local ambient audio bed,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-AMBIENCE
+ASSET-054,PROMPT PACK Part II,Subarea 1 — Navigation signage/landmarks,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-SIGNAGE
+ASSET-055,PROMPT PACK Part II,Subarea 1 — Out-of-bounds boundary treatment,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-BOUNDS
+ASSET-056,PROMPT PACK Part II,Subarea 1 — Day/night lighting response,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-DAYNIGHT
+ASSET-057,PROMPT PACK Part II,Subarea 1 — Performance and mobile readability pass,3,asset-sourcing,,,,MISSING,World/Subarea1; see ASSET_SOURCING_REGISTER.csv#SUB1-PERF-PASS
+ASSET-058,PROMPT PACK Part II,Subarea 2 — Dominant landmark silhouette,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-LANDMARK
+ASSET-059,PROMPT PACK Part II,Subarea 2 — Subarea entrance/transition landmark,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-ENTRANCE
+ASSET-060,PROMPT PACK Part II,Subarea 2 — Main path,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-MAIN-PATH
+ASSET-061,PROMPT PACK Part II,Subarea 2 — Loop/branch A,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-LOOP-A
+ASSET-062,PROMPT PACK Part II,Subarea 2 — Loop/branch B,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-LOOP-B
+ASSET-063,PROMPT PACK Part II,Subarea 2 — Shortcut or traversal unlock,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-SHORTCUT
+ASSET-064,PROMPT PACK Part II,Subarea 2 — Resource district,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-RESOURCE-DISTRICT
+ASSET-065,PROMPT PACK Part II,Subarea 2 — Enemy encounter space/camp/patrol,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-ENEMY-SPACE
+ASSET-066,PROMPT PACK Part II,Subarea 2 — Exploration collectible/lore landmark,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-LORE-LANDMARK
+ASSET-067,PROMPT PACK Part II,Subarea 2 — Secret/hidden location,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-SECRET
+ASSET-068,PROMPT PACK Part II,Subarea 2 — Environmental storytelling vignette,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-VIGNETTE
+ASSET-069,PROMPT PACK Part II,Subarea 2 — Palette/material/foliage set,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-PALETTE
+ASSET-070,PROMPT PACK Part II,Subarea 2 — Local ambient audio bed,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-AMBIENCE
+ASSET-071,PROMPT PACK Part II,Subarea 2 — Navigation signage/landmarks,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-SIGNAGE
+ASSET-072,PROMPT PACK Part II,Subarea 2 — Out-of-bounds boundary treatment,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-BOUNDS
+ASSET-073,PROMPT PACK Part II,Subarea 2 — Day/night lighting response,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-DAYNIGHT
+ASSET-074,PROMPT PACK Part II,Subarea 2 — Performance and mobile readability pass,3,asset-sourcing,,,,MISSING,World/Subarea2; see ASSET_SOURCING_REGISTER.csv#SUB2-PERF-PASS
+ASSET-075,PROMPT PACK Part II,Subarea 3 — Dominant landmark silhouette,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-LANDMARK
+ASSET-076,PROMPT PACK Part II,Subarea 3 — Subarea entrance/transition landmark,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-ENTRANCE
+ASSET-077,PROMPT PACK Part II,Subarea 3 — Main path,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-MAIN-PATH
+ASSET-078,PROMPT PACK Part II,Subarea 3 — Loop/branch A,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-LOOP-A
+ASSET-079,PROMPT PACK Part II,Subarea 3 — Loop/branch B,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-LOOP-B
+ASSET-080,PROMPT PACK Part II,Subarea 3 — Shortcut or traversal unlock,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-SHORTCUT
+ASSET-081,PROMPT PACK Part II,Subarea 3 — Resource district,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-RESOURCE-DISTRICT
+ASSET-082,PROMPT PACK Part II,Subarea 3 — Enemy encounter space/camp/patrol,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-ENEMY-SPACE
+ASSET-083,PROMPT PACK Part II,Subarea 3 — Exploration collectible/lore landmark,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-LORE-LANDMARK
+ASSET-084,PROMPT PACK Part II,Subarea 3 — Secret/hidden location,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-SECRET
+ASSET-085,PROMPT PACK Part II,Subarea 3 — Environmental storytelling vignette,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-VIGNETTE
+ASSET-086,PROMPT PACK Part II,Subarea 3 — Palette/material/foliage set,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-PALETTE
+ASSET-087,PROMPT PACK Part II,Subarea 3 — Local ambient audio bed,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-AMBIENCE
+ASSET-088,PROMPT PACK Part II,Subarea 3 — Navigation signage/landmarks,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-SIGNAGE
+ASSET-089,PROMPT PACK Part II,Subarea 3 — Out-of-bounds boundary treatment,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-BOUNDS
+ASSET-090,PROMPT PACK Part II,Subarea 3 — Day/night lighting response,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-DAYNIGHT
+ASSET-091,PROMPT PACK Part II,Subarea 3 — Performance and mobile readability pass,3,asset-sourcing,,,,MISSING,World/Subarea3; see ASSET_SOURCING_REGISTER.csv#SUB3-PERF-PASS
+ASSET-092,PROMPT PACK Part II,Subarea 4 — Dominant landmark silhouette,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-LANDMARK
+ASSET-093,PROMPT PACK Part II,Subarea 4 — Subarea entrance/transition landmark,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-ENTRANCE
+ASSET-094,PROMPT PACK Part II,Subarea 4 — Main path,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-MAIN-PATH
+ASSET-095,PROMPT PACK Part II,Subarea 4 — Loop/branch A,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-LOOP-A
+ASSET-096,PROMPT PACK Part II,Subarea 4 — Loop/branch B,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-LOOP-B
+ASSET-097,PROMPT PACK Part II,Subarea 4 — Shortcut or traversal unlock,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-SHORTCUT
+ASSET-098,PROMPT PACK Part II,Subarea 4 — Resource district,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-RESOURCE-DISTRICT
+ASSET-099,PROMPT PACK Part II,Subarea 4 — Enemy encounter space/camp/patrol,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-ENEMY-SPACE
+ASSET-100,PROMPT PACK Part II,Subarea 4 — Exploration collectible/lore landmark,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-LORE-LANDMARK
+ASSET-101,PROMPT PACK Part II,Subarea 4 — Secret/hidden location,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-SECRET
+ASSET-102,PROMPT PACK Part II,Subarea 4 — Environmental storytelling vignette,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-VIGNETTE
+ASSET-103,PROMPT PACK Part II,Subarea 4 — Palette/material/foliage set,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-PALETTE
+ASSET-104,PROMPT PACK Part II,Subarea 4 — Local ambient audio bed,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-AMBIENCE
+ASSET-105,PROMPT PACK Part II,Subarea 4 — Navigation signage/landmarks,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-SIGNAGE
+ASSET-106,PROMPT PACK Part II,Subarea 4 — Out-of-bounds boundary treatment,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-BOUNDS
+ASSET-107,PROMPT PACK Part II,Subarea 4 — Day/night lighting response,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-DAYNIGHT
+ASSET-108,PROMPT PACK Part II,Subarea 4 — Performance and mobile readability pass,3,asset-sourcing,,,,MISSING,World/Subarea4; see ASSET_SOURCING_REGISTER.csv#SUB4-PERF-PASS
+ASSET-109,PROMPT PACK Part II,Outpost exterior structure and signage,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-EXTERIOR
+ASSET-110,PROMPT PACK Part II,Outpost safe-zone visual boundary,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-SAFEZONE
+ASSET-111,PROMPT PACK Part II,Outpost NPC/service point(s),3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-NPC
+ASSET-112,PROMPT PACK Part II,Outpost restock/quest/contract if approved,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-SERVICES
+ASSET-113,PROMPT PACK Part II,Outpost storage/merchant if explicitly in design,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-STORAGE
+ASSET-114,PROMPT PACK Part II,Outpost spawn/respawn/checkpoint marker,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-SPAWN
+ASSET-115,PROMPT PACK Part II,Outpost ambient props lighting local audio,3,asset-sourcing,,,,MISSING,World/Outpost; see ASSET_SOURCING_REGISTER.csv#OUTPOST-PROPS
+ASSET-116,PROMPT PACK Part II,Modular floor pieces,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-FLOOR
+ASSET-117,PROMPT PACK Part II,Modular wall pieces,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-WALL
+ASSET-118,PROMPT PACK Part II,Modular corner pieces,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-CORNER
+ASSET-119,PROMPT PACK Part II,Modular pillar/arch,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PILLAR
+ASSET-120,PROMPT PACK Part II,Modular stairs/ramp/platform,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-STAIRS
+ASSET-121,PROMPT PACK Part II,Modular bridge/rail/fence,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-BRIDGE
+ASSET-122,PROMPT PACK Part II,Modular roof/trim,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-ROOF
+ASSET-123,PROMPT PACK Part II,Modular door/window,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-DOOR-WINDOW
+ASSET-124,PROMPT PACK Part II,Modular beam/support,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-BEAM
+ASSET-125,PROMPT PACK Part II,Rock/cliff formations,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-ROCK-CLIFF
+ASSET-126,PROMPT PACK Part II,Ground/terrain materials,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-TERRAIN-MAT
+ASSET-127,PROMPT PACK Part II,Path pieces,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PATH
+ASSET-128,PROMPT PACK Part II,Rubble/roots,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-RUBBLE
+ASSET-129,PROMPT PACK Part II,Grass/shrubs/flowers,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-FOLIAGE-GRASS
+ASSET-130,PROMPT PACK Part II,Trees/stumps/fallen logs,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-TREES
+ASSET-131,PROMPT PACK Part II,Mushrooms/vines,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-MUSHROOMS-VINES
+ASSET-132,PROMPT PACK Part II,Water edges/shallow water/waterfalls,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-WATER
+ASSET-133,PROMPT PACK Part II,Cave pieces/crystals,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-CAVE
+ASSET-134,PROMPT PACK Part II,Ore deposit props,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-ORE-DEPOSITS
+ASSET-135,PROMPT PACK Part II,Fishing spot props,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-FISHING-SPOT
+ASSET-136,PROMPT PACK Part II,Common crates/barrels/sacks/baskets,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PROP-CRATES
+ASSET-137,PROMPT PACK Part II,Common tools/signs/torches/lanterns,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PROP-TOOLS
+ASSET-138,PROMPT PACK Part II,Chains/ropes/carts,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PROP-CHAINS
+ASSET-139,PROMPT PACK Part II,Campfires/tents/tables/chairs,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PROP-CAMP
+ASSET-140,PROMPT PACK Part II,Books/scrolls/jars/bottles/clutter,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-PROP-CLUTTER
+ASSET-141,PROMPT PACK Part II,Lighting fixtures/particles/decals,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-LIGHTING
+ASSET-142,PROMPT PACK Part II,Ambient emitters and sound emitters,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-EMITTERS
+ASSET-143,PROMPT PACK Part II,Collision proxies / interaction anchors / nav markers,3,asset-sourcing,,,,MISSING,World/SharedKit; see ASSET_SOURCING_REGISTER.csv#KIT-COLLISION-PROXIES
+ASSET-144,PROMPT PACK Part II,R15-compatible default movement baseline,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-R15-BASELINE
+ASSET-145,PROMPT PACK Part II,Starter adventurer outfit/accessory,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-STARTER-OUTFIT
+ASSET-146,PROMPT PACK Part II,Weapon/tool grip attachments,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-WEAPON-GRIPS
+ASSET-147,PROMPT PACK Part II,Two active weapon display states,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-DUAL-WEAPON-DISPLAY
+ASSET-148,PROMPT PACK Part II,Equipment attachment points (helmet/chest/legs/boots/accessories),2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-EQ-ATTACH-POINTS
+ASSET-149,PROMPT PACK Part II,Cosmetic companion attachment/follow offset,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-PET-OFFSET
+ASSET-150,PROMPT PACK Part II,Character nameplate/health/status display rules,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-NAMEPLATE
+ASSET-151,PROMPT PACK Part II,Appearance preview mannequin/viewport,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-PREVIEW-MANNEQUIN
+ASSET-152,PROMPT PACK Part II,Optional transmog preview rig,2-7,asset-sourcing,,,,MISSING,Character/Player; see ASSET_SOURCING_REGISTER.csv#PLAYER-TRANSMOG-RIG
+ASSET-153,PROMPT PACK Part II,Reusable NPC base rig and style guide,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-BASE-RIG
+ASSET-154,PROMPT PACK Part II,Per-named-NPC unique silhouette/accessory/colour cue,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-UNIQUE-SILHOUETTE
+ASSET-155,PROMPT PACK Part II,Per-named-NPC face/appearance and outfit kit,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-FACE-OUTFIT
+ASSET-156,PROMPT PACK Part II,NPC idle/talk/gesture/service animations,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-IDLE-TALK-GESTURE
+ASSET-157,PROMPT PACK Part II,NPC nameplate and role indicator,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-NAMEPLATE-ROLE
+ASSET-158,PROMPT PACK Part II,NPC interaction anchor / dialogue camera framing,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-INTERACT-ANCHOR
+ASSET-159,PROMPT PACK Part II,NPC collision pathing idle location,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-COLLISION-PATH
+ASSET-160,PROMPT PACK Part II,Dialogue portrait/icon if used,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-PORTRAIT
+ASSET-161,PROMPT PACK Part II,Service-specific props,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-SERVICE-PROP
+ASSET-162,PROMPT PACK Part II,Ambient NPC generic variants,4,asset-sourcing,,,,MISSING,Character/NPC; see ASSET_SOURCING_REGISTER.csv#NPC-AMBIENT-VARIANTS
+ASSET-163,PROMPT PACK Part II,Enemy base rig/mesh/model (per family),2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-BASE-RIG
+ASSET-164,PROMPT PACK Part II,Enemy readable silhouette,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-SILHOUETTE
+ASSET-165,PROMPT PACK Part II,Enemy idle/locomotion/alert/attack/hit/defeat anim set,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-ANIM-SET
+ASSET-166,PROMPT PACK Part II,Enemy health bar/elite marker/status,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-HEALTHBAR
+ASSET-167,PROMPT PACK Part II,Enemy weapon/held prop attachments,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-WEAPON-ATTACH
+ASSET-168,PROMPT PACK Part II,Enemy VFX hooks for telegraphs/attacks,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-VFX-HOOKS
+ASSET-169,PROMPT PACK Part II,Enemy footstep/attack/hit/defeat audio hooks,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-AUDIO-HOOKS
+ASSET-170,PROMPT PACK Part II,Enemy hitbox and navigation validation,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-HITBOX-NAV
+ASSET-171,PROMPT PACK Part II,Optional enemy visual variant,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#ENEMY-VARIANT
+ASSET-172,PROMPT PACK Part II,Boss phase transition/signature/vulnerability/defeat presentation,2-5,asset-sourcing,,,,MISSING,Character/Enemy; see ASSET_SOURCING_REGISTER.csv#BOSS-PHASE-PRESENTATION
+ASSET-173,PROMPT PACK Part II,Weapon family icons with clear silhouettes,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-WEAPON-FAMILIES
+ASSET-174,PROMPT PACK Part II,Armour set silhouettes helmet/chest/legs/boots,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-ARMOUR-SETS
+ASSET-175,PROMPT PACK Part II,Accessory icons,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-ACCESSORIES
+ASSET-176,PROMPT PACK Part II,Pickaxe/axe/fishing rod/smithing tool icons,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-TOOLS
+ASSET-177,PROMPT PACK Part II,Consumable and material icons,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-CONSUMABLES
+ASSET-178,PROMPT PACK Part II,Ore/wood/fish/ingot icons,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-ORE-WOOD-FISH-INGOT
+ASSET-179,PROMPT PACK Part II,Quest/collectible/artifact/journal/key/boss token icons,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-QUEST-SPECIAL
+ASSET-180,PROMPT PACK Part II,Six rarity treatments symbol/border/colour,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-RARITY-TREATMENTS
+ASSET-181,PROMPT PACK Part II,Named unique item icon frame,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#ICON-UNIQUE-FRAME
+ASSET-182,PROMPT PACK Part II,Inventory slot backgrounds equipped/locked/favourite markers,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#UI-INV-SLOT-BG
+ASSET-183,PROMPT PACK Part II,3D preview mannequin or item viewport,1-7,asset-sourcing,,,,MISSING,UI/ItemIcons; see ASSET_SOURCING_REGISTER.csv#UI-ITEM-VIEWPORT
+ASSET-184,PROMPT PACK Part II,Shared colour tokens dark slate/gold/teal,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-COLOR-TOKENS
+ASSET-185,PROMPT PACK Part II,Typography scale and text styles,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-TYPOGRAPHY
+ASSET-186,PROMPT PACK Part II,Spacing radius borders shadows interaction states,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-SPACING-STATES
+ASSET-187,PROMPT PACK Part II,UI icon family consistent style,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-ICON-FAMILY
+ASSET-188,PROMPT PACK Part II,Panel/modal/tooltip/tab components,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-COMP-PANEL
+ASSET-189,PROMPT PACK Part II,Button/segmented/slider/toggle/checkbox/dropdown,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-COMP-CONTROLS
+ASSET-190,PROMPT PACK Part II,Scroll list/grid/badge/progress/notification,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-COMP-LISTS
+ASSET-191,PROMPT PACK Part II,Empty/loading/error/confirmation dialog components,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-COMP-STATES
+ASSET-192,PROMPT PACK Part II,UI sound family,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-SOUND-FAMILY
+ASSET-193,PROMPT PACK Part II,Short UI transition animations,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-TRANSITIONS
+ASSET-194,PROMPT PACK Part II,Safe-area layout rules and responsive constraints,7,asset-sourcing,,,,MISSING,UI/System; see ASSET_SOURCING_REGISTER.csv#UI-SAFE-AREA
+ASSET-195,PROMPT PACK Part II,Loading/connecting/reconnecting screen,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-LOADING
+ASSET-196,PROMPT PACK Part II,First-time onboarding prompts and tutorial objective,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-ONBOARDING
+ASSET-197,PROMPT PACK Part II,Main HUD health/resources/currency/XP/activity/objective,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-HUD
+ASSET-198,PROMPT PACK Part II,Skill XP/level-up notification,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-SKILL-NOTIF
+ASSET-199,PROMPT PACK Part II,Interaction prompt hold progress unavailable reason,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-INTERACT-PROMPT
+ASSET-200,PROMPT PACK Part II,Inventory screen,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-INVENTORY
+ASSET-201,PROMPT PACK Part II,Equipment/loadout screen,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-EQUIPMENT
+ASSET-202,PROMPT PACK Part II,Skills screen five skills milestones specializations,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-SKILLS
+ASSET-203,PROMPT PACK Part II,Combat hotbar/action UI cooldown feedback,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-COMBAT-HOTBAR
+ASSET-204,PROMPT PACK Part II,Quest journal,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-QUEST-JOURNAL
+ASSET-205,PROMPT PACK Part II,Pinned objective tracker,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-OBJECTIVE-TRACKER
+ASSET-206,PROMPT PACK Part II,Dialogue panel with bounded choices,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-DIALOGUE
+ASSET-207,PROMPT PACK Part II,Map/minimap/compass,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-MAP
+ASSET-208,PROMPT PACK Part II,Crafting/refining screen,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-CRAFTING
+ASSET-209,PROMPT PACK Part II,Merchant/shop screen,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-MERCHANT
+ASSET-210,PROMPT PACK Part II,Bank/storage screen if included,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-BANK
+ASSET-211,PROMPT PACK Part II,Marketplace screens,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-MARKETPLACE
+ASSET-212,PROMPT PACK Part II,Direct trade screens,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-TRADE
+ASSET-213,PROMPT PACK Part II,Party panel invite privacy ready check,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-PARTY
+ASSET-214,PROMPT PACK Part II,Group finder only if approved,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-GROUP-FINDER
+ASSET-215,PROMPT PACK Part II,Player profile and privacy controls,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-PROFILE
+ASSET-216,PROMPT PACK Part II,Collections/achievement/title display,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-COLLECTIONS
+ASSET-217,PROMPT PACK Part II,Cosmetic wardrobe/pet/emote preview,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-COSMETICS
+ASSET-218,PROMPT PACK Part II,Settings audio/graphics/UI scale/reduced motion/camera,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-SETTINGS
+ASSET-219,PROMPT PACK Part II,Social interaction wheel emotes signals,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-SOCIAL-WHEEL
+ASSET-220,PROMPT PACK Part II,Notifications event boss dungeon results,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-NOTIFICATIONS
+ASSET-221,PROMPT PACK Part II,Report/mute/block UI,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-REPORT
+ASSET-222,PROMPT PACK Part II,In-game news/update panel,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-NEWS
+ASSET-223,PROMPT PACK Part II,Error/retry/offline states for network screens,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-NETWORK-ERRORS
+ASSET-224,PROMPT PACK Part II,Purchase preview/confirmation/receipt if cosmetics enabled,7,asset-sourcing,,,,MISSING,UI/Screens; see ASSET_SOURCING_REGISTER.csv#UI-SCR-PURCHASE
+ASSET-225,PROMPT PACK Part II,Player idle / alternate idle,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-PLAYER-IDLE
+ASSET-226,PROMPT PACK Part II,Player walk/run,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-PLAYER-WALK-RUN
+ASSET-227,PROMPT PACK Part II,Player jump/fall/land,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-PLAYER-JUMP-FALL-LAND
+ASSET-228,PROMPT PACK Part II,Player climb/swim if used,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-PLAYER-CLIMB-SWIM
+ASSET-229,PROMPT PACK Part II,Tool idle/hold pickaxe/axe/rod/smithing,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-TOOL-HOLD
+ASSET-230,PROMPT PACK Part II,Weapon idle per weapon family,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-WEAPON-IDLE
+ASSET-231,PROMPT PACK Part II,Equip/unequip and weapon swap,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-EQUIP-SWAP
+ASSET-232,PROMPT PACK Part II,Emote/quick social gestures,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-EMOTES
+ASSET-233,PROMPT PACK Part II,Mining wind-up/strike/recovery,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-MINING
+ASSET-234,PROMPT PACK Part II,Woodcutting wind-up/chop/recovery,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-WOODCUTTING
+ASSET-235,PROMPT PACK Part II,Fishing cast/wait/bite/reel/fail,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-FISHING
+ASSET-236,PROMPT PACK Part II,Smithing hammering/refining/craft complete,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-SMITHING
+ASSET-237,PROMPT PACK Part II,Collect/pickup and chest open,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-COLLECT-CHEST
+ASSET-238,PROMPT PACK Part II,NPC service/talk gestures,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-NPC-SERVICE
+ASSET-239,PROMPT PACK Part II,Weapon-family basic attacks/combos,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-COMBAT-BASIC
+ASSET-240,PROMPT PACK Part II,Heavy/charged attack if in design,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-COMBAT-HEAVY
+ASSET-241,PROMPT PACK Part II,Block/guard/dodge/roll if in design,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-COMBAT-DEFENSE
+ASSET-242,PROMPT PACK Part II,Hit reaction/stagger/knockback/defeat/respawn,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-PLAYER-HIT-DEFEAT
+ASSET-243,PROMPT PACK Part II,Enemy idle/patrol/alert/attack/hit/defeat,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-ENEMY-SET
+ASSET-244,PROMPT PACK Part II,Boss signature moves and phase changes,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-BOSS-SIGNATURE
+ASSET-245,PROMPT PACK Part II,Victory/loot celebration where suitable,2-7,asset-sourcing,,,,MISSING,Animation/Gameplay; see ASSET_SOURCING_REGISTER.csv#ANIM-VICTORY
+ASSET-246,PROMPT PACK Part II,Gathering hit spark/dust,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-GATHER-HIT
+ASSET-247,PROMPT PACK Part II,Node depleted,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-NODE-DEPLETE
+ASSET-248,PROMPT PACK Part II,Resource respawn,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-NODE-RESPAWN
+ASSET-249,PROMPT PACK Part II,Wood chips/leaves,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-WOOD-CHIPS
+ASSET-250,PROMPT PACK Part II,Fishing water ripple/bite splash/catch reveal,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-FISH-WATER
+ASSET-251,PROMPT PACK Part II,Smithing sparks/forge glow/refining success,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-SMITHING
+ASSET-252,PROMPT PACK Part II,Combat hit impact by damage family,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-COMBAT-HIT
+ASSET-253,PROMPT PACK Part II,Critical cue if applicable,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-CRIT
+ASSET-254,PROMPT PACK Part II,Block/deflect cue if applicable,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-BLOCK
+ASSET-255,PROMPT PACK Part II,Defeat effect,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-DEFEAT
+ASSET-256,PROMPT PACK Part II,Skill XP gain/level-up/milestone/specialization,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-XP-LEVELUP
+ASSET-257,PROMPT PACK Part II,Loot drop/rarity reveal/valuable pickup/chest open,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-LOOT
+ASSET-258,PROMPT PACK Part II,Quest accept/update/complete,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-QUEST
+ASSET-259,PROMPT PACK Part II,Rare discovery/landmark/artifact,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-DISCOVERY
+ASSET-260,PROMPT PACK Part II,Boss spawn/phase/telegraph/defeat,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-BOSS
+ASSET-261,PROMPT PACK Part II,Regional event start/contribution/milestone/result,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-EVENT
+ASSET-262,PROMPT PACK Part II,Dungeon entry/exit/complete,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-DUNGEON
+ASSET-263,PROMPT PACK Part II,Teleport/travel,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-TELEPORT
+ASSET-264,PROMPT PACK Part II,Cosmetic pet/emote effects,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-COSMETIC
+ASSET-265,PROMPT PACK Part II,UI hover/click/confirm/error/loading,2-7,asset-sourcing,,,,MISSING,VFX/Gameplay; see ASSET_SOURCING_REGISTER.csv#VFX-UI
+ASSET-266,PROMPT PACK Part II,Hub ambience bed,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-HUB-AMBIENCE
+ASSET-267,PROMPT PACK Part II,Subarea ambience beds (per area),3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-SUBAREA-AMBIENCE
+ASSET-268,PROMPT PACK Part II,Interior/forge/water/cave/forest/wind ambience,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-INTERIOR-AMBIENCE
+ASSET-269,PROMPT PACK Part II,Player footsteps by surface family,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-FOOTSTEPS
+ASSET-270,PROMPT PACK Part II,UI open/close/click/confirm/back/error,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-UI
+ASSET-271,PROMPT PACK Part II,Interaction prompt feedback,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-INTERACT
+ASSET-272,PROMPT PACK Part II,Mining strike/depletion/respawn,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MINING
+ASSET-273,PROMPT PACK Part II,Woodcutting chop/tree fall/pickup,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-WOODCUTTING
+ASSET-274,PROMPT PACK Part II,Fishing cast/bite/reel/catch,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-FISHING
+ASSET-275,PROMPT PACK Part II,Smithing hammer/refine/craft success/failure,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-SMITHING
+ASSET-276,PROMPT PACK Part II,Combat swings/impacts/alerts/attacks/hits/defeat,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-COMBAT
+ASSET-277,PROMPT PACK Part II,XP/level-up/unlock/quest SFX,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-PROGRESSION
+ASSET-278,PROMPT PACK Part II,Loot rarity stingers (restrained),3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-LOOT-STINGERS
+ASSET-279,PROMPT PACK Part II,Boss warning/phase/attack/defeat,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-BOSS
+ASSET-280,PROMPT PACK Part II,Event announcement/result,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-EVENT
+ASSET-281,PROMPT PACK Part II,Dungeon entry/encounter/complete,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-DUNGEON
+ASSET-282,PROMPT PACK Part II,Party invite/ready check/trade confirmation,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-PARTY-TRADE
+ASSET-283,PROMPT PACK Part II,Hub theme,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MUSIC-HUB
+ASSET-284,PROMPT PACK Part II,Region theme(s),3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MUSIC-REGION
+ASSET-285,PROMPT PACK Part II,Combat music layer,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MUSIC-COMBAT
+ASSET-286,PROMPT PACK Part II,Dungeon/boss music layer,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MUSIC-DUNGEON
+ASSET-287,PROMPT PACK Part II,Optional event theme,3-7,asset-sourcing,,,,MISSING,Audio/Gameplay; see ASSET_SOURCING_REGISTER.csv#AUD-MUSIC-EVENT
+ASSET-288,PROMPT PACK Part II,Approved game logo/emblem and wordmark,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-LOGO
+ASSET-289,PROMPT PACK Part II,Roblox experience icon,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-ICON
+ASSET-290,PROMPT PACK Part II,Thumbnail set showing actual gameplay,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-THUMBNAILS
+ASSET-291,PROMPT PACK Part II,Accurate short gameplay trailer,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-TRAILER
+ASSET-292,PROMPT PACK Part II,Screenshot set hub/region/skills/combat/dungeon/party/cosmetics,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-SCREENSHOTS
+ASSET-293,PROMPT PACK Part II,Short feature descriptions and store-page copy,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-STORE-COPY
+ASSET-294,PROMPT PACK Part II,Community rules update-note template bug-report instructions,9,asset-sourcing,,,,MISSING,Marketing/PreRelease; see ASSET_SOURCING_REGISTER.csv#MKT-COMMUNITY

@@ -1,10 +1,5 @@
-# Forgotten Frontier project scaffold
+# Deprecated nested scaffold
 
-This is a minimal partially managed Rojo scaffold. It is intentionally small. Add modules when a milestone needs them; do not create the whole architecture as empty files.
+The live Rojo project now lives at the **repository root** (`src/`, `default.project.json`, `rokit.toml`).
 
-- `src/server`: Rojo-managed server bootstrap/services.
-- `src/shared`: safe shared types/config/definitions (this replicates to clients).
-- `src/client`: Rojo-managed client bootstrap/controllers/UI.
-- Studio remains authoritative for world geometry, Terrain, scene layout and approved visual assets.
-
-Pin tool versions in `rokit.toml` after confirming the current Rojo release. Keep Rojo CLI and Studio plugin versions aligned.
+Do not edit code under `project-template/`. This folder remains only as a historical pointer from the starter pack. Prefer deleting nested `src/` copies if they diverge; root is authoritative.

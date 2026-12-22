@@ -50,6 +50,13 @@ type PlayerProfile = {
         effectsQuality: string,
         musicVolume: number,
         sfxVolume: number,
+        showQuestMarkers: boolean?,
+        profileVisibility: string?, -- Public | Friends | Private
+        partyPrivacyDefault: string?, -- Open | FriendsOnly | InviteOnly
+    },
+    social: {
+        recentTeammateUserIds: {number},
+        commendationsReceived: {[string]: number},
     },
     wallet: CurrencyWallet,
     progression: {
@@ -116,3 +123,14 @@ type PlayerProfile = {
 ## Implementation order
 
 Start with `schemaVersion`, metadata, identity/settings, wallet, core progression, simple inventory and equipment. Add quests/world/collections/cosmetics as their systems are implemented. Do not build a massive schema before there is working gameplay.
+
+## Phase 1 implementation notes (2026-12-21)
+
+- Runtime `SCHEMA_VERSION` remains **1** with additive field fill via `ProfileDefaults.ensureShape` / ProfileService migrate validate.
+- Durable containers present in code: `quests`, `world.discoveries`, `collections`, `cosmetics`, `achievements`, `progression.specializationChoices`, `progression.milestones`.
+- Phase 2 additive fields now in code: `weaponMastery`, `specializationFreeSwitchUsed`, `knownRecipes`, `pityCounters`, inventory loadout/hotbar fields, `contracts`, `transmogUnlocks`.
+- Bank / attributes / inventory expansion still deferred.
+- Inventory capacity is **Config.INVENTORY_CAPACITY** (20), not a per-profile field yet.
+- Adventurer XP prototype rule: **25%** of skill XP awarded (`Config.ADVENTURER_XP_FROM_SKILL_RATIO`).
+- Dev store: `FF_Dev_PlayerProfiles_v1` keys `User_{userId}`. Durable DataStore path is enabled on the development universe.
+- Phase 3 additive world fields (`SCHEMA_VERSION` still 1): `world.unlockedCheckpoints`, `world.lastCheckpointId`, `world.unlockedShortcuts`. Discoveries remain `world.discoveries` plus `collections`.
