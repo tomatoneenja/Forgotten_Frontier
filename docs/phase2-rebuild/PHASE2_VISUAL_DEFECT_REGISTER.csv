@@ -1,0 +1,45 @@
+defect_id,area,instance_path,severity,category,defect,evidence,recommended_action,gameplay_dependency
+VD-001,Frontier Haven,Workspace.World.Art.Haven,Critical,Composition,"Detached box buildings on open grass; no continuous street frontage or skyline",H01;H11,Replace the Haven art layer with the approved town plan,Haven service markers stay
+VD-002,Arrival,Workspace.World.Art.Haven.Arrival,High,Architecture,"Two posts and a plank lintel; default spawn decal remains visible",H02,Replace with a gatehouse and arrival green,SpawnLocation and npc_guide_mara stay
+VD-003,Adventurer's Hall,Workspace.World.Art.Haven.Hall.AdventurersHall,Critical,Sightline,"Hall blocks the arrival-to-square view and encloses Checkpoint_Hub; boards intersect the front wall; interior is empty",H02;H10,Replace with an arcade civic hall that leaves the checkpoint on the open lane,Checkpoint_Hub; QuestBoard_PH; ContractBoard_PH; npc_archivist_orin
+VD-004,Square,Workspace.World.Art.Haven.Plaza.HavenMonument,Critical,Landmark,"Over-glowing AI obelisk; mismatched paving; slab benches",H03,Replace with the Waystone of Haven,TownBeacon_PH; Discover_HubBeacon
+VD-005,Square,Workspace.World.Art.Haven.Plaza.PlazaOak,Medium,Foliage,"Same broccoli oak used across Greenveil",H03,Replace with the old plaza tree,Discover_collect_haven_old_tree
+VD-006,Blacksmith Row,Workspace.World.Art.Haven.Forge,Critical,Identity,"Closed plank box with a cube hearth and neon glow",H04,Replace with an open-bay forge and work yard,ForgeAnvil_PH.Anvil; npc_smith_brann
+VD-007,Market Lane,Workspace.World.Art.Haven.Market,High,Identity,"Three identical stalls with flat awning slabs; no goods",H05,Replace with distinct stalls and a merchant storefront,MerchantStall_PH; MarketKioskTalk_PH
+VD-008,Storage House,Workspace.World.Art.Haven.Storage,High,Identity,"Generic box house isolated on grass",H06,Replace with a stout warehouse and loading yard,BankKioskTalk_PH
+VD-009,Training Yard,Workspace.World.Art.Haven.Training,High,Composition,"Shed and fence on grass; red block dummy",H09,Replace art; repair dummy visual,TrainingYard.TestDummy
+VD-010,Residences,Workspace.World.Art.Haven.Residences,High,Repetition,"Five houses share one box grammar and have no yards",H08,Replace with five distinct archetypes,None
+VD-011,Fishing Dock,Workspace.World.Art.Haven.Dock,High,Waterfront,"Straight bare pier and box hut; no shore dressing",H07,Replace with a shore landing and pier group,HavenDock_PH
+VD-012,Town Exit,Workspace.World.Art.Haven.Gate.NorthGateArch,High,Style,"Cartoon arch with teal bar standing alone",J03,Replace with a gatehouse and route signs,RegionGateMarker
+VD-013,Streets,Workspace.World.Art.Haven.Streets,High,Circulation,"Paving strips stop short and leave gaps",H01;H06,Replace with a connected street network,HubGround; SpawnPlaza; PartyGatherPad_PH
+VD-014,Haven dressing,Workspace.World.Art.Haven.Dressing,Medium,Props,"Stick lanterns and isolated ferns",H03,Replace with purposeful district clusters,None
+VD-015,Routes,Workspace.World.Routes,High,Navigation,"Regional roads are bare dirt ribbons with no edge dressing or signs",J01;J02,Dress road edges and junctions,Keep road cores clear
+VD-016,Outerwood,Workspace.World.Art.Greenveil.Outerwood,Critical,Repetition,"28 copies of one oak mesh; no trailhead composition",G01,Replace foliage family and add trail landmarks,Checkpoint_Softwood; Outerwood nodes
+VD-017,Deepwood,Workspace.World.Art.Greenveil.Deepwood,High,Composition,"Same oaks on a steep slate slope; no shelter or fallen giant",G02,Replace foliage and add Deepwood landmarks,Deepwood nodes; ShortcutGate_shortcut_softwood
+VD-018,Silvermere,Workspace.World.Art.Greenveil.Silvermere.ShoreDressing,Critical,Overlap,"ShoreOakC grows through the jetty and covers the checkpoint and discoveries",G03,Replace shore dressing,Checkpoint_Lanternmere; SilvermereDock_PH
+VD-019,Silvermere,Workspace.World.Art.Greenveil.Silvermere,High,Waterfront,"Flat reed cards; no fishing hut or shoreline layers",G03,Replace with shore; dock and hut composition,Eight Silvermere fishing spots
+VD-020,Ancient Grove,Workspace.World.Art.Greenveil.AncientGrove,Critical,Landmark,"Hero tree is a scaled broccoli oak; classical column is off-style",G04;G05,Replace with an ancient hero tree and grove shrine,AncientTree_PH; grove discoveries
+VD-021,Ancient Grove,Workspace.Terrain,Medium,Terrain facet,"Dark wedge seen above the grove; no instance hit",G04,Owner review; do not edit terrain,None
+VD-022,Lower Pass,Workspace.World.Art.Ironridge.LowerPass,High,Identity,"Cone pines and a bare brace; no gate or camp",I01,Replace with pass gate and miner camp,Checkpoint_Copperdeep
+VD-023,Old Mines,Workspace.World.Art.Ironridge.OldMines,Critical,Identity,"Raw cave hole and repeated boulders",I02;I05,Replace with mine head and yard,Mine nodes; ShortcutGate_shortcut_copperdeep
+VD-024,Upper Ridge,Workspace.World.Art.Ironridge.UpperRidge,High,Identity,"Repeated pines and rocks; no overlook or watch post",I03,Replace with ridge landmarks,Ridge nodes and spawns
+VD-025,Deep Veins,Workspace.World.Art.Ironridge.DeepVeins,High,Interior,"Undressed descent and chamber",I04;I06,Dress mouth and chamber,AzureCluster_PH
+VD-026,Broken Causeway,Workspace.World.Art.Ruins.Causeway,Critical,Repetition,"Twelve identical intact columns",R01,Replace with a broken causeway structure,Checkpoint_Oldwatch
+VD-027,Sunken Temple,Workspace.World.Art.Ruins.SunkenTemple,Critical,Placement,"Temple pieces are buried in a hillside away from the temple discovery",R02,Replace; site the temple at the live discovery after owner review,Discover_collect_ruins_temple
+VD-028,Forgotten Library,Workspace.World.Art.Ruins.Library,Critical,Architecture,"Slab walls and a floating shelf; forge overlaps desk",R03,Replace with an archive ruin,ForgeAnvil_Oldwatch_PH; LibraryPool_PH
+VD-029,Hollow Depths,Workspace.World.Art.Ruins.HollowDepths,High,Architecture,"Tiny arch and half-buried columns",R04,Replace mouth and dress interior,HollowDepths_PH; ShortcutGate_shortcut_oldwatch
+VD-030,Ruins terrain,Workspace.Terrain,Medium,Material,"Pale limestone reads as snow",R01;R07,Owner review for material-only repaint; otherwise art cover,Terrain locked
+VD-031,Ashen Trail,Workspace.World.Art.Ashenwilds.Trail,Critical,Repetition,"One burnt-tree mesh with red cracks on every trunk",A01,Replace deadwood family,Checkpoint_Ashenwilds
+VD-032,Ember Caves,Workspace.World.Art.Ashenwilds.EmberCaves,High,Interior,"Mouth is unreadable; chamber undressed",A02;A05,Dress mouth and chamber after Play check,Ember nodes
+VD-033,Cindered Grove,Workspace.World.Art.Ashenwilds.CinderedGrove,High,Landmark,"No burnt hero tree or grove composition",A03,Replace with cindered grove landmark,HeartwoodTree_PH
+VD-034,Shattered Basin,Workspace.World.Art.Ashenwilds.ShatteredBasin,Critical,Arena,"No event arena floor or perimeter",A04,Build perimeter dressing around a clear arena,EventMarker_PH at 40;14.1;3600
+VD-035,Wayfarer's Rest,Workspace.World.Art.Wayfarer.Outpost,Critical,Identity,"Two tents and crates; merchant overlaps a pine",W02,Replace with a crossroads outpost,MerchantStall_Outpost_PH; Checkpoint_Outpost
+VD-036,Sanctum approach,Workspace.World.Art.SanctumApproach.Gate,Critical,Style,"Mismatched columns; slab walls and neon braziers covering gate markers",S01,Replace with a sanctum forecourt,DungeonGateTalk_PH; Checkpoint_Dungeon
+VD-037,World,Workspace.World.ResourceNodes,High,Placeholder,"Chop nodes are 6x8x6 boxes; ore nodes are small boxes; fishing spots are glass discs",G01;I02,Repair visual skins in place,Body; Foliage; DefinitionId
+VD-038,World,Workspace.World.Discoverables,Medium,Placeholder,"49 identical limestone cubes",I02,Repair visual skins in place,DiscoverId
+VD-039,World,Workspace.World.Checkpoints,Medium,Placeholder,"Slate checkpoint pads",H02,Repair visual skins in place,CheckpointId
+VD-040,World,Workspace.World.Art,High,Cohesion,"12 AI meshes and Part boxes do not form one art direction",H01;G01;R01,Replace with curated custom kits,None
+VD-041,World,Workspace.World.Ambience,Low,Audio,"No ambience audio",Hierarchy audit,Leave for audio pass; record only,Ambience anchors
+VD-042,Safe zones,Workspace.World.SafeZones.SafeZone_AshenwildsCP,Medium,Gameplay data,"Safe zone is away from Checkpoint_Ashenwilds",Hierarchy audit,Owner review; gameplay fix outside art,Safe zone
+VD-043,Safe zones,Workspace.World.SafeZones.SafeZone_DungeonCP,Medium,Gameplay data,"Safe zone is at z 4020; gate is at z 3720",Hierarchy audit,Owner review; gameplay fix outside art,Safe zone
+VD-044,Caves,Workspace.Terrain,Medium,Evidence gap,"Ember and Hollow Depths interior captures were inconclusive",R05;A05,Re-check in Play before interior dressing,Cave nodes

@@ -3,6 +3,8 @@
 **Status:** Provisional Phase 4 catalogue. Titles and prose pending owner approval.  
 **IDs are stable.**
 
+**Current content guide:** Quest records to add or complete now come from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. This catalogue is Phase 4 implementation evidence. Preserve IDs and record mapping.
+
 Quest types: `Main` | `Side` | `Repeatable`.  
 Repeatable skill work also continues through existing **contracts**.
 

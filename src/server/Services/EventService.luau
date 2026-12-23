@@ -90,7 +90,7 @@ function EventService:_ensureGround()
 		part.Name = "EventMarker_PH"
 		part.Anchored = true
 		part.Size = Vector3.new(18, 1, 18)
-		part.Position = Vector3.new(420, 14, 2100)
+		part.Position = Vector3.new(40, 14.1, 3600)
 		part.Color = Color3.fromRGB(64, 180, 170)
 		part.Material = Enum.Material.SmoothPlastic
 		part:SetAttribute("PLACEHOLDER", true)
@@ -98,6 +98,7 @@ function EventService:_ensureGround()
 		marker = part
 	end
 	if marker and marker:IsA("BasePart") then
+		marker.Position = Vector3.new(40, 14.1, 3600)
 		self._marker = marker
 	end
 end
@@ -273,6 +274,15 @@ function EventService:Resolve(result: string)
 		if tier ~= "None" and self._quests then
 			-- Contribution, not last-hit, advances contribute_event quests.
 			self._quests:Report(player, "contribute_event", eventId, 5)
+			local activeEvent = self._profiles:GetProfile(player)
+			if activeEvent then
+				activeEvent.data.progressFlags = activeEvent.data.progressFlags or {}
+				activeEvent.data.progressFlags[eventId] = true
+				if eventId == "event_lock_surge" then
+					activeEvent.data.progression.knownRecipes.recipe_colossus_bark_component = true
+				end
+				self._profiles:MarkDirty(player)
+			end
 		end
 	end
 	if self._social then

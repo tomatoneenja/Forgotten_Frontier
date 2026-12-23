@@ -262,6 +262,12 @@ function PartyService:Create(player: Player): Result.Result<any>
 	if self._byUser[player.UserId] then
 		return Result.publicErr(Result.Codes.BUSY)
 	end
+	local activeParty = self._profiles:GetProfile(player)
+	if activeParty then
+		activeParty.data.progressFlags = activeParty.data.progressFlags or {}
+		activeParty.data.progressFlags.party_joined = true
+		self._profiles:MarkDirty(player)
+	end
 	local partyId = HttpService:GenerateGUID(false)
 	local party: Party = {
 		partyId = partyId,

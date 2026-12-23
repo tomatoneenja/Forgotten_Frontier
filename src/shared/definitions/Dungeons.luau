@@ -45,6 +45,7 @@ Dungeons.ById = {
 		completionCombatXP = 36,
 		completionItems = {
 			{ definitionId = "ingot_iron", quantity = 2 },
+			{ definitionId = "mat_sanctum_shard", quantity = 3 },
 		},
 		discoveryJournalId = "journal_sealed_watch",
 		discoveryCurrency = 8,

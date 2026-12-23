@@ -7,11 +7,13 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
+local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Logger = require(ReplicatedStorage.Shared.Logger)
 local Enemies = require(ReplicatedStorage.Shared.definitions.Enemies)
+local WorldPresentation = require(ReplicatedStorage.Shared.definitions.WorldPresentation)
 
 local SCOPE = "EnemyService"
 
@@ -177,27 +179,69 @@ function EnemyService:_countAlive(): number
 end
 
 function EnemyService:_createModel(enemy: EnemyRuntime): Model
-	local model = Instance.new("Model")
-	model.Name = enemy.displayName
+	local templates = ServerStorage:FindFirstChild("Templates")
+	local enemies = templates and templates:FindFirstChild("Enemies")
+	local templateName = WorldPresentation.templateForEnemy(enemy.family, enemy.boss)
+	local template = enemies and enemies:FindFirstChild(templateName)
+
+	local model: Model
+	local part: BasePart
+	if template and template:IsA("Model") then
+		model = template:Clone()
+		model.Name = enemy.displayName
+		for _, inst in ipairs(model:GetDescendants()) do
+			if inst:IsA("BaseScript") then
+				inst:Destroy()
+			elseif inst:IsA("BasePart") then
+				inst.Anchored = true
+			end
+		end
+		local root = model:FindFirstChild("Root") or model.PrimaryPart or model:FindFirstChild("HumanoidRootPart")
+		if root == nil or not root:IsA("BasePart") then
+			root = Instance.new("Part")
+			root.Name = "Root"
+			root.Size = Vector3.new(2, 2, 1)
+			root.Transparency = 1
+			root.Anchored = true
+			root.Parent = model
+		end
+		part = root
+		model.PrimaryPart = part
+		if enemy.elite then
+			pcall(function()
+				model:ScaleTo(1.2)
+			end)
+		elseif enemy.boss then
+			pcall(function()
+				model:ScaleTo(1.15)
+			end)
+		end
+		model:PivotTo(CFrame.new(enemy.position))
+		model:SetAttribute("PLACEHOLDER", false)
+	else
+		model = Instance.new("Model")
+		model.Name = enemy.displayName
+		part = Instance.new("Part")
+		part.Name = "Root"
+		part.Anchored = true
+		part.CanCollide = true
+		part.Size = if enemy.boss then Vector3.new(8, 11, 8) elseif enemy.elite then Vector3.new(5, 5, 5) else Vector3.new(3.5, 3.5, 3.5)
+		part.Color = if enemy.boss
+			then Color3.fromRGB(196, 160, 64)
+			elseif enemy.family == "Slime" then Color3.fromRGB(90, 200, 120)
+			elseif enemy.family == "Bandit" then Color3.fromRGB(160, 90, 70)
+			else Color3.fromRGB(140, 110, 80)
+		part.Material = Enum.Material.SmoothPlastic
+		part.CFrame = CFrame.new(enemy.position)
+		part.Parent = model
+		model.PrimaryPart = part
+		model:SetAttribute("PLACEHOLDER", true)
+	end
+
 	model:SetAttribute("FF_EnemyId", enemy.id)
 	model:SetAttribute("FF_EnemyDefinitionId", enemy.definitionId)
 	model:SetAttribute("FF_Elite", enemy.elite)
 	model:SetAttribute("FF_Boss", enemy.boss)
-	model:SetAttribute("PLACEHOLDER", true)
-
-	local part = Instance.new("Part")
-	part.Name = "Root"
-	part.Anchored = true
-	part.CanCollide = true
-	part.Size = if enemy.boss then Vector3.new(8, 11, 8) elseif enemy.elite then Vector3.new(5, 5, 5) else Vector3.new(3.5, 3.5, 3.5)
-	part.Color = if enemy.boss
-		then Color3.fromRGB(196, 160, 64)
-		elseif enemy.family == "Slime" then Color3.fromRGB(90, 200, 120)
-		elseif enemy.family == "Bandit" then Color3.fromRGB(160, 90, 70)
-		else Color3.fromRGB(140, 110, 80)
-	part.Material = Enum.Material.SmoothPlastic
-	part.CFrame = CFrame.new(enemy.position)
-	part.Parent = model
 
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "Nameplate"
@@ -380,8 +424,8 @@ function EnemyService:_playerPosition(userId: number): Vector3?
 end
 
 function EnemyService:_setModelPosition(enemy: EnemyRuntime)
-	if enemy.model and enemy.model.PrimaryPart then
-		enemy.model.PrimaryPart.CFrame = CFrame.new(enemy.position)
+	if enemy.model then
+		enemy.model:PivotTo(CFrame.new(enemy.position))
 	end
 end
 

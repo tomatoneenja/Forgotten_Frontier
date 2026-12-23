@@ -1,5 +1,7 @@
 # MVP Development Roadmap
 
+**Current development:** This file is historical first-slice sequencing (see KI-003). Current content to add and production order follow `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` and `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`. Launch scope and release gates remain in `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md`.
+
 ## North star
 
 Ship a genuinely fun, stable, mobile-usable first-session experience in one dense region. Prove one complete reward loop before scaling content. All five basic skills are required at MVP, but build one reusable reference skill before adapting the framework to the rest.

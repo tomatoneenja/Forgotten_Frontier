@@ -4,6 +4,99 @@ Entries record actual tests only. Do not mark PASS without observed results.
 
 ---
 
+## TE-2026-12-23-CROWNPIRE-TERRAIN
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Removed `Workspace.World.Art.Crownspire`. Rebuilt the corridor from the original Prompt 1 terrain generator, stored `ServerStorage.FF_Crownspire_PreSculpt`, and resculpted Crownspire. Sampled summit height, protected anchors, trail elevations and sightlines. Reviewed Edit-mode views from Haven, Wayfarer, Ironridge and above. |
+| Result | **PASS** in Edit mode. Summit about Y 492 at `(0, 768)`. No Crownspire dressing remains. Outerwood, Deepwood, Ironridge Lower Pass, Wayfarer and Haven anchors stayed within about 2 studs of the original ground. Trail elevations rise from Y 41 to Y 471. Sightlines from Haven, Outerwood, Deepwood, Grove, Ironridge, Wayfarer, Ruins, Ashen, south and east reach the summit or its immediate shoulder. Not Play-tested. |
+
+## TE-2026-12-23-CROWNPIRE-RANGE
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Offline concept of a ridge-and-valley range, owner approval, then live resculpt from `ServerStorage.FF_Crownspire_PreSculpt`. Removed the summit trail. Sampled summit height, materials, protected anchors and sightlines. Reviewed Edit views from Haven, the east, the west and above. |
+| Result | **PASS** in Edit mode. Summit about Y 502 at `(28, 764)`. No Crownspire dressing. Sampled corridor cells were mostly snow, with rock on steep faces and only 2 ground cells. Protected anchors stayed within about 2 studs of the original ground. Outerwood, Deepwood, Grove, Ironridge, Ashen, south and east have clear summit sightlines. Haven, Wayfarer and Ruins are interrupted by nearer Crownspire peaks. Not Play-tested. |
+
+## TE-2026-12-23-HAVEN-WRAPUP
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Inspected `Workspace.World.Art.Haven` after the owner asked to undo the perimeter foliage. |
+| Result | **PASS.** `Haven.CityWall` remains. `Haven.WallFoliage` is absent. Haven has 5,905 BaseParts, matching the pre-foliage backup. |
+| Evidence | Place version 226. Wrap-up `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`. |
+| Limits | Edit-mode inspection only. |
+
+---
+
+## TE-2026-12-23-HAVEN-CITY-WALL
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Isolated wall-bay and road-gate prototype, then live city wall. Reviewed overhead and player-height views of the west, east, north and south gates and the corner towers. Checked gate passage volumes and curtain plinth seating. |
+| Result | **PASS** in Edit mode. The enclosure is continuous. All four gate passages are open. Fisher home and Net Loft are inside the south jog. Dock Lane remains outside the south gate. Curtain plinths sit in the terrain. |
+| Evidence | Saved as place version 223. Rollback copy `ServerStorage.FF_Haven_PreCityWall`. Mockup `docs/phase2-rebuild-evidence/haven_city_wall_plan.png`. |
+| Limits | Edit-mode visual review only. No Play session after this build. Wall and new gates are Part-built draft art. |
+
+---
+
+## TE-2026-12-23-HAVEN-STRAIGHT-PATHS
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Replaced the wiggly Haven lanes and walks with straight runs and beveled corners. Reviewed overhead and player-height views of the square, lanes, market, storehouse, training, hall, residences and dock. |
+| Result | **PASS** for the requested straight-path correction. Secondary lanes are cobble, door walks are limestone flags, the market court is a slate checker, and the main roads carry stone bands. |
+| Evidence | Saved as place version 219. Rollback copy `ServerStorage.FF_Haven_PreStraightPaths`. |
+| Limits | Edit-mode visual review only. No Play session after this revision. Some corners remain simple chamfers rather than fully dressed junctions. |
+
+---
+
+## TE-2026-12-23-HAVEN-LAYOUT-FIX
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-23 |
+| Environment | Studio Edit |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Backed up Haven; spread outer buildings; rebuilt streets; closed house doors; removed stray clutter; reviewed overhead and player-height views |
+| Result | **PASS** for marker preservation. Visual review of arrival, square, both regional roads, forge, market, residences, storage, training and dock. |
+| Evidence | 234 gameplay snapshot records unchanged. Greenveil road runs west and Ironridge road runs east from the square. Saved as place version 210. |
+| Limits | No new Play session after this layout revision. |
+
+---
+
+## TE-2026-12-22-PROMPT-B-HAVEN
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit and one Play session; MCP |
+| Place | Forgotten Frontier — Development (`105526720975275`) |
+| Steps | Compared 234 `GameplaySnapshot` records; captured arrival, four square views, skyline, forge exterior and interior, market, hall exterior and interior, storage, training, waterfront, residential lane and north exit; started Play |
+| Result | **PASS** for preservation and startup. Visual review scored 4 in each category after rework. |
+| Evidence | All 234 marker positions matched the backup. Play spawned the character at `(0, 29.1, -80)`. Server bootstrap ready, profile load ok, 25 NPCs spawned, InteractionService registry 139. Interaction tags remain on quest, contract, dock, merchant, copper, checkpoint, market kiosk, bank kiosk and forge anvil. `ForgeAnvil_PH.Anvil` and `CopperVein_PH.Body` remain. |
+| Scores | Overall composition 4; architecture quality 4; asset cohesion 4; detail/decoration quality 4; purposeful density 4; town identity 4; route readability 4; player scale 4; visual polish 4; performance 4 |
+| Rework | Inverted gables corrected; shed roofs replaced with gables; bare interior lamps housed; forge anvil bay opened; training yard and dock dressed; north exit foliage moved off the signs |
+| Limits | Captures were session-only and were not saved as image files. Individual interaction remotes were not each fired during Play. Haven art is about 5,360 BaseParts and 47 enabled PointLights. |
+| Rollback | `ServerStorage.FF_Phase2RebuildBackup_Haven`; backup place version 200; Git `2899dbd` |
+
+---
+
 ## TE-2026-12-21-AUDIT
 
 | Field | Value |
@@ -363,3 +456,211 @@ Entries record actual tests only. Do not mark PASS without observed results.
 | Evidence | Unit `[SUMMARY] 67 run, 67 passed, 0 failed`. `partyCreate` cap 4 privacy InviteOnly. `partyInvite` self `INVALID_TARGET`. `partyPrivacy` `Nope` `INVALID_PAYLOAD`; `Open` ok. Inspect self `adventurerLevel=4`; `leaked=false`. Friends `Ready` count 40 sample state `NotInExperience` (names not recorded). `socialSignal ready` ok; `hello` `INVALID_PAYLOAD`. Client Kick/Transfer `INVALID_TARGET`; non-table PartyAction `payload_not_table`. After Play restart `inPartyBeforeCreate=false`, create+disband ok. Screenshots: desktop Party/Social/Wheel, A06 party/social, Xbox party+wheel. |
 | Notes | One-client Studio cannot prove invite accept or shared progression. `GetPlayerPlaceInstanceAsync` is a live-only follow API. Native leaderboards need publish. Trading/marketplace deferred by owner. Profile privacy restored to Public. Place not published. Device Simulator restored to default. |
 
+---
+
+## TE-2026-12-22-PROMPT0
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Repo `D:\Forgotten_Frontier`; Studio Edit + Play Solo; Development place `105526720975275` / universe `10792352391`; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Read AGENTS/start/status, Content Bible, Expansion Pack Prompt 0, registries, schema, known issues; Git status/log; inspect Studio Workspace/Lighting/ServerStorage; lighting/count dump; Edit screenshots of hub, overview, Softwood, Lanternmere, Copperdeep, Oldwatch, outpost/dungeon; Play Solo HUD capture; Creator Store free searches; universe inventory list; no world/gameplay edits |
+| Result | **PASS** as an inspect-and-plan audit. Place confirmed Development. Graybox world and code-built HUD verified. Content delta recorded in `CONTENT_GAP_MATRIX.csv` (535 rows). **NOT RUN this pass:** full on-foot gather/craft/quest/dungeon walk, two-client, MicroProfiler, physical phone, unit harness re-run. Prior TE-2026-12-22-PHASE2/4/5/6 remain the latest gameplay-path evidence. |
+| Evidence | Git `main` @ `2899dbd`. Studio MCP target placeId `105526720975275`. Edit dump: StreamingEnabled true; ClockTime 14.5; Brightness 3; FogEnd 100000; Bloom Intensity 1; Workspace 3548 BaseParts, 0 MeshParts, 0 Sounds, 261 lights; World descendants 3887; GrayboxDecor 3336. Play console: services Ready; checkpoints=7; EnemyService 12 spawns; NpcService 13 placeholder NPCs; Profile load ok. HUD screenshot: Adventurer Lv 4, Mining Lv 2, 2150 coin, quest tracker, Party/Social/Journal, temp hotbar glyphs, debug panel. Creator Store first searches returned no accepted kits. Universe inventory models: 0. |
+| Notes | SoftwoodVerge and Lanternmere folders were empty; dressing lives under GrayboxDecor. No assets inserted or purchased. Place not saved/published this pass. |
+
+---
+
+## TE-2026-12-22-PROMPT1
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Play Solo; Development place `105526720975275` / universe `10792352391`; Rojo serve 34872; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Populate catalogues and services; place labelled gathering/spawn/discovery markers; retag bank/market kiosks; raise wilderness pop cap to proposed 30; gate elite/boss first-clear uniques; run unit harness including synthetic quest-chain walk; Solo probes for gather, craft, NPC talk, storage, merchant, marketplace list/cancel, discovery, Thornling spawn, dungeon enter/reward, Lock Surge spawn, Muster contribution resolve, grove first-clear loot rolls |
+| Result | **PASS** for unit **82/82**, catalogue coverage gates, quest-chain reachability, T1 stone gather, heal-salve craft, Rowan/Hobb talk, merchant bait buy, storage deposit/withdraw, marketplace list/cancel, Thornling spawn, dungeon completion grants (`ingot_iron`, `mat_sanctum_shard`) with one Combat XP 36 award, Muster raider kill + resolve Combat XP 10, and grove first-clear bark on the first loot roll only. Earlier pass also recorded Thornling kill fiber grant, haven discovery, and Lock Surge boss spawn 520 HP. **PARTIAL / NOT RUN:** two-client marketplace buy, two-client trade, live mute/block, reserved-hop leftovers, natural event timer, every new fishing spot cast, every later recipe/node, elite first-clear from an actual elite kill. |
+| Evidence | Unit `[SUMMARY] 82 run, 82 passed, 0 failed, 0.020s`. Play boot: Storage/Marketplace/Trade/Achievement registered; Marketplace `FF_Dev_Marketplace_v1`; checkpoints=8 safe=8; EnemyService 30 spawn points; 30 live wilderness enemies including Thornling, Grove Guardian, Mine Warden, Sanctum Warden; NpcService 25 NPCs; interaction registry 140. Counts: items 149, recipes 72, nodes 25, spots 15, enemies 28, quests 54, NPCs 25, achievements 31, contracts 20. Stone gather `mine_stone_01` granted `mat_stone` x2 and Mining XP 12. Storage deposit then withdraw left bank used 0 / capacity 80. Marketplace listing `2940b9c6-c502-4310-8801-ca449defb467` listed then cancelled. Grove loot first roll granted `mat_guardian_bark`; second roll did not. Returning Bound Warden loot rolls granted iron/shards without a second guardian core. Dungeon reward iron 23→28, shards 13→20, Combat XP 474→510; second reward left XP at 510. Muster kill Combat XP 510→542; resolve 542→552. Place saved version **71**. Coverage IDs: `PROMPT1_CONTENT_COVERAGE.md`. |
+| Notes | Display names remain `[PH]`. Inventory stayed 20. Proposed tuning logged in DL-012. Prompt 1 playtests mutated the development profile (KI-033). Place not published. |
+
+---
+
+## TE-2026-12-22-PROMPT2
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit + Play Solo + Galaxy A06 Device Simulator; Development place `105526720975275` / universe `10792352391`; Rojo serve 34872; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Confirm development place; rollback save v72; reject mismatched free Creator Store kits; accept sanitized Inno pack; author original kits; reorient markers/NPC coords/routes to bible compass; dress Haven and wilderness; recover Ironridge terrain; repair ruins-ashen gap; restyle nodes/discoveries/checkpoints; clone R15 templates; upload 149 icons; apply lighting and 7 ambience beds; walk main routes; dungeon enter/exit; compact viewport capture; run unit harness; save place version 88 |
+| Result | **PASS** for unit **82/82**, Play boot, 25 R15 NPCs, 29 templated enemies, preserved interact IDs (`craft_forge_01`, `merchant_frontier_blockout`, `storage_bank_kiosk`, `marketplace_kiosk`, `node_softwood_blockout`, `mine_copper_vein_01`, `fish_haven_01`), and Solo walks/teleports to Greenveil, Silvermere, Ironridge, Wayfarer's Rest, Ruins, Ashen basin, and dungeon checkpoint. Dungeon enter created a 7-room interior and exit returned `(0, 22.8, 2860)`. Hub service proximity probes succeeded. **PARTIAL** for final art: FF_Art remains Part kits, Haven houses repeat, nodes/discovery stones/dungeon interior stay placeholders. Compact A06 landscape capture completed; HUD restyle remains Prompt 3. **NOT RUN:** two-client, physical phone, every gather/fish cast, dungeon interior art walk. |
+| Evidence | Unit `[SUMMARY] 82 run, 82 passed, 0 failed, 0.019s`. Play console: services Ready; WorldService checkpoints=8 safe=8 shortcuts=4; EnemyService 29 spawn points; NpcService `Spawned NPCs: 25`; interaction registry 140. Lighting ClockTime 15.2, Brightness 2.3, FogStart 220, FogEnd 1100, Bloom 0.28. Edit census after handoff: Workspace BaseParts 2307, MeshParts 802, Models 677, Sounds 0, AudioPlayers 7, lights 230 / 55 enabled, StreamingEnabled true. Latest Play spawn `(0, 10.1, -70)` with Marketplace/Storage/Trade hidden. Place saved version 88. Screenshots: Haven spawn/Play, plaza beacon, Blacksmith, Greenveil, Silvermere, Ironridge camp, Wayfarer, Ruins causeway/temple, Ashen basin, dungeon approach, ruins-ashen gap, A06 compact. |
+| Notes | Rejected Fantasy House Pack, Low Poly Medieval Kit, lollipop tree, and unclear-rights audio. Accepted free Inno pack `18817890736` after destroying its README script. GrayboxDecor backed up to `ServerStorage.FF_GrayboxBackup`. Display names remain `[PH]`. Place not published. Device Simulator restored to default. One earlier Play opened Marketplace at spawn (KI-038). |
+
+---
+
+## TE-2026-12-22-GATE1
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit + Play Solo; Development place `105526720975275` / universe `10792352391`; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Confirm development place; rollback save v88; sculpt Gate 1 macro terrain without `Terrain:Clear()`; move live markers and temporary occupancy; reseat buried spawn/markers; walk Haven, Greenveil, Ironridge, Wayfarer, Ruins, Ashenwilds, and dungeon gate at WalkSpeed 16; capture plaza/entrances/ridge/lake/basin/gate; run unit harness |
+| Result | **PASS** for unit **82/82**, Play boot, checkpoints=8 safe=8 shortcuts=4, 25 NPCs, 30 enemy spawn points, and Solo walks of the Gate 1 route graph. Travel: Haven crossing 56.4 s; plaza to Softwood 35.1 s; spawn to Copperdeep 33.5 s; Haven north exit to Wayfarer 106.3 s; Wayfarer through Ruins to Ashen entrance 78.1 s; Ashen entrance to dungeon gate 60.6 s; Copperdeep to overlook 42.2 s and return 37.5 s. **PARTIAL** for visual geography: terrain/water remain graybox, high top-down still shows some rectangular masses, Ruins kit is still narrow, Ashen occupancy is still a lollipop cluster. **NOT RUN:** full-region 5–8 min free exploration timing, regional 10–15 min loop, two-client, physical phone. |
+| Evidence | Unit `[SUMMARY] 82 run, 82 passed, 0 failed, 0.002s`. Play console: ServerBootstrap Ready; WorldService checkpoints=8 safe=8 shortcuts=4; EnemyService 30 spawn points; NpcService `Spawned NPCs: 25`; Profile load/save ok. Spawn after reseat `(0, 16.9, -70)`. Dungeon walk ended at Checkpoint_Dungeon `(0, 18.9, 4020)`. Screenshots observed in Studio: Haven plaza, Haven south cove, Greenveil entrance, Silvermere, Ironridge entrance/overlook, Wayfarer, Ruins causeway, Ashen entrance/basin, dungeon gate, top-down world. MCP captures were not persisted as project image files. |
+| Notes | KI-038 Marketplace panel still opened during one Play capture. Fog raised to FogStart 400 / FogEnd 5000 for Gate 1 review. Hub architecture and region dressing were not started. Place saved version **98**. Rollback remains version 88. Place not published. |
+
+---
+
+## TE-2026-12-22-TERRAIN
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit + Play Solo; Development place `105526720975275` / universe `10792352391`; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Confirm development place and saved rollback v98; rewrite connected heightfield terrain without `Terrain:Clear()`; keep footprints, route graph, live IDs, and one spawn; reseat spawn/markers/occupancy; move Lanternmere and fisher NPCs onto Silvermere sand; walk Haven, Softwood, Silvermere, Copperdeep, Ironridge river/overlook, Wayfarer, Ruins, Ashenwilds, and dungeon gate; run unit harness; save place |
+| Result | **PASS** for unit **82/82**, Play boot, spawn `(0, 21.8, -70)`, and Solo walks of the listed route points. Ironridge climb reached overlook `(919.1, 71.5, 519.7)`. Dungeon walk ended at `(0.0, 25.1, 4019.3)`. **PARTIAL** for visual finish: terrain/water remain voxel graybox, banks/cliffs are faceted, fishing discs remain, Ruins/Ashen occupancy is still temporary kit. Travel times were not re-stopwatched after the relief change. **NOT RUN:** full-region free exploration timing, two-client, physical phone. |
+| Evidence | Unit return `{run=82, failed=0, passed=82}`. Play console: ServerBootstrap Ready; WorldService checkpoints=8 safe=8 shortcuts=4; EnemyService 30 spawn points; NpcService `Spawned NPCs: 25`; Profile load/save ok. Edit samples: plaza Y 17.1; Silvermere Y 6.2 Water; Ironridge river Y 6.9 Water; overlook Y 67.6; east wall Y 89.8; basin Y 6.4 Water. Land span: Haven 8.6, Greenveil 28.9, Ironridge 83.7, Wayfarer 12.3, Ruins 23.9, Ashen 21.7. Screenshots observed in Studio: Haven meadow/cove, Silvermere, Greenveil stream, Ironridge river/overlook/east wall, Wayfarer, Ruins, Ashen basin, Play spawn/Softwood/Silvermere/Copperdeep/river/overlook/Wayfarer/Ruins/Ashen/dungeon. MCP captures were not persisted as project image files. |
+| Notes | Temporary `ServerStorage.FF_TerrainSculpt` deleted after the pass. Hub architecture and region dressing were not started. Place saved version **103**. Terrain-pass rollback is version 98. Place not published. One Ashen basin shore hop returned Path Blocked / no route; the authored road `x≈0–40` remained walkable. |
+
+---
+
+## TE-2026-12-22-V5-PROMPT0
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit after stopping leftover Play; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Confirmed place; inspected Workspace/World/ServerStorage; censused scripts/tags/anchors; raycast grid and art bounds; captured top-down, oblique, and ground-level views; saved place 140; cloned World.Art to ServerStorage archive; saved place 141; wrote audit deliverables |
+| Result | **PASS** for read-only audit completeness. Active Workspace world remained present after archive. **NOT RUN:** Play regression, unit harness, two-client, persisted screenshot files |
+| Evidence | Workspace descendants 3879; World.Art 3605; checkpoints 8; nodes 48; enemy spawns 30; discoverables 49; FF_Interactable 115; spawn `(0, 19.2, -70)`; dungeon template `53 x 16.5 x 219`; 0 AudioPlayers; archive descendants 3607; originals untouched |
+| Notes | Git commit not created. Expansion Pack v3 missing from working tree. See `PROJECT_FORENSIC_AUDIT.md`. |
+
+---
+
+## TE-2026-12-22-ROUTE
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit + Play Solo; Development place `105526720975275` / universe `10792352391`; not published. Returning dev profile `TomatoNeenja` / user `3327581183` |
+| Steps | Confirm development place and rollback v103; move Wayfarer cluster south by 680 studs; rewrite heightfield terrain without `Terrain:Clear()`; shorten Greenveil/Ironridge spines to the closer outpost with side branches; reseat occupancy and markers; update outpost NPC spawns; walk Greenveil spine and Silvermere branch to Wayfarer, then Ironridge spine to Copperdeep and the river branch; run unit harness |
+| Result | **PASS** for unit **82/82**, Play boot, spawn, Greenveil walk to outpost `(19.2, 22.2, 1219.6)`, Silvermere branch to `(-732.3, 12.5, -40.9)`, Ironridge walk to Copperdeep `(464.2, 22.8, 80.6)` and river branch `(639.8, 10.7, 39.7)`, and outpost NPCs at the new `z≈1220` cluster. **PARTIAL** for visual finish: terrain remains voxel graybox with faceted banks/cliffs. Travel times were not stopwatched. **NOT RUN:** Wayfarer-to-Ruins rewalk, overlook climb, two-client, physical phone. |
+| Evidence | Unit return `{run=82, failed=0, passed=82}`. Play console: ServerBootstrap Ready; WorldService checkpoints=8 safe=8 shortcuts=4; EnemyService 30 spawn points; NpcService `Spawned NPCs: 25`; Profile load/save ok. Edit samples: plaza Y 18.0 LeafyGrass; Silvermere Y 6.2 Water; Ironridge river Y 6.9 Water; overlook Y 66.7 Rock; outpost Y 18.3 Grass; basin Y 6.4 Water. Outpost NPCs: scout `(32, 21.4, 1220)`, captain `(12, 21.4, 1232)`, ambient `(24, 21.2, 1208)`. |
+| Notes | One Softwood-to-Silvermere hop returned Path Blocked; the intermediate `(-620, 80)` hop then reached the sand bank. Temporary sculptor modules are deleted after save cleanup. Hub architecture and region dressing were not started. Place not published. |
+
+---
+
+## TE-2026-12-22-PROMPT1-GEOLOGY
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Confirmed development place in Edit; reviewed live terrain; rewrote heightfield without `Terrain:Clear()`; recarved caves; filled causeway drainage pits; reseated anchors; updated NPC catalog Y; raycast-sampled routes and water |
+| Result | **PARTIAL.** Region landforms are taller and more distinct. Main sampled roads stayed within the 6-stud step preference. Ironridge–Wayfarer peaked at 25.5°. Rootbound peaked at 35.2°. Water bodies sampled continuous. Caves sampled open. **NOT RUN:** avatar walks, Hollow Sanctum Play walk, persisted screenshot files, unit harness |
+| Evidence | Live samples: Haven 23.6; Deepwood ridge 194.0; Ironridge peak 467.6; Ruins 52.0; Silvermere Water 8.2; Ironridge river Water; library pool Water; causeway floor 12.4. Place saved version **166**. |
+| Notes | Literal 1000× amplitude was not used. Voxel facets remain. Terrain acceptance is still open. |
+
+---
+
+## TE-2026-12-22-PROMPT1-WATERFALL
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Confirmed the dry Silvermere cliff inlet; rerouted the waterfall over the north-west shelf and cliff chute; rewrote only the affected terrain tiles without `Terrain:Clear()`; raycast-sampled the shelf, lip, chute, and plunge; reseated `WaterfallInlet_PH`; reviewed in-session viewport captures |
+| Result | **PARTIAL.** Water is present on the shelf, lip, cliff chute, and lake plunge. Nearby Silvermere fishing markers stayed on water. **NOT RUN:** avatar walk down the chute, persisted screenshot files, dressed waterfall art |
+| Evidence | Lip `(-1092, 36)` Water 124.0 over bed 120.3. Mid chute `(-1068, 32)` Water 79.3 over bed 73.3. Lower chute `(-1044, 24)` Water 16.1. Plunge `(-1024, 20)` Water 8.5. Marker at `(-1024, 8.9, 20)` on Water. |
+| Notes | The fall is still a faceted voxel chute. Terrain acceptance remains open. |
+
+---
+
+## TE-2026-12-22-PROMPT1-WATERFALL-MOVE
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Matched the owner aerial view; moved the waterfall path to the left cave notch; rewrote the affected terrain tiles without `Terrain:Clear()`; raycast-sampled the cave, chute, plunge, and the old chute; reseated `WaterfallInlet_PH`; reviewed in-session captures from the owner angle and the lake |
+| Result | **PARTIAL.** Water now leaves the left cave, falls down the cliff, and enters Silvermere. The previous chute is dry rock. **NOT RUN:** avatar walk, persisted screenshot files, dressed waterfall art |
+| Evidence | Cave `(-1052, 154)` Water 150.4. Drop `(-1016, 100)` Water 55.2. Plunge `(-992, 70)` Water 8.2. Old lip `(-1092, 36)` Rock 126.3. Marker at `(-992, 8.6, 70)` on Water. |
+| Notes | Terrain acceptance remains open. Place saved version **168**. |
+
+---
+
+## TE-2026-12-22-PROMPT1-WATERFALL-SPLASH
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Widened the cave pour and cliff curtain; raised a splash crest at the plunge; rewrote the affected terrain tiles without `Terrain:Clear()`; added placeholder spray and mist; reseated the fishing marker; reviewed lake, close, and aerial captures |
+| Result | **PARTIAL.** The fall is wider, the landing has a raised water crest, and spray is visible at the plunge. **NOT RUN:** avatar walk, persisted screenshot files, approved splash art, mobile particle tier |
+| Evidence | Cave `(-1052, 154)` Water 152.7. Curtain `(-1016, 100)` Water 56.6. Splash crest Water 15.5. Marker `(-986, 11.0, 62)` on Water 10.6. |
+| Notes | Splash VFX is a placeholder. Terrain acceptance remains open. Place saved version **169**. |
+
+---
+
+## TE-2026-12-22-PROMPT1-WALL-SMOOTH
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Surveyed owner wall screenshots and island height jumps; blended region gates, road shoulders, lake rims, ravines, and coast slopes; rewrote terrain tiles without `Terrain:Clear()`; recarved caves; reseated surface anchors; updated NPC Y; reviewed Silvermere, Ironridge, coast, Ruins, and Ashen captures |
+| Result | **PARTIAL.** Hard walls and slot cuts are now slopes. Waterfall, lakes, and caves remain. **NOT RUN:** avatar walk, persisted screenshot files |
+| Evidence | Ironridge south `(700, -240)` Y 21.7 to `(700, -160)` Y 53.4. Road trench `(800, 472)` Y 76. East shore `(1410, 200)` Y 83. Waterfall `(-1016, 100)` Water. Silvermere Water 8.2. Cave chambers open. Coastal summit `(1340, 390)` Y 104 after the shore slope cap. |
+| Notes | Studio closed once during a rewrite and the development place was reopened. Terrain acceptance remains open. Place saved version **181**. |
+
+---
+
+## TE-2026-12-22-PROMPT1-REGION-EXPAND
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Widened the Ruins and Ashenwilds coasts and extended the Ashen tip; rewrote northern terrain tiles without `Terrain:Clear()`; recarved caves; refilled the Depths pool; repaired a Rootbound roof punch; moved north bounds to `z 4540`; reseated buried surface markers; reviewed aerial and coast captures |
+| Result | **PARTIAL.** Both regions are larger and the Ashen headland is longer. Caves, basin water, and landmark coordinates remain. **NOT RUN:** avatar walk, persisted screenshot files |
+| Evidence | Dry widths: `z 1800` 1704, `z 2300` 1572, `z 2800` 1384, `z 3200` 1284, `z 3600` 988. Tip `z 4280`. Basin Water 8.2. Causeway Y 12.4. Depths chamber open. Rootbound roof at `(-540, 1760)` Y 26. |
+| Notes | Some stations are about 30–36% wider than the previous coast. Terrain acceptance remains open. Place saved version **184**. |
+
+---
+
+## TE-2026-12-22-PROMPT1-RUINS-ASHEN-DETAIL
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Extended Ruins stone onto the former grass ring; strengthened Ruins plateaus, ravines, and sunken courts; fractured Ashen shoulders and dry basins; rewrote northern tiles without `Terrain:Clear()`; recarved eight Ashen volcanic cave networks; repaired the Ember ramp and northwest mouth; refilled the Depths pool; restored cave markers underground; reviewed Studio captures |
+| Result | **PARTIAL.** The grass ring is mostly stone, Ruins cuts and Ashen fractures are readable, and eight volcanic cave mouths are visible. **NOT RUN:** avatar walk, persisted screenshot files |
+| Evidence | Ruins material samples: grass 30, stone 1058, other 131. South road `(20, 1900)` Y 30.9. Basin Water 8.2. Depths Water 8.0. Library pool Water 16.4. Ember mouth opened onto a roofed chamber. Causeway `(0, 2060)` Y 11.5. |
+| Notes | Northwest mouth is walkable but shallower than the other volcanic mouths. Terrain acceptance remains open. Place saved version **190**. |
+
+---
+
+## TE-2026-12-22-PROMPT1-ASHEN-CAVE-ENLARGE
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Enlarged eight Ashen volcanic chambers and mouths; recarved cave tiles without `Terrain:Clear()` or a heightfield rewrite; opened the east mouth farther onto its shelf; closed southeast roof holes after a mouth recut; reviewed Studio captures |
+| Result | **PARTIAL.** Chambers remain roofed and the mouths are larger walk-in openings. **NOT RUN:** avatar walk, persisted screenshot files |
+| Evidence | Chamber floors/roofs: Ember 10.0/32.1, west 21.9/44.4, east 26.0/44.8, north 21.7/50.5, cinder 26.0/46.0, basin 22.0/42.2, northwest 14.0/34.3, southeast 13.9/35.8. Basin Water 8.2. Trail `(20, 2920)` Y 55.6. Gate `(20, 3720)` Y 25.9. Markers: StarsteelVein floor 10.0 roof 34.0, HollowDepths floor 8.0 roof 20.6. |
+| Notes | Southeast side-chamber roof is lower than the main chamber. Cave markers remain underground. Terrain acceptance remains open. Place saved version **193**. |
+
+
+---
+
+## TE-2026-12-22-PROMPT2-ENVIRONMENT
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-22 |
+| Environment | Studio Edit and Play Solo; Development place `105526720975275` / universe `10792352391`; not published |
+| Steps | Census of `Workspace.World.Art`; Play walk of Haven districts and regional centres; Edit camera review of subareas, dock landing, and night Haven |
+| Result | **PARTIAL.** Dressing is in place and the walked stops were reached. Owner visual approval, dungeon interior walk, fishing loop, and mobile FPS remain open. |
+| Evidence | `ENVIRONMENT_QA_REPORT.md`, `ENVIRONMENT_SCREENSHOT_INDEX.md`, `HUB_VERTICAL_SLICE_REPORT.md`. Art census 826 BaseParts, 307 MeshParts, 15 lights, 0 unanchored. Place saved version **199**. |
+| Notes | Marketplace/Storage panels stayed open until hidden in the client session. Rollback place version **193**. |

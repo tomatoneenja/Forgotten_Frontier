@@ -22,6 +22,14 @@ Dialogue.Ambient = {
 	ambient_town_b = "If Brann's hammer is ringing, the town still has a pulse.",
 	ambient_miner = "Lower loop's meaner than it looks. Tess wasn't joking.",
 	ambient_guard = "Hub is safe. Wilderness is not. Don't make me say it twice.",
+	ambient_fisher = "Nel says the deep water pays if your rod can keep up.",
+	ambient_woodcutter = "Softwood first. Oak waits until Ash says your axe is honest.",
+	ambient_smith_apprentice = "Brann measures twice. The anvil still rings like the town has a pulse.",
+	ambient_scholar = "Orin keeps the journals. The seals were locks, not jewelry.",
+	ambient_outpost = "Sela watches the north road. Orrin watches the gate beyond it.",
+	ambient_traveler = "Four roads, one town. Pick a skill and come back with a story.",
+	ambient_child_placeholder = "The beacon is the tallest thing I know. Don't tell the wolves.",
+	ambient_ridge_miner = "Tess says iron sits deeper. Bring a better pick if the vein looks mean.",
 }
 
 Dialogue.ByNpc = {
@@ -76,6 +84,34 @@ Dialogue.ByNpc = {
 			{ id = "short", label = "Give me the short version.", relationshipDelta = 0 },
 		},
 	},
+	npc_rowan_instructor = {
+		text = "Rowan. Training yard is for readable swings, not showing off. Hit the dummy, then decide if the wilds deserve you.",
+		choices = {
+			{ id = "train", label = "I'll take the lesson.", flag = "dialogue_rowan_train", relationshipDelta = 2 },
+			{ id = "later", label = "I'll come back armed.", relationshipDelta = 0 },
+		},
+	},
+	npc_captain_orrin = {
+		text = "Orrin. The outpost holds. The gate beyond does not. Bring proof, not panic, if you mean to walk the sanctum.",
+		choices = {
+			{ id = "ready", label = "I'll inspect the gate.", flag = "dialogue_orrin_ready", relationshipDelta = 2 },
+			{ id = "wait", label = "The town should finish its mystery first.", relationshipDelta = 1 },
+		},
+	},
+	npc_hobb_quartermaster = {
+		text = "Hobb. Pack stays at twenty. Overflow lives in storage, and I do not lose other people's things.",
+		choices = {
+			{ id = "open", label = "Open storage.", flag = "dialogue_hobb_open", relationshipDelta = 1 },
+			{ id = "rules", label = "What can't I store?", relationshipDelta = 1 },
+		},
+	},
+	npc_kael_scout = {
+		text = "Kael. I stayed with the inscriptions after the patrol broke. If you found me, the ruins already noticed you.",
+		choices = {
+			{ id = "pages", label = "Show me the journal pages.", flag = "dialogue_kael_pages", relationshipDelta = 2 },
+			{ id = "careful", label = "I'll keep to the marked stones.", relationshipDelta = 1 },
+		},
+	},
 } :: { [string]: DialogueNode }
 
 function Dialogue.getNpc(npcId: string): DialogueNode?
@@ -96,7 +132,7 @@ function Dialogue.resolveText(npcId: string, flags: { [string]: boolean }?, arcR
 		elseif f.dialogue_mara_wary then
 			text = "Fair question. The catch is the north gate, and I would rather you hear it from me than from a rumor."
 		elseif f.metMara then
-			text = "Back already? The beacon is still lit. Copperdeep is west if you want the first honest job."
+			text = "Back already? The beacon is still lit. Copperdeep is east if you want the first honest job."
 		end
 	elseif npcId == "npc_scout_sela" and f.dialogue_sela_steady then
 		text = "Bring the seal straight here. I will not leave another lock sitting in a slime pit."

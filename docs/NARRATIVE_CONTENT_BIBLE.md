@@ -4,6 +4,8 @@
 **Locked direction:** Decision 17–18 (reconstructed), Game Design Bible §8, Decisions 153–187.  
 **Do not treat provisional names as locked lore.**
 
+**Current content guide:** Authored MVP story, NPC, quest and lore content to add now comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. Keep this file as Phase 4 implementation evidence. Preserve stable IDs and record mapping when names or beats differ.
+
 ---
 
 ## 1. Premise (locked frame)

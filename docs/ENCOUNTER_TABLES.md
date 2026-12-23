@@ -2,6 +2,8 @@
 
 **Status:** Provisional Phase 5 tables. Numbers are playtest defaults.
 
+**Current content guide:** Encounter and dungeon roster content to add now comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. These tables remain Phase 5 implementation evidence.
+
 Dungeon ID: `dungeon_sealed_watch`
 
 | Encounter ID | Room | Objective | Solo spawns | Party extra | Cap | Notes |

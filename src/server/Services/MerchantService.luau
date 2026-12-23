@@ -128,6 +128,12 @@ function MerchantService:Buy(player: Player, merchantId: string, definitionId: s
 		self._tx:GrantPrimary(player, total, nil)
 		return granted
 	end
+	local bought = self._profiles:GetProfile(player)
+	if bought then
+		bought.data.progressFlags = bought.data.progressFlags or {}
+		bought.data.progressFlags.merchant_bought = true
+		self._profiles:MarkDirty(player)
+	end
 	self._inventory:PushSnapshot(player)
 	if typeof(self._profiles.PushReadySnapshot) == "function" then
 		self._profiles:PushReadySnapshot(player)

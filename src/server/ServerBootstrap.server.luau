@@ -38,6 +38,10 @@ local DungeonService = require(script.Parent.Services.DungeonService)
 local EventService = require(script.Parent.Services.EventService)
 local PartyService = require(script.Parent.Services.PartyService)
 local SocialPlayService = require(script.Parent.Services.SocialService)
+local StorageService = require(script.Parent.Services.StorageService)
+local MarketplaceService = require(script.Parent.Services.MarketplaceService)
+local TradeService = require(script.Parent.Services.TradeService)
+local AchievementService = require(script.Parent.Services.AchievementService)
 
 local function start()
 	if not BootGuard.claim("ServerBootstrap") then
@@ -158,6 +162,48 @@ local function start()
 		loadoutActionRemote = RemotesBootstrap.getLoadoutAction(),
 	})
 	registry:Register("CombatService", combatService)
+	inventoryService:SetCombatService(combatService)
+
+	local achievementService = AchievementService.new({
+		profileService = profileService,
+		inventoryService = inventoryService,
+	})
+	registry:Register("AchievementService", achievementService)
+
+	local storageService = StorageService.new({
+		profileService = profileService,
+		inventoryService = inventoryService,
+		interactionService = interactionService,
+		remoteGate = remoteGate,
+		actionRemote = RemotesBootstrap.getStorageAction(),
+		updateRemote = RemotesBootstrap.getStorageUpdate(),
+		feedbackRemote = RemotesBootstrap.getFeedbackToast(),
+	})
+	registry:Register("StorageService", storageService)
+	inventoryService:SetStorageOverflow(storageService)
+
+	local marketplaceService = MarketplaceService.new({
+		profileService = profileService,
+		inventoryService = inventoryService,
+		transactionService = transactionService,
+		interactionService = interactionService,
+		remoteGate = remoteGate,
+		actionRemote = RemotesBootstrap.getMarketplaceAction(),
+		updateRemote = RemotesBootstrap.getMarketplaceUpdate(),
+		feedbackRemote = RemotesBootstrap.getFeedbackToast(),
+	})
+	registry:Register("MarketplaceService", marketplaceService)
+
+	local tradeService = TradeService.new({
+		profileService = profileService,
+		inventoryService = inventoryService,
+		transactionService = transactionService,
+		remoteGate = remoteGate,
+		actionRemote = RemotesBootstrap.getTradeAction(),
+		updateRemote = RemotesBootstrap.getTradeUpdate(),
+		feedbackRemote = RemotesBootstrap.getFeedbackToast(),
+	})
+	registry:Register("TradeService", tradeService)
 
 	local worldService = WorldService.new({
 		profileService = profileService,
@@ -307,6 +353,9 @@ local function start()
 	Logger.info("ServerBootstrap", "Init order: " .. table.concat(registry:GetOrder(), " -> "))
 
 	enemyService:SetDeathHook(function(enemy, attacker)
+		if attacker then
+			achievementService:NoteKill(attacker, enemy.definitionId)
+		end
 		if enemy.ownerKind == "dungeon" and typeof(enemy.ownerId) == "string" then
 			encounterService:NotifyEnemyDied(enemy.ownerId)
 		elseif enemy.ownerKind == "event" then
@@ -757,6 +806,56 @@ local function start()
 			elseif op == "socialPrivacy" then
 				local res = social:SetPrivacy(player, (arg1 :: string?) or "Private")
 				return { ok = res.ok, code = res.code, value = res.value }
+			elseif op == "storageDeposit" then
+				local storage = registry:Get("StorageService")
+				local active = profiles:GetProfile(player)
+				if active == nil or active.data.inventory.items[1] == nil then
+					return { ok = false, code = "ITEM_NOT_FOUND" }
+				end
+				local item = active.data.inventory.items[1]
+				local res = storage:Deposit(player, item.instanceId, item.quantity)
+				return { ok = res.ok, code = res.code }
+			elseif op == "storageWithdraw" then
+				local storage = registry:Get("StorageService")
+				local active = profiles:GetProfile(player)
+				if active == nil or active.data.inventory.bank == nil or active.data.inventory.bank.items[1] == nil then
+					return { ok = false, code = "ITEM_NOT_FOUND" }
+				end
+				local item = active.data.inventory.bank.items[1]
+				local res = storage:Withdraw(player, item.instanceId, item.quantity)
+				return { ok = res.ok, code = res.code }
+			elseif op == "marketList" then
+				local market = registry:Get("MarketplaceService")
+				local active = profiles:GetProfile(player)
+				if active == nil or active.data.inventory.items[1] == nil then
+					return { ok = false, code = "ITEM_NOT_FOUND" }
+				end
+				local item = active.data.inventory.items[1]
+				local res = market:ListItem(player, item.instanceId, 1, (arg1 :: number?) or 10)
+				return { ok = res.ok, code = res.code, value = res.value }
+			elseif op == "marketCancelFirst" then
+				local market = registry:Get("MarketplaceService")
+				for listingId, listing in pairs(market._listings) do
+					if listing.sellerUserId == player.UserId and listing.status == "open" then
+						local res = market:Cancel(player, listingId)
+						return { ok = res.ok, code = res.code }
+					end
+				end
+				return { ok = false, code = "LISTING_NOT_FOUND" }
+			elseif op == "useFirstConsumable" then
+				local active = profiles:GetProfile(player)
+				if active == nil then
+					return { ok = false, code = "NOT_READY" }
+				end
+				for _, item in ipairs(active.data.inventory.items) do
+					local Items = require(game:GetService("ReplicatedStorage").Shared.definitions.Items)
+					local def = Items.get(item.definitionId)
+					if def and def.category == "Consumable" then
+						local res = inventory:UseItem(player, item.instanceId)
+						return { ok = res.ok, code = res.code }
+					end
+				end
+				return { ok = false, code = "ITEM_NOT_FOUND" }
 			elseif op == "snapshot" then
 				local active = profiles:GetProfile(player)
 				if active == nil then

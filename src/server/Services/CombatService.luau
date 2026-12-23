@@ -140,6 +140,19 @@ function CombatService:_pushHealth(player: Player)
 	})
 end
 
+function CombatService:Heal(player: Player, amount: number): boolean
+	if typeof(amount) ~= "number" or amount <= 0 then
+		return false
+	end
+	local state = self:EnsureState(player)
+	if state.dead then
+		return false
+	end
+	state.health = math.min(state.maxHealth, state.health + math.floor(amount))
+	self:_pushHealth(player)
+	return true
+end
+
 function CombatService:IsAlive(player: Player): boolean
 	local state = self:EnsureState(player)
 	return not state.dead and state.health > 0

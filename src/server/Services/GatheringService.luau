@@ -131,6 +131,10 @@ function GatheringService:_validateGather(player: Player, info, def): Result.Res
 	if toolDef == nil or toolDef.toolType ~= def.requiredToolType then
 		return Result.publicErr(Result.Codes.MISSING_TOOL)
 	end
+	local needToolLevel = def.requiredToolLevel or def.requiredSkillLevel
+	if (toolDef.minSkillLevel or 1) < needToolLevel then
+		return Result.publicErr(Result.Codes.MISSING_TOOL)
+	end
 
 	-- Draw gather tool into hands for the channel (weapons sheath on back).
 	if typeof(self._inventory.SetHeldFocus) == "function" then

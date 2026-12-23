@@ -28,6 +28,7 @@ local QuestJournalController = require(script.Parent.UI.QuestJournalController)
 local DialogueController = require(script.Parent.UI.DialogueController)
 local PartyController = require(script.Parent.UI.PartyController)
 local SocialController = require(script.Parent.UI.SocialController)
+local EconomyController = require(script.Parent.UI.EconomyController)
 
 
 type ProfileClientSnapshot = Types.ProfileClientSnapshot
@@ -114,14 +115,15 @@ local function start()
 	InventoryController.new(life)
 	local journal = QuestJournalController.new(life, { hud = hud })
 	local dialogue = DialogueController.new(life, { quest = journal })
-	InteractionController.new(life, { hud = hud, crafting = crafting, merchant = merchant, dialogue = dialogue })
+	local economy = EconomyController.new(life)
+	InteractionController.new(life, { hud = hud, crafting = crafting, merchant = merchant, dialogue = dialogue, economy = economy })
 	SkillsController.new(life)
 	CombatController.new(life, { hotbar = hotbar })
 	FishingController.new(life)
 	WorldController.new(life)
 	DungeonController.new(life)
 	PartyController.new(life)
-	SocialController.new(life)
+	SocialController.new(life, { economy = economy })
 
 	life:Connect(profileStatus.OnClientEvent, function(snapshot: ProfileClientSnapshot)
 		if typeof(snapshot) ~= "table" or typeof(snapshot.status) ~= "string" then

@@ -129,6 +129,12 @@ function InteractionService:_ensureServerPrompt(instance: Instance, anchor: Base
 		elseif interactType == "Discover" then
 			actionText = "Inspect"
 			objectText = "Discovery"
+		elseif interactType == "Storage" then
+			actionText = "Open"
+			objectText = "Storage"
+		elseif interactType == "Marketplace" then
+			actionText = "Browse"
+			objectText = "Marketplace"
 		end
 
 
@@ -283,6 +289,18 @@ function InteractionService:Get(interactId: string): InteractableInfo?
 	return self._registry[interactId]
 end
 
+function InteractionService:IsNearType(player: Player, interactType: string, npcId: string?): boolean
+	for _, info in pairs(self._registry) do
+		if info.interactType == interactType or (npcId ~= nil and info.instance:GetAttribute("NpcId") == npcId) then
+			local prox = self:ValidateProximity(player, info)
+			if prox.ok then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function InteractionService:_characterRoot(player: Player): BasePart?
 	local character = player.Character
 	if character == nil then
@@ -428,6 +446,8 @@ function InteractionService:_onRequest(player: Player, payload: any)
 			or info.interactType == "Talk"
 			or info.interactType == "Checkpoint"
 			or info.interactType == "Discover"
+			or info.interactType == "Storage"
+			or info.interactType == "Marketplace"
 		then
 			if self._busy[player.UserId] then
 				self:_fireResult(player, Result.publicErr(Result.Codes.BUSY))
@@ -517,6 +537,8 @@ function InteractionService:_onRequest(player: Player, payload: any)
 			or info.interactType == "Talk"
 			or info.interactType == "Checkpoint"
 			or info.interactType == "Discover"
+			or info.interactType == "Storage"
+			or info.interactType == "Marketplace"
 		then
 			return
 		end

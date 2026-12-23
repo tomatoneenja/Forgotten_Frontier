@@ -1,6 +1,7 @@
 --!strict
 --[[
-	Item definitions for Phase 2 core RPG catalogue.
+	Item definitions for the MVP catalogue.
+	Live IDs from Phase 2 stay canonical. Bible aliases are not duplicated.
 ]]
 
 local Rarity = require(script.Parent.Rarity)
@@ -35,6 +36,8 @@ export type ItemDefinition = {
 	isUnique: boolean?,
 	bindOnPickup: boolean?,
 	sellValue: number?,
+	bracket: string?,
+	useEffect: string?,
 	requirements: { adventurerLevel: number?, skillId: string?, skillLevel: number?, masteryCategory: string?, masteryLevel: number? }?,
 }
 
@@ -42,10 +45,152 @@ local function tool(def: ItemDefinition): ItemDefinition
 	return def
 end
 
+local function mat(id: string, name: string, desc: string, rarity: string, sell: number, stack: number?): ItemDefinition
+	return {
+		id = id,
+		category = "Material",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = stack or 99,
+		tradable = true,
+		sellable = true,
+		dismantleEligible = false,
+		sellValue = sell,
+	}
+end
+
+local function boundMat(id: string, name: string, desc: string, rarity: string): ItemDefinition
+	return {
+		id = id,
+		category = "Material",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = 20,
+		tradable = false,
+		sellable = false,
+		dismantleEligible = false,
+		bindOnPickup = true,
+		sellValue = 0,
+	}
+end
+
+local function fish(id: string, name: string, desc: string, rarity: string, sell: number): ItemDefinition
+	return {
+		id = id,
+		category = "Material",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = 99,
+		tradable = true,
+		sellable = true,
+		dismantleEligible = false,
+		sellValue = sell,
+	}
+end
+
+local function cons(id: string, name: string, desc: string, stats: { [string]: number }?, useEffect: string, sell: number): ItemDefinition
+	return {
+		id = id,
+		category = "Consumable",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = Rarity.Common,
+		stackLimit = 20,
+		tradable = true,
+		sellable = true,
+		dismantleEligible = false,
+		stats = stats,
+		useEffect = useEffect,
+		sellValue = sell,
+	}
+end
+
+local function gatherTool(id: string, name: string, desc: string, toolType: string, minLevel: number, powerKey: string, power: number, rarity: string, sell: number): ItemDefinition
+	local stats = {}
+	stats[powerKey] = power
+	return {
+		id = id,
+		category = "Tool",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = 1,
+		tradable = false,
+		sellable = true,
+		dismantleEligible = true,
+		equipSlot = EquipmentSlots.Tool,
+		stats = stats,
+		toolType = toolType,
+		minSkillLevel = minLevel,
+		appearanceId = "app_" .. id,
+		sellValue = sell,
+	}
+end
+
+local function weapon(id: string, name: string, desc: string, family: string, damageType: string, attack: number, range: number, angle: number, cooldown: number, rarity: string, sell: number, reqLevel: number, bracket: string): ItemDefinition
+	return {
+		id = id,
+		category = "Weapon",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = 1,
+		tradable = true,
+		sellable = true,
+		dismantleEligible = true,
+		equipSlot = EquipmentSlots.Weapon1,
+		stats = { attack = attack },
+		weaponCategory = family,
+		damageType = damageType,
+		attackRange = range,
+		attackAngleDeg = angle,
+		attackCooldown = cooldown,
+		baseDamage = attack,
+		appearanceId = "app_" .. id,
+		transmogEligible = true,
+		sellValue = sell,
+		bracket = bracket,
+		requirements = { adventurerLevel = 1, masteryCategory = family, masteryLevel = 1, skillId = "Combat", skillLevel = reqLevel },
+	}
+end
+
+local function armour(id: string, name: string, desc: string, slot: string, defense: number, extra: { [string]: number }?, rarity: string, sell: number, setId: string, bracket: string): ItemDefinition
+	local stats = extra or {}
+	stats.defense = defense
+	return {
+		id = id,
+		category = if slot == EquipmentSlots.Accessory1 or slot == EquipmentSlots.Accessory2 then "Equipment" else "Armour",
+		displayName = name,
+		description = desc,
+		iconKey = "icon_" .. id,
+		rarity = rarity,
+		stackLimit = 1,
+		tradable = true,
+		sellable = true,
+		dismantleEligible = true,
+		equipSlot = slot,
+		stats = stats,
+		setId = setId,
+		appearanceId = "app_" .. id,
+		transmogEligible = true,
+		sellValue = sell,
+		bracket = bracket,
+	}
+end
+
 local Items = {}
 
 Items.ById = {
-	-- Tools
+
 	tool_copper_pickaxe = tool({
 		id = "tool_copper_pickaxe",
 		category = "Tool",
@@ -137,8 +282,6 @@ Items.ById = {
 		appearanceId = "app_tool_smithing_hammer",
 		sellValue = 1,
 	},
-
-	-- Materials
 	ore_copper = {
 		id = "ore_copper",
 		category = "Material",
@@ -256,8 +399,6 @@ Items.ById = {
 		dismantleEligible = false,
 		sellValue = 50,
 	},
-
-	-- Accessories
 	equip_copper_bracelet = {
 		id = "equip_copper_bracelet",
 		category = "Equipment",
@@ -276,6 +417,7 @@ Items.ById = {
 		appearanceId = "app_equip_copper_bracelet",
 		transmogEligible = true,
 		sellValue = 25,
+		bracket = "Adventurer",
 	},
 	equip_copper_ring = {
 		id = "equip_copper_ring",
@@ -294,9 +436,8 @@ Items.ById = {
 		appearanceId = "app_equip_copper_ring",
 		transmogEligible = true,
 		sellValue = 20,
+		bracket = "Adventurer",
 	},
-
-	-- Weapons (copper starters)
 	weapon_copper_sword = {
 		id = "weapon_copper_sword",
 		category = "Weapon",
@@ -319,6 +460,7 @@ Items.ById = {
 		appearanceId = "app_weapon_copper_sword",
 		transmogEligible = true,
 		sellValue = 30,
+		bracket = "Adventurer",
 		requirements = { adventurerLevel = 1, masteryCategory = "Melee", masteryLevel = 1 },
 	},
 	weapon_copper_greatsword = {
@@ -343,6 +485,7 @@ Items.ById = {
 		appearanceId = "app_weapon_copper_greatsword",
 		transmogEligible = true,
 		sellValue = 35,
+		bracket = "Adventurer",
 		requirements = { adventurerLevel = 1, masteryCategory = "Heavy", masteryLevel = 1 },
 	},
 	weapon_copper_bow = {
@@ -367,6 +510,7 @@ Items.ById = {
 		appearanceId = "app_weapon_copper_bow",
 		transmogEligible = true,
 		sellValue = 30,
+		bracket = "Adventurer",
 		requirements = { adventurerLevel = 1, masteryCategory = "Ranged", masteryLevel = 1 },
 	},
 	weapon_copper_staff = {
@@ -391,10 +535,9 @@ Items.ById = {
 		appearanceId = "app_weapon_copper_staff",
 		transmogEligible = true,
 		sellValue = 30,
+		bracket = "Adventurer",
 		requirements = { adventurerLevel = 1, masteryCategory = "Mage", masteryLevel = 1 },
 	},
-
-	-- Armour copper set
 	armour_copper_helmet = {
 		id = "armour_copper_helmet",
 		category = "Armour",
@@ -412,6 +555,7 @@ Items.ById = {
 		appearanceId = "app_armour_copper_helmet",
 		transmogEligible = true,
 		sellValue = 20,
+		bracket = "Adventurer",
 	},
 	armour_copper_chest = {
 		id = "armour_copper_chest",
@@ -430,6 +574,7 @@ Items.ById = {
 		appearanceId = "app_armour_copper_chest",
 		transmogEligible = true,
 		sellValue = 35,
+		bracket = "Adventurer",
 	},
 	armour_copper_legs = {
 		id = "armour_copper_legs",
@@ -448,6 +593,7 @@ Items.ById = {
 		appearanceId = "app_armour_copper_legs",
 		transmogEligible = true,
 		sellValue = 28,
+		bracket = "Adventurer",
 	},
 	armour_copper_boots = {
 		id = "armour_copper_boots",
@@ -466,9 +612,8 @@ Items.ById = {
 		appearanceId = "app_armour_copper_boots",
 		transmogEligible = true,
 		sellValue = 18,
+		bracket = "Adventurer",
 	},
-
-	-- Named unique (outside rarity ladder presentation still uses Legendary colour)
 	unique_frontier_charm = {
 		id = "unique_frontier_charm",
 		category = "Equipment",
@@ -488,7 +633,6 @@ Items.ById = {
 		bindOnPickup = true,
 		sellValue = 0,
 	},
-
 	quest_watch_seal = {
 		id = "quest_watch_seal",
 		category = "Quest",
@@ -503,13 +647,11 @@ Items.ById = {
 		bindOnPickup = true,
 		sellValue = 0,
 	},
-
-	-- Consumable
 	consumable_healing_salve = {
 		id = "consumable_healing_salve",
 		category = "Consumable",
 		displayName = "Healing Salve",
-		description = "Restores a small amount of health.",
+		description = "Restores a small amount of health. Alias of the small healing tonic.",
 		iconKey = "icon_consumable_healing_salve",
 		rarity = Rarity.Common,
 		stackLimit = 20,
@@ -517,7 +659,168 @@ Items.ById = {
 		sellable = true,
 		dismantleEligible = false,
 		stats = { heal = 25 },
+		useEffect = "heal",
 		sellValue = 10,
+	},
+	mat_stone = mat("mat_stone", "Stone", "Common rock used in basic components.", Rarity.Common, 1),
+	mat_coal = mat("mat_coal", "Coal", "Fuel for later refine recipes. Existing copper/iron smelts still omit coal pending owner lock.", Rarity.Common, 2),
+	mat_tin_ore = mat("mat_tin_ore", "Tin Ore", "Soft ore for tin components.", Rarity.Uncommon, 4),
+	mat_lumen_shard = mat("mat_lumen_shard", "Lumen Shard", "Glowing mine crystal for special components.", Rarity.Uncommon, 8),
+	mat_silver_ore = mat("mat_silver_ore", "Silver Ore", "Bright ore from the upper ridge.", Rarity.Rare, 10),
+	mat_gold_ore = mat("mat_gold_ore", "Gold Ore", "Dense ore from deep veins.", Rarity.Rare, 12),
+	mat_azure_crystal = mat("mat_azure_crystal", "Azure Crystal", "Ridge and ruin crystal for inlays.", Rarity.Rare, 14),
+	mat_starsteel_ore = mat("mat_starsteel_ore", "Starsteel Ore", "Tier IV ore from ember caves.", Rarity.Epic, 18),
+	mat_emberstone = mat("mat_emberstone", "Emberstone", "Heat-hardened stone from ember caves.", Rarity.Epic, 16),
+	mat_ancient_crystal = mat("mat_ancient_crystal", "Ancient Crystal", "Old crystal used for ancient inlays.", Rarity.Epic, 20),
+	log_birch = mat("log_birch", "Birch Log", "Deepwood timber. Live prefix kept with other logs.", Rarity.Uncommon, 4),
+	mat_hardened_bark = mat("mat_hardened_bark", "Hardened Bark", "Tough bark from deepwood bark trees.", Rarity.Uncommon, 5),
+	log_elderwood = mat("log_elderwood", "Elderwood Log", "Ancient grove timber.", Rarity.Rare, 8),
+	log_silverwood = mat("log_silverwood", "Silverwood Log", "Pale grove timber.", Rarity.Rare, 9),
+	log_heartwood = mat("log_heartwood", "Heartwood Log", "Dense cindered-grove timber.", Rarity.Epic, 12),
+	log_emberwood = mat("log_emberwood", "Emberwood Log", "Heat-darkened ashen timber.", Rarity.Epic, 12),
+	mat_slime_gel = mat("mat_slime_gel", "Slime Gel", "Forest slime residue.", Rarity.Common, 2),
+	mat_boar_tusk = mat("mat_boar_tusk", "Boar Tusk", "Wild boar tusk.", Rarity.Common, 3),
+	mat_tough_hide = mat("mat_tough_hide", "Tough Hide", "Boar hide for basic equipment.", Rarity.Common, 4),
+	mat_thorn_fiber = mat("mat_thorn_fiber", "Thorn Fiber", "Fibrous thornling growth.", Rarity.Common, 3),
+	mat_verdant_essence = mat("mat_verdant_essence", "Verdant Essence", "Greenveil magical residue.", Rarity.Uncommon, 6),
+	mat_wolf_pelt = mat("mat_wolf_pelt", "Wolf Pelt", "Forest or mountain wolf pelt.", Rarity.Uncommon, 5),
+	mat_wolf_fang = mat("mat_wolf_fang", "Wolf Fang", "Wolf fang component.", Rarity.Common, 3),
+	mat_mountain_pelt = mat("mat_mountain_pelt", "Mountain Pelt", "Ironridge wolf pelt.", Rarity.Uncommon, 6),
+	mat_crawler_chitin = mat("mat_crawler_chitin", "Crawler Chitin", "Cave crawler shell.", Rarity.Uncommon, 5),
+	mat_cave_dust = mat("mat_cave_dust", "Cave Dust", "Fine mine dust for refining.", Rarity.Common, 2),
+	mat_scout_token = mat("mat_scout_token", "Scout Token", "Bandit scout token.", Rarity.Common, 4),
+	mat_worn_supply_pouch = mat("mat_worn_supply_pouch", "Worn Supply Pouch", "Bounded ordinary supplies.", Rarity.Common, 5),
+	mat_golem_fragment = mat("mat_golem_fragment", "Golem Fragment", "Rock golem smithing chip.", Rarity.Uncommon, 7),
+	mat_stone_core = mat("mat_stone_core", "Stone Core", "Reinforced golem core.", Rarity.Rare, 12),
+	mat_ruin_fragment = mat("mat_ruin_fragment", "Ruin Fragment", "Ancient ruin shard.", Rarity.Uncommon, 6),
+	mat_tarnished_token = mat("mat_tarnished_token", "Tarnished Token", "Ruin collection token.", Rarity.Uncommon, 5),
+	mat_sentinel_plate = mat("mat_sentinel_plate", "Sentinel Plate", "Armoured guardian plate.", Rarity.Rare, 10),
+	mat_ancient_dust = mat("mat_ancient_dust", "Ancient Dust", "Sentinel refining dust.", Rarity.Uncommon, 6),
+	mat_corrupted_essence = mat("mat_corrupted_essence", "Corrupted Essence", "Corrupted guardian residue.", Rarity.Rare, 12),
+	mat_guardian_fragment = mat("mat_guardian_fragment", "Guardian Fragment", "Broken guardian piece.", Rarity.Rare, 10),
+	mat_wraith_essence = mat("mat_wraith_essence", "Wraith Essence", "Hollow wraith residue.", Rarity.Rare, 11),
+	mat_faded_memory = mat("mat_faded_memory", "Faded Memory", "Lore-tied wraith fragment.", Rarity.Rare, 8),
+	mat_brute_hide = mat("mat_brute_hide", "Brute Hide", "Ashen brute hide.", Rarity.Epic, 14),
+	mat_ember_fragment = mat("mat_ember_fragment", "Ember Fragment", "Ashen refining chip.", Rarity.Rare, 10),
+	mat_ember_essence = mat("mat_ember_essence", "Ember Essence", "Ember wraith residue.", Rarity.Epic, 14),
+	mat_wraith_memory = mat("mat_wraith_memory", "Wraith Memory", "Relic wraith memory.", Rarity.Epic, 12),
+	mat_corrupted_hide = mat("mat_corrupted_hide", "Corrupted Hide", "Corrupted beast hide.", Rarity.Epic, 14),
+	mat_beast_claw = mat("mat_beast_claw", "Beast Claw", "Corrupted beast claw.", Rarity.Rare, 10),
+	mat_champion_mark = mat("mat_champion_mark", "Champion Mark", "Ancient champion token.", Rarity.Epic, 16),
+	mat_ancient_alloy_fragment = mat("mat_ancient_alloy_fragment", "Ancient Alloy Fragment", "Dungeon and champion upgrade chip.", Rarity.Epic, 18),
+	mat_guardian_bark = mat("mat_guardian_bark", "Guardian Bark", "Grove guardian bark.", Rarity.Rare, 14),
+	mat_warden_core = mat("mat_warden_core", "Warden Core", "Mine warden core.", Rarity.Rare, 14),
+	mat_keeper_sigil = mat("mat_keeper_sigil", "Keeper Sigil", "Ruin keeper sigil.", Rarity.Epic, 16),
+	mat_grove_sigil = mat("mat_grove_sigil", "Grove Sigil", "Rare grove guardian collection sigil.", Rarity.Epic, 18),
+	mat_ironridge_sigil = mat("mat_ironridge_sigil", "Ironridge Sigil", "Rare mine warden collection sigil.", Rarity.Epic, 18),
+	mat_ancient_core = mat("mat_ancient_core", "Ancient Core", "Rare ruin keeper core.", Rarity.Epic, 22),
+	mat_sanctum_shard = mat("mat_sanctum_shard", "Sanctum Shard", "Dungeon crafting shard.", Rarity.Rare, 10),
+	mat_relic_fragment = mat("mat_relic_fragment", "Relic Fragment", "Dungeon and exploration relic piece.", Rarity.Epic, 20),
+	mat_ancient_alloy = mat("mat_ancient_alloy", "Ancient Alloy", "Dungeon-crafted alloy.", Rarity.Epic, 28),
+	mat_colossus_bark = boundMat("mat_colossus_bark", "Colossus Bark", "Regional boss woodcraft material.", Rarity.Legendary),
+	mat_colossus_core = boundMat("mat_colossus_core", "Colossus Core", "Regional boss rare core.", Rarity.Legendary),
+	mat_guardian_core = boundMat("mat_guardian_core", "Guardian Core", "First-clear dungeon boss core.", Rarity.Legendary),
+	mat_tin_component = mat("mat_tin_component", "Tin Component", "Refined tin for frontier crafts.", Rarity.Uncommon, 12),
+	mat_steel_component = mat("mat_steel_component", "Steel Component", "Converted from iron and coal. No steel ore exists.", Rarity.Rare, 22),
+	ingot_silver = mat("ingot_silver", "Silver Ingot", "Refined silver bar.", Rarity.Rare, 28),
+	mat_gold_component = mat("mat_gold_component", "Gold Component", "Refined gold component.", Rarity.Rare, 32),
+	mat_azure_inlay = mat("mat_azure_inlay", "Azure Inlay", "Processed azure crystal.", Rarity.Rare, 30),
+	ingot_starsteel = mat("ingot_starsteel", "Starsteel Ingot", "Refined starsteel bar.", Rarity.Epic, 40),
+	mat_emberstone_component = mat("mat_emberstone_component", "Emberstone Component", "Processed emberstone.", Rarity.Epic, 36),
+	mat_ancient_inlay = mat("mat_ancient_inlay", "Ancient Inlay", "Processed ancient crystal.", Rarity.Epic, 42),
+	fish_common_carp = fish("fish_common_carp", "Common Carp", "Tier I dock fish.", Rarity.Common, 6),
+	fish_silverfin = fish("fish_silverfin", "Silverfin", "Reed-bank fish.", Rarity.Uncommon, 12),
+	fish_golden_perch = fish("fish_golden_perch", "Golden Perch", "Waterfall inlet fish. Distinct from Golden Fish.", Rarity.Uncommon, 14),
+	fish_bluegill = fish("fish_bluegill", "Bluegill", "Ironridge river fish.", Rarity.Uncommon, 11),
+	fish_moonfish = fish("fish_moonfish", "Moonfish", "Ruins pool fish.", Rarity.Rare, 22),
+	fish_crystal_koi = fish("fish_crystal_koi", "Crystal Koi", "Library pool fish.", Rarity.Rare, 24),
+	fish_deepwater_eel = fish("fish_deepwater_eel", "Deepwater Eel", "Hollow depths catch.", Rarity.Rare, 26),
+	fish_emberfin = fish("fish_emberfin", "Emberfin", "Ashen lake fish.", Rarity.Epic, 32),
+	fish_ancient_sturgeon = fish("fish_ancient_sturgeon", "Ancient Sturgeon", "Basin inlet catch.", Rarity.Epic, 36),
+	fish_starwater = fish("fish_starwater", "Starwater Fish", "Rare starwater collection fish.", Rarity.Legendary, 60),
+	tool_steel_pickaxe = gatherTool("tool_steel_pickaxe", "Steel Pickaxe", "Tier III mining pick.", "Pickaxe", 5, "miningPower", 3, Rarity.Rare, 90),
+	tool_masterwork_pickaxe = gatherTool("tool_masterwork_pickaxe", "Masterwork Pickaxe", "Tier IV mining pick.", "Pickaxe", 8, "miningPower", 4, Rarity.Epic, 160),
+	tool_iron_axe = gatherTool("tool_iron_axe", "Iron Axe", "Reinforced woodcutting axe. Live iron-tool prefix.", "Axe", 3, "woodcuttingPower", 2, Rarity.Uncommon, 40),
+	tool_steel_axe = gatherTool("tool_steel_axe", "Steel Axe", "Tier III woodcutting axe.", "Axe", 5, "woodcuttingPower", 3, Rarity.Rare, 90),
+	tool_masterwork_axe = gatherTool("tool_masterwork_axe", "Masterwork Axe", "Tier IV woodcutting axe.", "Axe", 8, "woodcuttingPower", 4, Rarity.Epic, 160),
+	tool_iron_rod = gatherTool("tool_iron_rod", "Iron Fishing Rod", "Reinforced rod for later waters.", "Rod", 3, "fishingPower", 2, Rarity.Uncommon, 40),
+	tool_steel_rod = gatherTool("tool_steel_rod", "Steel Fishing Rod", "Tier III fishing rod.", "Rod", 5, "fishingPower", 3, Rarity.Rare, 90),
+	tool_masterwork_rod = gatherTool("tool_masterwork_rod", "Masterwork Fishing Rod", "Tier IV fishing rod.", "Rod", 8, "fishingPower", 4, Rarity.Epic, 160),
+	cons_field_ration = cons("cons_field_ration", "Field Ration", "Small recovery snack. Optional.", { heal = 8 }, "heal", 6),
+	cons_gathering_snack = cons("cons_gathering_snack", "Gathering Snack", "Modest optional gathering convenience. Not required.", { gatherBonus = 1 }, "gather", 8),
+	cons_fishing_bait = cons("cons_fishing_bait", "Fishing Bait", "Basic bait sold by merchants.", nil, "bait", 4),
+	cons_advanced_bait = cons("cons_advanced_bait", "Advanced Bait", "Modest designated-spot bonus.", nil, "bait", 12),
+	cons_dungeon_supply = cons("cons_dungeon_supply", "Dungeon Supply", "Bounded dungeon preparation kit.", { heal = 12 }, "heal", 14),
+	quest_recipe_fragment = boundMat("quest_recipe_fragment", "Recipe Fragment [PH]", "Bound schematic fragment.", Rarity.Uncommon),
+	armour_frontier_helmet = armour("armour_frontier_helmet", "Frontier Helmet", "Frontier head armour.", EquipmentSlots.Helmet, 6, nil, Rarity.Uncommon, 50, "set_frontier", "Frontier"),
+	armour_frontier_chest = armour("armour_frontier_chest", "Frontier Chestplate", "Frontier chest armour.", EquipmentSlots.Chest, 10, nil, Rarity.Uncommon, 71, "set_frontier", "Frontier"),
+	armour_frontier_legs = armour("armour_frontier_legs", "Frontier Leggings", "Frontier leg armour.", EquipmentSlots.Legs, 7, nil, Rarity.Uncommon, 60, "set_frontier", "Frontier"),
+	armour_frontier_boots = armour("armour_frontier_boots", "Frontier Boots", "Frontier boots.", EquipmentSlots.Boots, 6, nil, Rarity.Uncommon, 46, "set_frontier", "Frontier"),
+	equip_frontier_bracelet = armour("equip_frontier_bracelet", "Frontier Bracelet", "Frontier gathering bracelet.", EquipmentSlots.Accessory1, 2, { miningPower = 2 }, Rarity.Uncommon, 49, "set_frontier", "Frontier"),
+	equip_frontier_ring = armour("equip_frontier_ring", "Frontier Ring", "Frontier vitality ring.", EquipmentSlots.Accessory2, 1, { maxHealth = 13 }, Rarity.Uncommon, 44, "set_frontier", "Frontier"),
+	weapon_frontier_sword = weapon("weapon_frontier_sword", "Frontier Sword", "Frontier Melee weapon.", WeaponCategories.Melee, DamageTypes.Physical, 16, 8, 90, 0.55, Rarity.Uncommon, 62, 3, "Frontier"),
+	weapon_frontier_greatsword = weapon("weapon_frontier_greatsword", "Frontier Greatsword", "Frontier Heavy weapon.", WeaponCategories.Heavy, DamageTypes.Physical, 24, 10, 110, 0.9, Rarity.Uncommon, 67, 3, "Frontier"),
+	weapon_frontier_bow = weapon("weapon_frontier_bow", "Frontier Bow", "Frontier Ranged weapon.", WeaponCategories.Ranged, DamageTypes.Physical, 15, 40, 18, 0.7, Rarity.Uncommon, 62, 3, "Frontier"),
+	weapon_frontier_staff = weapon("weapon_frontier_staff", "Frontier Staff", "Frontier Mage weapon.", WeaponCategories.Mage, DamageTypes.Magic, 17, 32, 22, 0.75, Rarity.Uncommon, 62, 3, "Frontier"),
+	armour_veteran_helmet = armour("armour_veteran_helmet", "Veteran Helmet", "Veteran head armour.", EquipmentSlots.Helmet, 8, nil, Rarity.Rare, 65, "set_veteran", "Veteran"),
+	armour_veteran_chest = armour("armour_veteran_chest", "Veteran Chestplate", "Veteran chest armour.", EquipmentSlots.Chest, 13, nil, Rarity.Rare, 89, "set_veteran", "Veteran"),
+	armour_veteran_legs = armour("armour_veteran_legs", "Veteran Leggings", "Veteran leg armour.", EquipmentSlots.Legs, 9, nil, Rarity.Rare, 76, "set_veteran", "Veteran"),
+	armour_veteran_boots = armour("armour_veteran_boots", "Veteran Boots", "Veteran boots.", EquipmentSlots.Boots, 8, nil, Rarity.Rare, 60, "set_veteran", "Veteran"),
+	equip_veteran_bracelet = armour("equip_veteran_bracelet", "Veteran Bracelet", "Veteran gathering bracelet.", EquipmentSlots.Accessory1, 3, { miningPower = 3 }, Rarity.Rare, 61, "set_veteran", "Veteran"),
+	equip_veteran_ring = armour("equip_veteran_ring", "Veteran Ring", "Veteran vitality ring.", EquipmentSlots.Accessory2, 2, { maxHealth = 17 }, Rarity.Rare, 56, "set_veteran", "Veteran"),
+	weapon_veteran_sword = weapon("weapon_veteran_sword", "Veteran Sword", "Veteran Melee weapon.", WeaponCategories.Melee, DamageTypes.Physical, 20, 8, 90, 0.55, Rarity.Rare, 78, 5, "Veteran"),
+	weapon_veteran_greatsword = weapon("weapon_veteran_greatsword", "Veteran Greatsword", "Veteran Heavy weapon.", WeaponCategories.Heavy, DamageTypes.Physical, 29, 10, 110, 0.9, Rarity.Rare, 83, 5, "Veteran"),
+	weapon_veteran_bow = weapon("weapon_veteran_bow", "Veteran Bow", "Veteran Ranged weapon.", WeaponCategories.Ranged, DamageTypes.Physical, 19, 40, 18, 0.7, Rarity.Rare, 78, 5, "Veteran"),
+	weapon_veteran_staff = weapon("weapon_veteran_staff", "Veteran Staff", "Veteran Mage weapon.", WeaponCategories.Mage, DamageTypes.Magic, 21, 32, 22, 0.75, Rarity.Rare, 78, 5, "Veteran"),
+	armour_relic_helmet = armour("armour_relic_helmet", "Relic Helmet", "Relic head armour.", EquipmentSlots.Helmet, 10, nil, Rarity.Epic, 80, "set_relic", "Relic"),
+	armour_relic_chest = armour("armour_relic_chest", "Relic Chestplate", "Relic chest armour.", EquipmentSlots.Chest, 16, nil, Rarity.Epic, 107, "set_relic", "Relic"),
+	armour_relic_legs = armour("armour_relic_legs", "Relic Leggings", "Relic leg armour.", EquipmentSlots.Legs, 11, nil, Rarity.Epic, 92, "set_relic", "Relic"),
+	armour_relic_boots = armour("armour_relic_boots", "Relic Boots", "Relic boots.", EquipmentSlots.Boots, 10, nil, Rarity.Epic, 74, "set_relic", "Relic"),
+	equip_relic_bracelet = armour("equip_relic_bracelet", "Relic Bracelet", "Relic gathering bracelet.", EquipmentSlots.Accessory1, 4, { miningPower = 4 }, Rarity.Epic, 73, "set_relic", "Relic"),
+	equip_relic_ring = armour("equip_relic_ring", "Relic Ring", "Relic vitality ring.", EquipmentSlots.Accessory2, 3, { maxHealth = 21 }, Rarity.Epic, 68, "set_relic", "Relic"),
+	weapon_relic_sword = weapon("weapon_relic_sword", "Relic Sword", "Relic Melee weapon.", WeaponCategories.Melee, DamageTypes.Physical, 24, 8, 90, 0.55, Rarity.Epic, 94, 8, "Relic"),
+	weapon_relic_greatsword = weapon("weapon_relic_greatsword", "Relic Greatsword", "Relic Heavy weapon.", WeaponCategories.Heavy, DamageTypes.Physical, 34, 10, 110, 0.9, Rarity.Epic, 99, 8, "Relic"),
+	weapon_relic_bow = weapon("weapon_relic_bow", "Relic Bow", "Relic Ranged weapon.", WeaponCategories.Ranged, DamageTypes.Physical, 23, 40, 18, 0.7, Rarity.Epic, 94, 8, "Relic"),
+	weapon_relic_staff = weapon("weapon_relic_staff", "Relic Staff", "Relic Mage weapon.", WeaponCategories.Mage, DamageTypes.Magic, 25, 32, 22, 0.75, Rarity.Epic, 94, 8, "Relic"),
+	armour_relic_warden_chest = {
+		id = "armour_relic_warden_chest",
+		category = "Armour",
+		displayName = "Relic Warden Chest",
+		description = "Dungeon schematic chest variant. Bound first-clear craft.",
+		iconKey = "icon_armour_relic_warden_chest",
+		rarity = Rarity.Legendary,
+		stackLimit = 1,
+		tradable = false,
+		sellable = false,
+		dismantleEligible = false,
+		equipSlot = EquipmentSlots.Chest,
+		stats = { defense = 16, maxHealth = 12 },
+		setId = "set_relic",
+		appearanceId = "app_armour_relic_warden_chest",
+		transmogEligible = true,
+		bindOnPickup = true,
+		sellValue = 0,
+		bracket = "Relic",
+	},
+	equip_relic_explorer = {
+		id = "equip_relic_explorer",
+		category = "Equipment",
+		displayName = "Relic Explorer Charm",
+		description = "Optional dungeon accessory. Bound reward.",
+		iconKey = "icon_equip_relic_explorer",
+		rarity = Rarity.Epic,
+		stackLimit = 1,
+		tradable = false,
+		sellable = false,
+		dismantleEligible = false,
+		equipSlot = EquipmentSlots.Accessory1,
+		stats = { defense = 3, maxHealth = 16, attack = 2 },
+		setId = "set_relic",
+		appearanceId = "app_equip_relic_explorer",
+		transmogEligible = true,
+		bindOnPickup = true,
+		sellValue = 0,
+		bracket = "Relic",
 	},
 } :: { [string]: ItemDefinition }
 

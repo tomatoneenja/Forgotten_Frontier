@@ -6,6 +6,7 @@
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
 
 local Logger = require(ReplicatedStorage.Shared.Logger)
@@ -13,6 +14,7 @@ local Result = require(ReplicatedStorage.Shared.Result)
 local Npcs = require(ReplicatedStorage.Shared.definitions.Npcs)
 local Dialogue = require(ReplicatedStorage.Shared.definitions.Dialogue)
 local Quests = require(ReplicatedStorage.Shared.definitions.Quests)
+local WorldPresentation = require(ReplicatedStorage.Shared.definitions.WorldPresentation)
 
 local SCOPE = "NpcService"
 local TAG = "FF_Interactable"
@@ -44,54 +46,153 @@ local function colorFrom(rgb: { number }): Color3
 	return Color3.fromRGB(rgb[1] or 80, rgb[2] or 80, rgb[3] or 80)
 end
 
+local function templatesFolder(): Folder?
+	local templates = ServerStorage:FindFirstChild("Templates")
+	if templates == nil then
+		return nil
+	end
+	local chars = templates:FindFirstChild("Characters")
+	if chars and chars:IsA("Folder") then
+		return chars
+	end
+	return nil
+end
+
+local function groundY(x: number, z: number, fallback: number): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { Workspace.Terrain }
+	local hit = Workspace:Raycast(Vector3.new(x, 250, z), Vector3.new(0, -500, 0), params)
+	if hit then
+		return hit.Position.Y
+	end
+	return fallback
+end
+
+local function attachHeldItem(model: Model, role: string)
+	local itemName = WorldPresentation.HeldItemByRole[role]
+	if itemName == nil then
+		return
+	end
+	local templates = ServerStorage:FindFirstChild("Templates")
+	local items = templates and templates:FindFirstChild("Items")
+	local src = items and items:FindFirstChild(itemName)
+	local hand = model:FindFirstChild("RightHand") or model:FindFirstChild("Right Arm")
+	if src == nil or not src:IsA("Model") or hand == nil or not hand:IsA("BasePart") then
+		return
+	end
+	local held = src:Clone()
+	held.Name = "HeldItem"
+	held.Parent = model
+	local handle = held.PrimaryPart or held:FindFirstChild("Handle")
+	if handle and handle:IsA("BasePart") then
+		held:PivotTo(hand.CFrame * CFrame.new(0, -0.4, -0.2) * CFrame.Angles(math.rad(-20), 0, math.rad(80)))
+		for _, part in ipairs(held:GetDescendants()) do
+			if part:IsA("BasePart") then
+				part.Anchored = false
+				part.CanCollide = false
+				part.Massless = true
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = hand
+				weld.Part1 = part
+				weld.Parent = part
+			end
+		end
+	end
+end
+
+local function playLoop(model: Model, animationId: string)
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil then
+		return
+	end
+	local animator = humanoid:FindFirstChildOfClass("Animator")
+	if animator == nil then
+		animator = Instance.new("Animator")
+		animator.Parent = humanoid
+	end
+	local animation = Instance.new("Animation")
+	animation.AnimationId = animationId
+	local ok, track = pcall(function()
+		return animator:LoadAnimation(animation)
+	end)
+	if ok and track then
+		track.Looped = true
+		track:Play()
+	end
+end
+
 function NpcService:_makeModel(def: any): Model
-	local model = Instance.new("Model")
-	model.Name = "NPC_" .. def.id .. "_PH"
+	local spawnIndex = 1
+	for i, id in ipairs(Npcs.Ids) do
+		if id == def.id then
+			spawnIndex = i
+			break
+		end
+	end
 
-	local root = Instance.new("Part")
-	root.Name = "HumanoidRootPart"
-	root.Size = Vector3.new(2, 2, 1)
-	root.Anchored = true
-	root.CanCollide = false
-	root.Transparency = 1
-	root.Parent = model
+	local chars = templatesFolder()
+	local templateName = WorldPresentation.templateForNpc(def.id, def.ambient == true, spawnIndex)
+	local template = chars and chars:FindFirstChild(templateName)
+	local model: Model
+	if template and template:IsA("Model") then
+		model = template:Clone()
+		model.Name = "NPC_" .. def.id
+		for _, inst in ipairs(model:GetDescendants()) do
+			if inst:IsA("BaseScript") then
+				inst:Destroy()
+			elseif inst:IsA("BasePart") then
+				inst.Anchored = true
+				inst.CanCollide = false
+			end
+		end
+		local root = model:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			model.PrimaryPart = root
+		end
+		local y = groundY(def.spawn.x, def.spawn.z, def.spawn.y)
+		model:PivotTo(CFrame.new(def.spawn.x, y + 3, def.spawn.z))
+		attachHeldItem(model, def.role)
+		playLoop(model, WorldPresentation.Animations.npcIdle)
+	else
+		model = Instance.new("Model")
+		model.Name = "NPC_" .. def.id .. "_PH"
+		local root = Instance.new("Part")
+		root.Name = "HumanoidRootPart"
+		root.Size = Vector3.new(2, 2, 1)
+		root.Anchored = true
+		root.CanCollide = false
+		root.Transparency = 1
+		root.Parent = model
+		local torso = Instance.new("Part")
+		torso.Name = "Torso"
+		torso.Size = if def.ambient then Vector3.new(1.8, 2, 1) else Vector3.new(2.1, 2.2, 1.1)
+		torso.Anchored = true
+		torso.Color = colorFrom(def.palette.body)
+		torso.Material = Enum.Material.SmoothPlastic
+		torso.Parent = model
+		local head = Instance.new("Part")
+		head.Name = "Head"
+		head.Shape = Enum.PartType.Ball
+		head.Size = Vector3.new(1.2, 1.2, 1.2)
+		head.Anchored = true
+		head.Color = Color3.fromRGB(232, 206, 176)
+		head.Parent = model
+		model.PrimaryPart = root
+		local pos = Vector3.new(def.spawn.x, def.spawn.y, def.spawn.z)
+		root.CFrame = CFrame.new(pos + Vector3.new(0, 2, 0))
+		torso.CFrame = root.CFrame
+		head.CFrame = root.CFrame + Vector3.new(0, 1.6, 0)
+	end
 
-	local torso = Instance.new("Part")
-	torso.Name = "Torso"
-	torso.Size = if def.ambient then Vector3.new(1.8, 2, 1) else Vector3.new(2.1, 2.2, 1.1)
-	torso.Anchored = true
-	torso.Color = colorFrom(def.palette.body)
-	torso.Material = Enum.Material.SmoothPlastic
-	torso.Parent = model
-
-	local head = Instance.new("Part")
-	head.Name = "Head"
-	head.Shape = Enum.PartType.Ball
-	head.Size = Vector3.new(1.2, 1.2, 1.2)
-	head.Anchored = true
-	head.Color = Color3.fromRGB(232, 206, 176)
-	head.Parent = model
-
-	local accent = Instance.new("Part")
-	accent.Name = "Accent_PH"
-	accent.Size = Vector3.new(2.2, 0.25, 1.2)
-	accent.Anchored = true
-	accent.Color = colorFrom(def.palette.accent)
-	accent.Parent = model
-
-	model.PrimaryPart = root
-	local pos = Vector3.new(def.spawn.x, def.spawn.y, def.spawn.z)
-	root.CFrame = CFrame.new(pos + Vector3.new(0, 2, 0))
-	torso.CFrame = root.CFrame
-	head.CFrame = root.CFrame + Vector3.new(0, 1.6, 0)
-	accent.CFrame = root.CFrame + Vector3.new(0, 0.7, 0)
-
+	local headPart = model:FindFirstChild("Head")
+	local billboardParent: Instance = if headPart then headPart else (model.PrimaryPart :: Instance)
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "Nameplate"
 	billboard.Size = UDim2.new(0, 140, 0, 28)
-	billboard.StudsOffset = Vector3.new(0, 3.2, 0)
+	billboard.StudsOffset = Vector3.new(0, 2.4, 0)
 	billboard.AlwaysOnTop = true
-	billboard.Parent = head
+	billboard.Parent = billboardParent
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.fromScale(1, 1)
@@ -107,7 +208,7 @@ function NpcService:_makeModel(def: any): Model
 	model:SetAttribute("InteractType", "Talk")
 	model:SetAttribute("InteractRadius", def.range)
 	model:SetAttribute("DisplayName", def.displayName)
-	model:SetAttribute("PLACEHOLDER", true)
+	model:SetAttribute("PLACEHOLDER", template == nil)
 	CollectionService:AddTag(model, TAG)
 	return model
 end
@@ -146,10 +247,13 @@ function NpcService:_spawnAll()
 		local def = Npcs.get(npcId)
 		if def then
 			local model = self:_makeModel(def)
+			if def.hiddenUntilQuest then
+				model:SetAttribute("HiddenUntilQuest", def.hiddenUntilQuest)
+			end
 			model.Parent = runtime
 		end
 	end
-	Logger.info(SCOPE, "Spawned placeholder NPCs: " .. tostring(#Npcs.Ids))
+	Logger.info(SCOPE, "Spawned NPCs: " .. tostring(#Npcs.Ids))
 end
 
 function NpcService:_questActions(player: Player, npcId: string): { any }
@@ -221,6 +325,12 @@ function NpcService:HandleTalk(player: Player, info: any): Result.Result<any>
 	end
 
 	local def = Npcs.get(npcId)
+	if def and def.hiddenUntilQuest then
+		local activeGate = self._profiles:GetProfile(player)
+		if activeGate == nil or activeGate.data.quests.completed[def.hiddenUntilQuest] ~= true then
+			return Result.ok({ message = "No one is waiting here yet." })
+		end
+	end
 	self._quests:OnTalk(player, npcId)
 	self._quests:OnVisit(player, npcId)
 
@@ -255,6 +365,7 @@ function NpcService:HandleTalk(player: Player, info: any): Result.Result<any>
 
 	return Result.ok({
 		message = text,
+		openStorage = def ~= nil and def.storageNpc == true,
 		dialogue = {
 			npcId = npcId,
 			displayName = if def then def.displayName else npcId,

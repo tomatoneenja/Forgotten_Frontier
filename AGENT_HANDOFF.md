@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Forgotten Frontier
 
-**Purpose:** Standard cross-agent handoff contract. Every completing agent updates this file (and appends a dated entry under `docs/agent-handoffs/` when the change is substantial). Incoming agents read this **after** `AGENT_START_HERE.md`.
+**Purpose:** Standard cross-agent handoff contract. Incoming agents read this after `AGENT_START_HERE.md`.
 
 ---
 
@@ -8,14 +8,13 @@
 
 1. **No chat memory.** Treat repo + Studio as truth.  
 2. **Inspect before edit.** Git status, `PROJECT_STATUS.md`, this file, Studio place ID, Rojo map, relevant code.  
-3. **Status vocabulary:** `VERIFIED COMPLETE` | `IMPLEMENTED NOT VERIFIED` | `PARTIAL` | `MISSING` | `BLOCKED` | `POST-MVP`. Never mark complete without evidence in `TEST_EVIDENCE.md`.  
-4. **Smallest coherent batch.** Update `MVP_TRACEABILITY.csv` rows you touch.  
-5. **Assets:** Record candidates in `ASSET_SOURCING_REGISTER.csv`; place Studio instances in `CONTENT_ASSET_REGISTER.md`.  
-6. **Stop at approval gates** listed in `AGENT_START_HERE.md` / `AGENTS.md`.  
-7. **Do not publish, spend Robux, or touch production data.**  
-8. **Do not MCP-edit Rojo-managed scripts while `rojo serve` is connected.**  
-9. **Commit only when the owner asks.**  
-10. End every session with the completion report block below.
+3. **Status vocabulary:** `VERIFIED COMPLETE` | `IMPLEMENTED NOT VERIFIED` | `PARTIAL` | `MISSING` | `BLOCKED` | `POST-MVP`.  
+4. **Smallest coherent batch.**  
+5. **Do not publish, spend Robux, or touch production data.**  
+6. **Do not MCP-edit Rojo-managed scripts while `rojo serve` is connected.**  
+7. **Commit only when the owner asks.**  
+8. End every session with the completion report block below.  
+9. **Keep improving the documentation.** When owner feedback, a mistake, a slowdown or a verified result shows a better method, update `docs/ART_ENVIRONMENT_UI_WORKFLOW.md`, `docs/GAME_DESIGN_WORKFLOW.md` and the other relevant documentation in that same task. Record what to do, what not to do, and how to work for the best quality and the most efficient outcome. Do not leave a known lesson only in chat. Every later agent must do the same.
 
 ---
 
@@ -23,50 +22,69 @@
 
 | Field | Value |
 |-------|-------|
-| Date | 2026-12-22 |
-| Completing role | Phase 6 party / friends / profiles / social / safety |
+| Date | 2026-12-23 |
+| Completing role | Phase 2 Environment Rebuild Prompt B — Frontier Haven |
 | Branch | `main` |
-| Last committed SHA | `358e974` |
-| Working tree | Uncommitted Phase 0–6 code/docs |
+| Last committed SHA | `2899dbd` |
+| Working tree | Dirty; no Prompt B commit |
 | Dev place | Forgotten Frontier — Development `105526720975275` / universe `10792352391` |
-| Rojo | `default.project.json`; serve port **34872** |
-| Phase | 6 Solo Play foundations verified; two-client social still open |
-| Blocker | Owner approval to lock `[PH]` names/numbers. Two-client party still open. Trading/marketplace deferred by owner. Do not publish. |
-| Next task | Owner review; optional commit; two-client party verification; reserved hop party restore |
+| Place versions | 174 pre-rebuild source; 200 Haven backup save; 206 rebuilt Haven save; 210 layout revision; 219 straight-path revision; 223 city wall; 226 foliage pass undone. Backups `ServerStorage.FF_Haven_PreStraightPaths` and `ServerStorage.FF_Haven_PreCityWall`. |
+| Phase | Owner finished with Frontier Haven for now and will return later |
+| Next task | Leave Haven as it stands. Town wrap-up: `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`. |
+| Stop | Do not rebuild Greenveil, Ironridge, Ruins, Ashenwilds, Wayfarer, or Terrain |
+
+### Crownspire terrain, 2026-12-23
+
+Crownspire is live terrain only in the empty corridor between Greenveil and Ironridge. It is a chain of distinct peaks along a curved spine, with open valleys and no summit path. Summit is about Y 502 near `(28, 764)`. The owner does not want a path to the top, foliage or dressing. Do not restore `Workspace.World.Art.Crownspire`. Rollback is `ServerStorage.FF_Crownspire_PreSculpt`. Show concept images and wait for the owner's confirmation before any live terrain or live-art change. Do not treat an instruction to finish the task as permission to skip that review.
 
 ### What the next agent should do first
 
-1. Read `AGENT_START_HERE.md`, `PROJECT_STATUS.md`, `TEST_EVIDENCE.md` (`TE-2026-12-22-PHASE6`).  
-2. Read `docs/PARTY_STATE_AND_API.md` and `docs/SOCIAL_SAFETY_REPORT.md`.  
-3. Confirm Studio MCP place `105526720975275`. Save the place before reserved-hop tests.  
-4. Do not start trading/marketplace unless the owner expands Prompt 7 scope.
+1. Confirm Studio place `105526720975275`.
+2. Read `docs/ART_ENVIRONMENT_UI_WORKFLOW.md`, `docs/GAME_DESIGN_WORKFLOW.md` and `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`.
+3. Leave Frontier Haven as it stands. The owner is finished with the town for now and will return later.
+4. Do not restore the undone perimeter foliage. Do not rerun the old Prompt B Haven builder over the live town.
 
 ### Systems safe to extend
 
-- `src/shared/{PartyLogic,definitions/SocialCatalog}`  
-- `src/server/Services/{Party,Social,PartyStore}Service`  
-- `src/client/UI/{Party,Social}Controller`  
-- Studio `Workspace.World` geometry stays Studio-owned
+- Existing server services, remotes, schemas, catalogues, and live gameplay IDs
 
 ### Systems not ready / do not fake as complete
 
-- Two-client invite/accept/kick/transfer, party dungeon ready, shared kill progress  
-- Reserved hop party restore and partial teleport recovery  
-- Cross-server friend join  
-- Trading and marketplace  
-- Live leaderboards  
-- Final party/social art, animation, audio  
+- New authored world
+- Two-client party/marketplace/trade
+- Ambience audio
+- Final UI/art/VFX
 
 ---
 
 ## Latest completion report
 
-### Handoff report
-1. Outcome: partially completed
-2. Implemented: Experience PartyService, friends/inspect/privacy, curated signals/emotes, mute/block/report UI, quest share via experience party, dungeon party roster hook, co-op bonus/achievement hooks
-3. Changed: party/social services and UI, remotes, profile additive fields, dungeon/quest/event wiring, tracking docs
-4. Verification: unit 67/67; Studio Play Solo probes, UI screenshots, Galaxy A06 and Xbox simulator
-5. Evidence: `TE-2026-12-22-PHASE6`
-6. Remaining: two-client party flows, reserved hop restore, live friend join, trading/marketplace, placeholder UI/audio, owner lock of `[PH]` labels
-7. Approvals needed: lock provisional names/numbers; optional git commit; no publish
-8. Next handoff: two-client verification, then owner decision on deferred trading/marketplace
+### Handoff report — Haven town wrap-up
+1. Outcome: Frontier Haven is paused. The owner is finished with the town for now and will be back.
+2. Implemented: No new town geometry. The wrap-up is `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`.
+3. Changed: Handoff and workflow documentation only.
+4. Verification: Live Haven was inspected. `Haven.CityWall` remains. `Haven.WallFoliage` is absent.
+5. Evidence: Place version 226.
+6. Remaining: Part-built town art is draft. No Play session after the city wall.
+7. Approvals needed: None for this documentation wrap-up.
+8. Next handoff: Do not rebuild Haven. Wait until the owner returns to the town.
+
+### Handoff report — Haven city wall
+1. Outcome: Frontier Haven city wall and the west and east road gates built; awaiting owner review.
+2. Implemented: straight beveled city wall, four corner towers, west Greenveil gate, east Ironridge gate, and ties into the existing north and south gatehouses.
+3. Changed: `Workspace.World.Art.Haven.CityWall`; old low `Haven.Dressing.StoneWall` stubs removed; backup `ServerStorage.FF_Haven_PreCityWall`.
+4. Verification: Edit-mode overhead and player-height review. Gate passage checks were clear. Curtain plinths were seated in terrain.
+5. Evidence: TE-2026-12-23-HAVEN-CITY-WALL. Place version 223.
+6. Remaining: Part-built wall and gates are draft art. No Play session after this build.
+7. Approvals needed: owner review of the city wall.
+8. Next handoff: owner review of Haven before Prompt C.
+
+### Earlier handoff report
+1. Outcome: Prompt B Frontier Haven rebuilt; stopped for owner review
+2. Implemented: streets, arrival gate, square and Waystone, Adventurer's Hall, forge, market, storage, training, residences, waterfront, north exit, dressing and Haven marker skins
+3. Changed: `Workspace.World.Art.Haven`; backup `ServerStorage.FF_Phase2RebuildBackup_Haven`; kit `ServerStorage.Templates.Kits.FF_HavenKit`; `tools/environment/PromptBHavenKit.luau`, `PromptBHavenArch.luau`, `PromptBHavenBuilder.luau`
+4. Verification: 234 gameplay snapshot records unchanged; Edit captures of required Haven views; short Play spawn and service startup
+5. Evidence: TE-2026-12-22-PROMPT-B-HAVEN
+6. Remaining: Part-built architecture and blob-canopy trees are draft art; Haven uses about 5,360 BaseParts
+7. Approvals needed: owner review of Haven before Prompt C; optional git commit
+8. Next handoff: Prompt C after Haven approval

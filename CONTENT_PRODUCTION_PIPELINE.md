@@ -1,5 +1,7 @@
 # Content and Asset Production Pipeline
 
+**Current content guide:** Decide *what* content and assets to add from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. Run production through `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`. This pipeline remains the asset inspect/approve/register process.
+
 ## Standard pipeline
 
 1. **Define:** write the asset's gameplay purpose, visual role, target platform and performance budget.

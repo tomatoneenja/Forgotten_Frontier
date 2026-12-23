@@ -34,7 +34,7 @@ local function button(parent: Instance, name: string, text: string, size: UDim2,
 	return btn
 end
 
-function SocialController.new(life: any)
+function SocialController.new(life: any, deps: { economy: any? }?)
 	local player = Players.LocalPlayer
 	local playerGui = player:WaitForChild("PlayerGui") :: PlayerGui
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -98,6 +98,7 @@ function SocialController.new(life: any)
 	local reportBtn = button(panel, "Report", "Report", UDim2.new(0, 70, 0, 28), UDim2.new(0, 160, 0, 288), Theme.Danger)
 	local inviteBtn = button(panel, "Invite", "Invite", UDim2.new(0, 70, 0, 28), UDim2.new(0, 8, 0, 322), Theme.Teal)
 	local commendBtn = button(panel, "Commend", "Commend", UDim2.new(0, 88, 0, 28), UDim2.new(0, 84, 0, 322), Theme.Gold)
+	local tradeBtn = button(panel, "Trade", "Trade", UDim2.new(0, 70, 0, 28), UDim2.new(0, 180, 0, 322), Theme.Teal)
 
 	local socialScroll = Instance.new("ScrollingFrame")
 	socialScroll.Name = "Scroll"
@@ -224,6 +225,7 @@ function SocialController.new(life: any)
 			reportBtn.Position = UDim2.new(0, 160, 0, 170)
 			inviteBtn.Position = UDim2.new(0, 8, 0, 202)
 			commendBtn.Position = UDim2.new(0, 84, 0, 202)
+			tradeBtn.Position = UDim2.new(0, 180, 0, 202)
 			socialScroll.CanvasSize = UDim2.new(0, 0, 0, 240)
 		else
 			wheel.Size = UDim2.new(0, 280, 0, 220)
@@ -243,6 +245,7 @@ function SocialController.new(life: any)
 			reportBtn.Position = UDim2.new(0, 160, 0, 288)
 			inviteBtn.Position = UDim2.new(0, 8, 0, 322)
 			commendBtn.Position = UDim2.new(0, 84, 0, 322)
+			tradeBtn.Position = UDim2.new(0, 180, 0, 322)
 			socialScroll.CanvasSize = UDim2.new(0, 0, 0, 360)
 		end
 	end
@@ -311,6 +314,15 @@ function SocialController.new(life: any)
 		local targetId = selectedUserId or (if nearby then nearby.UserId else nil)
 		if targetId then
 			partyRemote:FireServer({ action = "Invite", targetUserId = targetId })
+		end
+	end)
+	life:Connect(tradeBtn.MouseButton1Click, function()
+		local nearby = nearbyPlayer()
+		local targetId = selectedUserId or (if nearby then nearby.UserId else nil)
+		if targetId and deps and deps.economy and typeof(deps.economy.RequestTrade) == "function" then
+			deps.economy:RequestTrade(targetId)
+		else
+			body.Text = "Select or stand near a player, then request a trade."
 		end
 	end)
 	life:Connect(muteBtn.MouseButton1Click, function()

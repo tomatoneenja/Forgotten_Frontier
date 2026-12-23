@@ -2,6 +2,8 @@
 
 Use one template per task. Replace bracketed text and keep the task small enough to review.
 
+**Current development:** Target content and acceptance criteria from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. Use the assigned prompt in `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`.
+
 ## Read-only inspection
 
 ```text
@@ -35,7 +37,7 @@ Reproduce it in the development experience, inspect logs and affected state, ide
 ## Visual asset / environment task
 
 ```text
-Create a draft of [asset/area/UI] consistent with the Game Design Bible.
+Create a draft of [asset/area/UI] consistent with the Game Design Bible and the MVP Content Bible.
 First propose a small visual plan and identify the Studio objects/assets to change. Keep the draft in the development experience. Check scale, readability, collisions, mobile performance and asset provenance. Capture screenshots. Do not overwrite or delete existing approved assets without approval. Register the asset only after review.
 ```
 

@@ -1,0 +1,176 @@
+stable_id,kind,region,subarea,planned_x,planned_y,planned_z,live_x,live_y,live_z,disposition,notes
+spawn_hub,spawn,hub,arrival,0,18.4,-80,0,19.2,-70,migrate,Keep one SpawnLocation
+checkpoint_hub,checkpoint,hub,plaza,0,18.4,-40,0,19.4,-40,migrate,
+checkpoint_softwood,checkpoint,greenveil,outerwood,-460,18.6,140,-520,21.9,180,migrate,Display Softwood Verge / Outerwood
+checkpoint_lanternmere,checkpoint,greenveil,silvermere,-700,12.4,-20,-732,14.2,-40,migrate,Display Lanternmere Pier / Silvermere
+checkpoint_copperdeep,checkpoint,ironridge,lower_pass,460,20.4,100,464.2,26.5,80,migrate,Display Copperdeep Camp / Lower Pass
+checkpoint_outpost,checkpoint,outpost,wayfarer,60,22.4,1680,20,19.4,1220,migrate,
+checkpoint_oldwatch,checkpoint,ruins,causeway,20,20.4,2140,0,24.2,2183.7,migrate,Display Oldwatch Gate / Broken Causeway
+checkpoint_ashenwilds,checkpoint,ashenwilds,ashen_trail,20,18.4,2920,126,14.3,3385.7,migrate,
+checkpoint_dungeon,checkpoint,dungeon,gate,20,18.6,3720,0,22.5,4020,migrate,
+craft_forge_01,interact,hub,blacksmith,-190,18.2,-16,-200,23.3,-8,migrate,Keep Anvil child
+merchant_frontier_blockout,interact,hub,market,188,18.2,-8,,,,migrate,DefinitionId merchant_frontier_01
+storage_bank_kiosk,interact,hub,storage,208,18.2,28,,,,migrate,
+marketplace_kiosk,interact,hub,market,168,18.2,18,,,,migrate,
+quest_board,interact,hub,hall,-48,18.2,32,,,,migrate,
+contract_board,interact,hub,hall,-28,18.2,32,,,,migrate,
+landmark_hub_beacon,landmark,hub,plaza,0,18.6,6,0,19.9,6,migrate,Keep TownBeacon_PH name
+RegionGateMarker,marker,hub,north_exit,0,18.4,168,,,,migrate,WorldController compass fallback
+craft_forge_oldwatch,interact,ruins,library,248,22.2,2368,,,,migrate,
+merchant_outpost_stall,interact,outpost,wayfarer,78,22.2,1692,,,,migrate,
+dungeon_gate,interact,dungeon,gate,20,22.4,3720,0,27.2,4020,migrate,Keep DungeonGateTalk_PH and TalkId
+shortcut_softwood,shortcut,greenveil,deepwood,-700,22.4,520,-640,23.3,520,migrate,Keep ShortcutId and matching DiscoverId stone
+shortcut_lanternmere,shortcut,greenveil,silvermere,-860,12.2,-20,-820,12.4,-40,migrate,Keep ShortcutId and matching DiscoverId stone
+shortcut_copperdeep,shortcut,ironridge,old_mines,720,16.4,200,762,12.6,160,migrate,Old Mine Lift terrain approach; keep DiscoverId stone
+shortcut_oldwatch,shortcut,ruins,depths,0,16.4,2580,0,30.1,2764,migrate,Keep ShortcutId and matching DiscoverId stone
+shortcut_rootbound,discovery,greenveil,grove,-980,20.4,760,-820,24.1,680,migrate,Hidden passage terrain only
+shortcut_repaired_bridge,discovery,ironridge,upper_ridge,860,36.4,980,780,23.4,1760,migrate,Future bridge; terrain approaches only
+shortcut_ancient_seal,discovery,ruins,depths,10,16.4,2760,20,21.5,2960,migrate,
+mine_copper_vein_01,resource,hub,approach,-28,18.4,24,-28,19.9,18,migrate,DefinitionId=node_copper_vein_01; keep Body/Anvil/Foliage children
+mine_copper_vein_02,resource,ironridge,lower_pass,340,20.4,90,280,25.9,80,migrate,DefinitionId=node_copper_vein_01; keep Body/Anvil/Foliage children
+mine_copper_vein_03,resource,ironridge,old_mines,680,16.4,210,719,10.3,160,migrate,DefinitionId=node_copper_vein_01; keep Body/Anvil/Foliage children
+mine_copper_rare_01,resource,ironridge,upper_ridge,940,48.4,460,918,51.6,200,migrate,DefinitionId=node_copper_vein_rare; keep Body/Anvil/Foliage children
+mine_stone_01,resource,greenveil,outerwood,-500,18.6,120,-560,23.8,140,migrate,DefinitionId=node_stone_deposit_01; keep Body/Anvil/Foliage children
+mine_coal_01,resource,greenveil,outerwood,-540,18.8,160,-600,25,120,migrate,DefinitionId=node_coal_seam_01; keep Body/Anvil/Foliage children
+node_iron_vein_blockout,resource,ironridge,old_mines,720,16.2,230,762,10.6,180,migrate,DefinitionId=node_iron_vein_01; keep Body/Anvil/Foliage children
+mine_iron_vein_02,resource,ironridge,old_mines,760,14.4,260,804,6.6,220,migrate,DefinitionId=node_iron_vein_01; keep Body/Anvil/Foliage children
+mine_tin_01,resource,ironridge,old_mines,700,15.4,190,733,7.9,140,migrate,DefinitionId=node_tin_vein_01; keep Body/Anvil/Foliage children
+mine_lumen_01,resource,ironridge,old_mines,740,14.8,180,705,7.8,120,migrate,DefinitionId=node_lumen_cluster_01; keep Body/Anvil/Foliage children
+mine_silver_01,resource,ironridge,upper_ridge,1020,54.4,540,1003,54.8,300,migrate,DefinitionId=node_silver_vein_01; keep Body/Anvil/Foliage children
+mine_gold_01,resource,ironridge,upper_ridge,1060,52.4,580,1045,53.2,340,migrate,DefinitionId=node_gold_vein_01; keep Body/Anvil/Foliage children
+mine_azure_01,resource,ironridge,deep_veins,860,12.4,40,1088,51.1,380,migrate,DefinitionId=node_azure_cluster_01; keep Body/Anvil/Foliage children
+mine_starsteel_01,resource,ashenwilds,ember_caves,-200,12.4,3160,200,7.6,3520,migrate,DefinitionId=node_starsteel_vein_01; keep Body/Anvil/Foliage children
+mine_emberstone_01,resource,ashenwilds,ember_caves,-240,12.2,3200,40,7.6,3480,migrate,DefinitionId=node_emberstone_deposit_01; keep Body/Anvil/Foliage children
+mine_ancient_01,resource,ashenwilds,ember_caves,-180,12.6,3220,288,11.2,3600,migrate,DefinitionId=node_ancient_crystal_01; keep Body/Anvil/Foliage children
+node_softwood_blockout,resource,greenveil,outerwood,-400,18.6,120,-440,24.6,140,migrate,DefinitionId=node_softwood_tree_01; keep Body/Anvil/Foliage children
+chop_softwood_02,resource,greenveil,outerwood,-440,18.8,170,-500,25.2,220,migrate,DefinitionId=node_softwood_tree_01; keep Body/Anvil/Foliage children
+chop_softwood_03,resource,greenveil,outerwood,-500,19.0,210,-560,25.9,300,migrate,DefinitionId=node_softwood_tree_01; keep Body/Anvil/Foliage children
+node_oak_blockout,resource,greenveil,deepwood,-640,21.4,340,-640,27,360,migrate,DefinitionId=node_oak_tree_01; keep Body/Anvil/Foliage children
+chop_oak_02,resource,greenveil,deepwood,-700,22.0,380,-700,27.3,400,migrate,DefinitionId=node_oak_tree_01; keep Body/Anvil/Foliage children
+chop_birch_01,resource,greenveil,deepwood,-760,22.4,430,-730,25.3,420,migrate,DefinitionId=node_birch_tree_01; keep Body/Anvil/Foliage children
+chop_bark_01,resource,greenveil,deepwood,-800,22.2,470,-780,24.8,450,migrate,DefinitionId=node_bark_tree_01; keep Body/Anvil/Foliage children
+chop_hollow_01,resource,greenveil,deepwood,-780,21.8,500,-760,24.4,440,migrate,DefinitionId=node_hollow_tree_01; keep Body/Anvil/Foliage children
+chop_blessed_01,resource,greenveil,grove,-960,20.6,640,-860,28.3,480,migrate,DefinitionId=node_blessed_tree_01; keep Body/Anvil/Foliage children
+chop_ancient_01,resource,greenveil,grove,-1040,20.4,680,-900,29.5,520,migrate,DefinitionId=node_ancient_tree_01; keep Body/Anvil/Foliage children
+chop_elderwood_01,resource,greenveil,grove,-1080,21.0,720,-940,37.9,560,migrate,DefinitionId=node_elderwood_tree_01; keep Body/Anvil/Foliage children
+chop_silverwood_01,resource,greenveil,grove,-1120,21.4,760,-1000,32.6,620,migrate,DefinitionId=node_silverwood_tree_01; keep Body/Anvil/Foliage children
+chop_corrupted_01,resource,greenveil,grove,-1100,20.8,800,-1020,29.7,650,migrate,DefinitionId=node_corrupted_tree_01; keep Body/Anvil/Foliage children
+chop_heartwood_01,resource,ashenwilds,cindered_grove,240,16.4,3220,-1040,29,680,migrate,DefinitionId=node_heartwood_tree_01; keep Body/Anvil/Foliage children
+chop_emberwood_01,resource,ashenwilds,ashen_trail,-40,18.2,3000,-40,27.9,3320,migrate,DefinitionId=node_emberwood_tree_01; keep Body/Anvil/Foliage children
+fish_haven_01,resource,hub,cove,18,8.4,-360,16,6.8,-430,migrate,DefinitionId=spot_haven_dock; keep Body/Anvil/Foliage children
+spot_pond_blockout,resource,greenveil,silvermere,-760,8.6,-40,-748,10.5,-72,migrate,DefinitionId=spot_pond_01; keep Body/Anvil/Foliage children
+fish_pond_02,resource,greenveil,silvermere,-840,8.4,-60,-820,6.4,-90,migrate,DefinitionId=spot_pond_01; keep Body/Anvil/Foliage children
+fish_greenveil_01,resource,greenveil,outerwood,-560,12.4,80,-610,24.3,80,migrate,DefinitionId=spot_greenveil_stream; keep Body/Anvil/Foliage children
+fish_silvermere_01,resource,greenveil,silvermere,-700,10.4,-8,-732,12.1,-48,migrate,DefinitionId=spot_silvermere_dock; keep Body/Anvil/Foliage children
+spot_lake_blockout,resource,greenveil,silvermere,-860,8.2,20,-800,6.4,20,migrate,DefinitionId=spot_lake_deep_01; keep Body/Anvil/Foliage children
+fish_lake_02,resource,greenveil,silvermere,-900,8.2,40,-840,7.7,40,migrate,DefinitionId=spot_lake_deep_01; keep Body/Anvil/Foliage children
+fish_reed_01,resource,greenveil,silvermere,-680,9.2,20,-700,9.5,20,migrate,DefinitionId=spot_reed_bank; keep Body/Anvil/Foliage children
+fish_waterfall_01,resource,greenveil,silvermere,-986,11.0,62,-860,6.4,40,migrate,DefinitionId=spot_waterfall_inlet; reseated to Silvermere waterfall plunge; keep Body/Anvil/Foliage children
+fish_island_01,resource,greenveil,silvermere,-800,8.4,10,-760,6.4,0,migrate,DefinitionId=spot_island_pool; keep Body/Anvil/Foliage children
+fish_ironridge_01,resource,ironridge,lower_pass,620,10.4,140,680,6.9,40,migrate,DefinitionId=spot_ironridge_river; keep Body/Anvil/Foliage children
+fish_library_01,resource,ruins,library,230,16.4,2360,176,24.8,2524,migrate,DefinitionId=spot_library_pool; keep Body/Anvil/Foliage children
+fish_hollow_01,resource,ruins,depths,0,8.4,2620,0,39.3,2780,migrate,DefinitionId=spot_hollow_depths; keep Body/Anvil/Foliage children
+fish_ruins_01,resource,ruins,temple,90,12.4,2480,90,20.5,2720,migrate,DefinitionId=spot_ruins_hidden; keep Body/Anvil/Foliage children
+fish_ashen_01,resource,ashenwilds,basin,0,8.4,3460,0,6.6,3600,migrate,DefinitionId=spot_ashen_lake; keep Body/Anvil/Foliage children
+fish_basin_01,resource,ashenwilds,basin,-70,8.4,3440,-70,6.6,3580,migrate,DefinitionId=spot_basin_inlet; keep Body/Anvil/Foliage children
+fish_starwater_01,resource,ashenwilds,basin,90,8.4,3480,90,6.6,3620,migrate,DefinitionId=spot_starwater_pool; keep Body/Anvil/Foliage children
+Spawn_Softwood_Boar_A,enemy_spawn,greenveil,outerwood,-480,18.6,200,-500,21.7,240,migrate,EnemyDefinitionId=enemy_wildlife_basic; reseat Y after sculpt
+Spawn_Softwood_Boar_B,enemy_spawn,greenveil,deepwood,-740,22.0,400,-700,23.5,400,migrate,EnemyDefinitionId=enemy_wildlife_basic; reseat Y after sculpt
+Spawn_Softwood_Boar_C,enemy_spawn,greenveil,grove,-1080,20.8,740,-980,28.1,640,migrate,EnemyDefinitionId=enemy_wildlife_basic; reseat Y after sculpt
+Spawn_Softwood_Thornling,enemy_spawn,greenveil,deepwood,-720,22.0,390,-680,24.6,380,migrate,EnemyDefinitionId=mob_thornling; reseat Y after sculpt
+Spawn_Softwood_Wolf,enemy_spawn,greenveil,deepwood,-840,22.4,500,-820,24.5,480,migrate,EnemyDefinitionId=mob_forest_wolf; reseat Y after sculpt
+Spawn_Softwood_GroveGuardian,enemy_spawn,greenveil,grove,-1040,20.6,700,-1000,27.4,640,migrate,EnemyDefinitionId=mob_grove_guardian; reseat Y after sculpt
+Spawn_Lantern_Slime_A,enemy_spawn,greenveil,silvermere,-860,12.2,40,-800,6.4,20,migrate,EnemyDefinitionId=enemy_slime_basic; reseat Y after sculpt
+Spawn_Lantern_Slime_B,enemy_spawn,greenveil,silvermere,-920,12.0,60,-860,6.4,40,migrate,EnemyDefinitionId=enemy_slime_basic; reseat Y after sculpt
+Spawn_Copper_Slime_A,enemy_spawn,ironridge,lower_pass,560,22.0,140,620,47.8,100,migrate,EnemyDefinitionId=enemy_slime_basic; reseat Y after sculpt
+Spawn_Copper_Slime_B,enemy_spawn,ironridge,old_mines,740,16.0,220,780,13.4,160,migrate,EnemyDefinitionId=enemy_slime_basic; reseat Y after sculpt
+Spawn_Copper_Crawler,enemy_spawn,ironridge,old_mines,760,14.4,200,740,6.9,140,migrate,EnemyDefinitionId=mob_cave_crawler; reseat Y after sculpt
+Spawn_Copper_MountainWolf,enemy_spawn,ironridge,upper_ridge,940,48.4,480,900,54.6,220,migrate,EnemyDefinitionId=mob_mountain_wolf; reseat Y after sculpt
+Spawn_Copper_Golem,enemy_spawn,ironridge,deep_veins,880,12.4,20,980,53.8,280,migrate,EnemyDefinitionId=mob_rock_golem; reseat Y after sculpt
+Spawn_Copper_Elite,enemy_spawn,ironridge,upper_ridge,1040,52.0,560,1040,52.3,320,migrate,EnemyDefinitionId=enemy_slime_elite; reseat Y after sculpt
+Spawn_Copper_MineWarden,enemy_spawn,ironridge,upper_ridge,1100,50.4,620,1120,46,380,migrate,EnemyDefinitionId=mob_mine_warden; reseat Y after sculpt
+Spawn_Oldwatch_Boar,enemy_spawn,ruins,causeway,80,20.0,2200,64,22,2246,migrate,EnemyDefinitionId=enemy_wildlife_basic; reseat Y after sculpt
+Spawn_Oldwatch_Stalker,enemy_spawn,ruins,causeway,60,20.0,2220,64,22,2246,migrate,EnemyDefinitionId=mob_ruin_stalker; reseat Y after sculpt
+Spawn_Oldwatch_Bandit_A,enemy_spawn,ruins,temple,-160,14.0,2360,128,21.9,2360,migrate,EnemyDefinitionId=enemy_bandit_basic; reseat Y after sculpt
+Spawn_Oldwatch_Bandit_C,enemy_spawn,ruins,temple,-200,13.6,2400,192,21.7,2391,migrate,EnemyDefinitionId=enemy_bandit_basic; reseat Y after sculpt
+Spawn_Oldwatch_Wraith,enemy_spawn,ruins,library,180,22.0,2420,-96,12.1,2474,migrate,EnemyDefinitionId=mob_hollow_wraith; reseat Y after sculpt
+Spawn_Oldwatch_Bandit_B,enemy_spawn,ruins,temple,-120,12.4,2440,-160,5.8,2515,migrate,EnemyDefinitionId=enemy_bandit_basic; reseat Y after sculpt
+Spawn_Oldwatch_Sentinel,enemy_spawn,ruins,library,220,22.2,2460,160,22.9,2619,migrate,EnemyDefinitionId=mob_ancient_sentinel; reseat Y after sculpt
+Spawn_Oldwatch_Guardian,enemy_spawn,ruins,depths,-80,10.4,2600,-128,21.8,2723,migrate,EnemyDefinitionId=mob_corrupted_guardian; reseat Y after sculpt
+Spawn_Oldwatch_RuinKeeper,enemy_spawn,ruins,depths,40,10.2,2660,96,20.9,2860,migrate,EnemyDefinitionId=mob_ruin_keeper; reseat Y after sculpt
+Spawn_Ashen_Brute,enemy_spawn,ashenwilds,ashen_trail,40,18.0,3040,40,13.3,3380,migrate,EnemyDefinitionId=mob_ashen_brute; reseat Y after sculpt
+Spawn_Ashen_Beast,enemy_spawn,ashenwilds,cindered_grove,200,16.4,3180,80,8.8,3440,migrate,EnemyDefinitionId=mob_corrupted_beast; reseat Y after sculpt
+Spawn_Ashen_EmberWraith,enemy_spawn,ashenwilds,ember_caves,-180,12.2,3180,-40,6.6,3480,migrate,EnemyDefinitionId=mob_ember_wraith; reseat Y after sculpt
+Spawn_Ashen_Champion,enemy_spawn,ashenwilds,basin,20,12.4,3500,27,6.6,3665,migrate,EnemyDefinitionId=mob_ancient_champion; reseat Y after sculpt
+Spawn_DungeonApproach_Acolyte,enemy_spawn,dungeon,approach,50,18.4,3660,50,19.9,3940,migrate,EnemyDefinitionId=mob_corrupted_acolyte; reseat Y after sculpt
+Spawn_DungeonApproach_Warden,enemy_spawn,dungeon,approach,-40,18.4,3660,-50,20.5,3940,migrate,EnemyDefinitionId=mob_sanctum_warden; reseat Y after sculpt
+collect_haven_old_tree,discovery,hub,plaza,18,18.4,14,18,19.6,14,migrate,Keep DiscoverId; not DiscoveryId
+lore_first_settlement,discovery,hub,plaza,-16,18.4,8,-16,19.9,8,migrate,Keep DiscoverId; not DiscoveryId
+region_forgotten_frontier,discovery,hub,north_exit,0,18.8,180,0,24.8,200,migrate,Keep DiscoverId; not DiscoveryId
+secret_region_overlook,discovery,hub,shoulder,40,22.4,200,0,24.1,240,migrate,Keep DiscoverId; not DiscoveryId
+journal_softwood_1,discovery,greenveil,outerwood,-500,18.8,180,-540,23.3,200,migrate,Keep DiscoverId; not DiscoveryId
+collect_softwood_charm,discovery,greenveil,deepwood,-660,21.6,360,-640,24.2,360,migrate,Keep DiscoverId; not DiscoveryId
+collect_greenveil_camp,discovery,greenveil,outerwood,-460,18.6,160,-520,22.8,180,migrate,Keep DiscoverId; not DiscoveryId
+quest_side_hollow_tree,discovery,greenveil,deepwood,-780,21.8,500,-760,21.6,440,migrate,Keep DiscoverId; not DiscoveryId
+collect_greenveil_shrine,discovery,greenveil,grove,-1020,20.4,660,-900,26.7,520,migrate,Keep DiscoverId; not DiscoveryId
+landmark_softwood_twins,discovery,greenveil,grove,-1080,21.0,740,-980,29.1,640,migrate,Keep DiscoverId; not DiscoveryId
+chest_softwood_hidden,discovery,greenveil,grove,-1120,20.8,780,-1020,26.3,660,migrate,Keep DiscoverId; not DiscoveryId
+journal_lanternmere_1,discovery,greenveil,silvermere,-700,12.6,0,-732,17.1,-20,migrate,Keep DiscoverId; not DiscoveryId
+collect_silvermere_marker,discovery,greenveil,silvermere,-700,12.4,-20,-732,15.1,-40,migrate,Keep DiscoverId; not DiscoveryId
+landmark_lantern_pier,discovery,greenveil,silvermere,-700,12.4,-20,-732,15.1,-40,migrate,Keep DiscoverId; not DiscoveryId
+collect_lanternmere_shell,discovery,greenveil,silvermere,-900,10.4,40,-840,8.7,40,migrate,Keep DiscoverId; not DiscoveryId
+chest_lanternmere_hidden,discovery,greenveil,silvermere,-940,10.2,20,-860,7.4,10,migrate,Keep DiscoverId; not DiscoveryId
+journal_copperdeep_1,discovery,ironridge,lower_pass,480,20.6,110,480,28.1,90,migrate,Keep DiscoverId; not DiscoveryId
+collect_ironridge_ledger,discovery,ironridge,lower_pass,450,20.4,100,450,26.1,80,migrate,Keep DiscoverId; not DiscoveryId
+landmark_copper_shaft,discovery,ironridge,old_mines,700,16.4,220,720,26.8,180,migrate,Keep DiscoverId; not DiscoveryId
+chest_copperdeep_hidden,discovery,ironridge,upper_ridge,940,48.4,460,918,51.6,200,migrate,Keep DiscoverId; not DiscoveryId
+collect_copperdeep_crystal,discovery,ironridge,deep_veins,860,12.4,40,1088,51.1,380,migrate,Keep DiscoverId; not DiscoveryId
+collect_ironridge_overlook,discovery,ironridge,upper_ridge,980,58.4,560,920,55.1,520,migrate,Keep DiscoverId; not DiscoveryId
+collect_ironridge_vein,discovery,ironridge,upper_ridge,1080,50.4,600,1100,48.3,360,migrate,Keep DiscoverId; not DiscoveryId
+landmark_outpost,discovery,outpost,wayfarer,60,22.4,1680,20,20.3,1220,migrate,Keep DiscoverId; not DiscoveryId
+lore_old_outpost,discovery,outpost,wayfarer,44,22.4,1668,4,20.8,1200,migrate,Keep DiscoverId; not DiscoveryId
+lore_ancient_seal,discovery,ruins,causeway,20,20.4,2060,0,23.7,2080,migrate,Keep DiscoverId; not DiscoveryId
+collect_ruins_causeway,discovery,ruins,causeway,20,20.4,2140,0,25,2140,migrate,Keep DiscoverId; not DiscoveryId
+lore_regional_guardian,discovery,ruins,temple,-40,16.4,2280,0,22.9,2300,migrate,Keep DiscoverId; not DiscoveryId
+journal_oldwatch_1,discovery,ruins,temple,-180,14.4,2340,20,20,2400,migrate,Keep DiscoverId; not DiscoveryId
+collect_ruins_library,discovery,ruins,library,250,22.4,2380,176,25.8,2524,migrate,Keep DiscoverId; not DiscoveryId
+collect_oldwatch_seal,discovery,ruins,temple,-220,12.4,2360,128,20.6,2515,migrate,Keep DiscoverId; not DiscoveryId
+collect_ruins_temple,discovery,ruins,temple,-240,12.4,2340,-180,6.7,2500,migrate,Keep DiscoverId; not DiscoveryId
+landmark_oldwatch_tower,discovery,ruins,depths,20,16.4,2540,40,17.3,2680,migrate,Keep DiscoverId; not DiscoveryId
+chest_oldwatch_hidden,discovery,ruins,depths,50,10.4,2640,70,21,2800,migrate,Keep DiscoverId; not DiscoveryId
+lore_lost_expedition,discovery,ashenwilds,ashen_trail,20,18.4,3000,20,23.1,3280,migrate,Keep DiscoverId; not DiscoveryId
+collect_ashen_expedition,discovery,ashenwilds,ashen_trail,48,18.2,2980,72,20.9,3257,migrate,Keep DiscoverId; not DiscoveryId
+lore_ashen_change,discovery,ashenwilds,cindered_grove,220,16.4,3200,60,11.7,3400,migrate,Keep DiscoverId; not DiscoveryId
+collect_ashen_basin,discovery,ashenwilds,basin,-20,10.4,3460,-20,7.6,3600,migrate,Keep DiscoverId; not DiscoveryId
+lore_ruins_dungeon,discovery,dungeon,approach,20,18.4,3600,20,22,3860,migrate,Keep DiscoverId; not DiscoveryId
+dungeon_oldwatch_entrance,discovery,dungeon,gate,20,18.6,3720,0,23.4,4020,migrate,Keep DiscoverId; not DiscoveryId
+lore_sanctum_purpose,discovery,dungeon,gate,32,18.6,3736,10,24.3,4040,migrate,Keep DiscoverId; not DiscoveryId
+npc_guide_mara,npc,hub,plaza,8,18.4,-8,8,4,-8,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_smith_brann,npc,hub,blacksmith,-186,18.2,-12,-210,4,-10,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_merchant_lira,npc,hub,market,186,18.2,-10,210,4,-10,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_warden_rook,npc,hub,north_exit,0,18.4,48,0,4,42,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_miner_tess,npc,ironridge,lower_pass,472,20.4,112,468,16,88,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_woodcutter_ash,npc,greenveil,outerwood,-468,18.6,156,-520,16,192,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_fisher_nel,npc,greenveil,silvermere,-708,12.4,-12,-764,10,-40,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_scout_sela,npc,outpost,wayfarer,48,22.4,1688,32,14,1220,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_archivist_orin,npc,hub,hall,-52,18.4,24,-48,4,24,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_town_a,npc,hub,plaza,18,18.4,8,18,4,8,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_town_b,npc,hub,market,176,18.2,8,196,4,6,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_miner,npc,ironridge,lower_pass,448,20.2,88,452,16,68,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_guard,npc,hub,north_exit,10,18.4,56,10,4,52,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_rowan_instructor,npc,hub,training,-28,18.4,36,-24,4,28,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_captain_orrin,npc,outpost,wayfarer,72,22.4,1696,12,14,1232,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_hobb_quartermaster,npc,hub,storage,212,18.2,22,232,4,18,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+npc_kael_scout,npc,ruins,causeway,36,20.2,2088,24,16,2320,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_fisher,npc,greenveil,silvermere,-724,12.2,-28,-756,10,-56,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_woodcutter,npc,greenveil,outerwood,-448,18.6,132,-508,16,168,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_smith_apprentice,npc,hub,blacksmith,-174,18.2,0,-198,4,4,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_scholar,npc,hub,hall,-36,18.4,18,-36,4,18,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_outpost,npc,outpost,wayfarer,40,22.4,1664,24,14,1208,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_traveler,npc,hub,plaza,22,18.4,-4,22,4,-4,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_child_placeholder,npc,hub,plaza,-6,18.4,14,-6,4,14,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+ambient_ridge_miner,npc,ironridge,lower_pass,492,20.6,120,488,16,96,migrate,Update Npcs.luau x/y/z; quest visits use catalog Y
+SafeZone_Hub,safe_zone,hub,haven,0,28,-20,,,,migrate,Planned size ~420 x 70 x 480; must not swallow Outerwood
+SafeZone_Outpost,safe_zone,outpost,wayfarer,60,30,1680,,,,migrate,"Compact pad, not a region-wide suppress"
+EventMarker_PH,event,ashenwilds,basin,0,12.4,3460,420,14,2100,migrate,Replace EventService hardcoded coords
+dungeon_interior_origin,instance,dungeon,sanctum,0,80,8200,0,80,8200,migrate,Keep isolated from overworld; rebuild interior to 500x700

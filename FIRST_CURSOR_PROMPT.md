@@ -1,5 +1,7 @@
 # First Cursor Prompt — Forgotten Frontier
 
+Historical first-setup prompt. The project is already initialized. Current agents start from `AGENT_START_HERE.md`, then `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` and `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`.
+
 Paste this after the project folder is open in Cursor, Roblox Studio is open to the separate development experience, Rojo is syncing and Studio MCP is connected.
 
 ```text

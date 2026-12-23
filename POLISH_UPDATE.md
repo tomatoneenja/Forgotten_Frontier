@@ -3,25 +3,33 @@
 Living backlog of every placeholder / missing mesh, icon, animation, VFX, SFX, and UI art.
 **Agents must add or update a row here whenever they introduce or leave a placeholder / nonexistent visual, animation, UI, VFX, or sound** (see `AGENTS.md`).
 
+Where `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` or `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` name `POLISH_BACKLOG.md`, keep this file as the living tracker. Prompt 0 also wrote `POLISH_BACKLOG.md` as the expansion-pack inventory; new placeholders still require a row here in the same task.
+
 | ID | Category | Current state | Intended final | Location/key | Linked system | Priority | Status |
 |----|----------|---------------|----------------|--------------|---------------|----------|--------|
 | PH-BASEPLATE | World | Hidden graybox plate | Hub/region ground | Workspace.Baseplate | Phase 3 world | P2 | Open |
-| PH-SPAWN | World | Placeholder plaza | Hub spawn plaza | Workspace.SpawnLocation | Phase 3 world | P2 | Open |
-| PH-TERRAIN | World | Graybox Parts plus Terrain mounds for hills | Authored terrain | Workspace.Terrain + GrayboxDecor.Terrain_PH | Phase 3 world | P2 | Open |
-| PH-HUB-KIT | World | Modular Part kit | Fantasy town kit | ServerStorage.Templates.Kits.Hub | Phase 3 world | P1 | Open |
-| PH-HUB-BUILDINGS | World | Kit-assembled shells | Blacksmith/merchant/bank/market/inn | Workspace.World.Hub | Phase 3 world | P1 | Open |
-| PH-HUB-BEACON | World | Part landmark | Magical plaza beacon | Workspace.World.Hub.TownBeacon_PH | Phase 3 world | P1 | Open |
+| PH-AMBIENCE-AUDIO | Audio | Seven `Workspace.World.Ambience` Parts exist with zero AudioPlayer/Sound descendants; live place has 0 AudioPlayers | Region ambience beds | Workspace.World.Ambience | World presentation | P2 | Open |
+| PH-SPAWN | World | Placeholder plaza spawn reseated to `(0, 18.2, -70)` on the route-revision Haven ground | Hub spawn plaza | Workspace.SpawnLocation | Phase 3 world | P2 | Open |
+| PH-TERRAIN | World | Prompt 1 geological voxel terrain: taller hills, ranges, ravines, and basins. Cliffs and some cuts remain faceted and undressed. | Authored terrain | Workspace.Terrain | Prompt 1 world | P2 | Open |
+| PH-CROWNPIRE | World | Crownspire is voxel terrain only: a chain of snowcapped peaks, cols and open valleys. Owner asked for no summit path, foliage or dressing. | Terrain-only snowcapped range | Workspace.Terrain | Crownspire | P2 | Owner review; do not dress or add a summit path |
+| PH-GATE1-WATER | World | Prompt 1 water: Haven cove, Silvermere, streams, Ironridge valley river, library pool, Ashen basin. Silvermere cliff waterfall is voxel terrain water. Shores remain graybox; fishing discs remain placeholders. | Authored lake, stream, waterfall, and basin shores | Workspace.Terrain | Prompt 1 world | P2 | Open |
+| PH-WATERFALL-SPLASH | VFX | Placeholder spray and mist at the Silvermere waterfall plunge. Built-in smoke particles, no approved splash texture, no mobile quality tier yet. | Authored waterfall splash, mist, and impact foam | Workspace.World.Ambience.WaterfallSplash_PH | Prompt 1 world | P2 | Open |
+| PH-GATE1-BOUNDS | World | Invisible collision bound Parts, including extra segments required by the 2048 size cap | Invisible world edge with no visible wall | Workspace.World.Boundaries | Gate 1 world | P2 | Open |
+| PH-HUB-KIT | World | Original Part modules in `FF_Prompt2_Haven`; `FF_Art` kept as a temporary study | Fantasy town kit | ServerStorage.Templates.Kits.FF_Prompt2_Haven | Prompt 2 world | P1 | Open |
+| PH-HUB-BUILDINGS | World | Compact Haven built from original Part wall, roof, door, and window modules | Varied Haven neighbourhood buildings | Workspace.World.Art.Haven | Prompt 2 world | P1 | Open |
+| PH-HAVEN-CITYWALL | World | Part-built city wall, corner towers, and west and east road gates | Approved final Haven enclosure meshes | Workspace.World.Art.Haven.CityWall | Prompt B | P1 | Draft built; awaiting owner review |
+| PH-HUB-BEACON | World | Generated standing-stone `HavenMonument`; hidden `TownBeacon_PH` kept for queries | Approved magical plaza landmark | Workspace.World.Art.Haven.Plaza.HavenMonument | Prompt 2 world | P1 | Open |
 | PH-HUB-SIGNS | World | Part signs | Readable wayfinding | Workspace.World.Hub.Sign_* | Phase 3 world | P1 | Open |
-| PH-BANK-KIOSK | World | Talk kiosk PLACEHOLDER | Bank building | Workspace.World.Hub.BankKiosk_PH | Economy | P2 | Open |
-| PH-MARKET-KIOSK | World | Talk kiosk PLACEHOLDER | Marketplace kiosk | Workspace.World.Hub.MarketKiosk_PH | Economy | P2 | Open |
-| PH-SUBAREA-SOFTWOOD | World | Green Part forest | Softwood Verge art | Workspace.World.Region.SoftwoodVerge | Phase 3 world | P1 | Open |
-| PH-SUBAREA-LANTERN | World | Teal Part wetlands | Lanternmere art | Workspace.World.Region.Lanternmere | Phase 3 world | P1 | Open |
-| PH-SUBAREA-COPPER | World | Mine Part cave | Copperdeep art | Workspace.World.Region.Copperdeep | Phase 3 world | P1 | Open |
-| PH-SUBAREA-OLDWATCH | World | Ruin Part camp | Oldwatch Ruins art | Workspace.World.Region.OldwatchRuins | Phase 3 world | P1 | Open |
-| PH-OUTPOST | World | Hut/merchant/boards | Frontier outpost | Workspace.World.Region.Outpost | Phase 3 world | P1 | Open |
-| PH-DUNGEON-GATE | World | Sealed Part gate | Dungeon exterior | Workspace.World.Region.DungeonEntrance | Phase 3 world | P1 | Open |
-| PH-CHECKPOINTS | World | Coloured pads | Checkpoint shrines | Workspace.World.Checkpoints | Exploration | P1 | Open |
-| PH-DISCOVERABLES | World | Cyan marker cubes | Landmarks/journals/chests/collectibles | Workspace.World.Discoverables | Exploration | P1 | Open |
+| PH-BANK-KIOSK | World | Storage interact kiosk PLACEHOLDER (`BankKioskTalk_PH`) | Bank building | Workspace.World.Hub.BankKiosk_PH | Economy | P2 | Open |
+| PH-MARKET-KIOSK | World | Marketplace interact kiosk PLACEHOLDER (`MarketKioskTalk_PH`) | Marketplace kiosk | Workspace.World.Hub.MarketKiosk_PH | Economy | P2 | Open |
+| PH-SUBAREA-SOFTWOOD | World | Greenveil draft oak, pine, fern, and boulder meshes across Outerwood, Deepwood, and Ancient Grove | Softwood Verge art | Workspace.World.Art.Greenveil | Prompt 2 world | P1 | Open |
+| PH-SUBAREA-LANTERN | World | Silvermere reeds, shore rocks, shore oaks, and a Part jetty; fishing discs remain | Lanternmere art | Workspace.World.Art.Greenveil.Silvermere | Prompt 2 world | P1 | Open |
+| PH-SUBAREA-COPPER | World | Ironridge pines, boulders, Part mine braces and rails | Copperdeep art | Workspace.World.Art.Ironridge | Prompt 2 world | P1 | Open |
+| PH-SUBAREA-OLDWATCH | World | Draft ruin columns, arches, and Part walls at causeway, temple, library, and depths | Oldwatch Ruins art | Workspace.World.Art.Ruins | Prompt 2 world | P1 | Open |
+| PH-OUTPOST | World | Wayfarer draft tents, pines, crates, barrels, and one lantern | Frontier outpost | Workspace.World.Art.Wayfarer | Prompt 2 world | P1 | Open |
+| PH-DUNGEON-GATE | World | Sanctum arch, columns, Part walls, and draft neon braziers | Dungeon exterior | Workspace.World.Art.SanctumApproach | Prompt 2 world | P1 | Open |
+| PH-CHECKPOINTS | World | Slate pads | Checkpoint shrines | Workspace.World.Checkpoints | Exploration | P1 | Open |
+| PH-DISCOVERABLES | World | Limestone stones | Landmarks/journals/chests/collectibles | Workspace.World.Discoverables | Exploration | P1 | Open |
 | PH-SHORTCUT-GATES | World | Colliding gate Parts | Physical shortcut art | Workspace.World.Region.ShortcutGate_* | Exploration | P1 | Open |
 | PH-UI-COMPASS-MAP | UI | Code-built compass + map | Polished compass/discovered map | FF_WorldNav | Exploration | P1 | Open |
 | PH-SFX-WORLD-BEDS | Audio | Silent/missing | Hub + subarea ambience | World audio | Phase 3 world | P2 | Open |
@@ -121,9 +129,9 @@ Living backlog of every placeholder / missing mesh, icon, animation, VFX, SFX, a
 | PH-HUB-GATE | World | Part arch, banner, and invisible RegionGateMarker | Authored town gate | Workspace.World.Hub.GateArch* | Phase 3 world | P1 | Open |
 | PH-MINE-SURROUND | World | Clustered MineHillRock_PH parts over the cave | Terrain cliffs / mine hill | Workspace.World.GrayboxDecor.Terrain_PH | Mining | P1 | Open |
 | PH-NATURE-DRESS | World | NatureDress_PH Part trees, rocks, bushes, cottages, path tufts | Authored foliage / prop kit | Workspace.World.GrayboxDecor.NatureDress_PH | Phase 3 world | P1 | Open |
-| PH-NPC-NAMED-RIGS | Character | Runtime Part mannequins `NPC_*_PH` with palette blocks and `[PH]` nameplates | Named NPC rigs, outfits, signature props | Workspace.World.NPCs.RuntimeNPCs_PH | Phase 4 NPCs | P0 | Open |
-| PH-NPC-AMBIENT | Character | Four shared ambient Part variants | Ambient NPC outfits on shared rig | RuntimeNPCs_PH ambient_* | Phase 4 NPCs | P1 | Open |
-| PH-NPC-ANIMS | Animation | No idle/talk/gesture/service animations; static Parts | NPC idle / talk / gesture / service set | Npc definitions | Phase 4 NPCs | P1 | Open |
+| PH-NPC-NAMED-RIGS | Character | Runtime R15 templates with role hats/held items and `[PH]` nameplates | Named NPC rigs, outfits, signature props | ServerStorage.Templates.Characters | Prompt 2 NPCs | P0 | Open |
+| PH-NPC-AMBIENT | Character | Six R15 ambient variants | Ambient NPC outfits on shared rig | NPC_Ambient_1..6 | Prompt 2 NPCs | P1 | Open |
+| PH-NPC-ANIMS | Animation | Generated idle/talk loops; gesture/service set still missing | NPC idle / talk / gesture / service set | WorldPresentation.Animations | Prompt 2 NPCs | P1 | Open |
 | PH-NPC-PORTRAITS | UI | Dialogue portrait label `PLACEHOLDER Portrait` | Per-NPC dialogue portraits | FF_Dialogue Portrait | Phase 4 dialogue | P1 | Open |
 | PH-DIALOGUE-UI | UI | Code-built dialogue panel and choice buttons | Authored dialogue panel art | FF_Dialogue | Phase 4 dialogue | P1 | Open |
 | PH-QUEST-JOURNAL-UI | UI | Code-built journal, tracker, pin/abandon buttons | Authored journal / tracker art | FF_QuestJournal | Phase 4 quests | P1 | Open |
@@ -139,7 +147,7 @@ Living backlog of every placeholder / missing mesh, icon, animation, VFX, SFX, a
 | PH-DUNGEON-ENEMIES | Character | Procedural slime/bandit/boar cubes | Dungeon enemy meshes/anims | enemy_dungeon_* | Phase 5 dungeon | P0 | Open |
 | PH-BOSS-WARDEN | Character | Large gold cube `The Bound Warden [PH]` | Distinct lock-fused boss mesh/anims | boss_bound_warden | Phase 5 boss | P0 | Open |
 | PH-BOSS-TELEGRAPH | VFX | Neon ground Parts `Telegraph_PH` | Readable authored telegraph VFX with mobile tier | Workspace.FF_Telegraphs | Phase 5 boss | P0 | Open |
-| PH-EVENT-GROUND | World | Teal/gold Part pad `EventMarker_PH` | Oldwatch event ground landmark | Workspace.World.Region.EventGround | Phase 5 events | P1 | Open |
+| PH-EVENT-GROUND | World | Basalt pad at Shattered Basin | Basin event ground landmark | Workspace.World.Region.EventGround | Prompt 2 events | P1 | Open |
 | PH-EVENT-RAIDERS | Character | Procedural muster raider cubes | Event enemy meshes/anims | enemy_event_raider | Phase 5 events | P1 | Open |
 | PH-BOSS-LOCK-SURGE | Character | Large gold cube event boss | Distinct regional event boss | boss_lock_surge | Phase 5 events | P0 | Open |
 | PH-DUNGEON-UI | UI | Code-built ready/progress/abandon banner | Authored dungeon/event HUD | FF_DungeonEvent | Phase 5 UI | P1 | Open |
@@ -151,6 +159,34 @@ Living backlog of every placeholder / missing mesh, icon, animation, VFX, SFX, a
 | PH-SOCIAL-SFX | Audio | Silent/missing invite, signal, and commend cues | Party/social SFX with mobile reductions | PartyService / SocialService toasts | Phase 6 audio | P2 | Open |
 | PH-EMOTE-ANIMS | Animation | Default Roblox wave/cheer/dance/laugh/point | Optional custom social emotes after polish | SocialCatalog.EMOTES | Phase 6 social | P2 | Open |
 | PH-FRIEND-WAYPOINT | VFX | Temporary gold Highlight on same-server friend | Authored friend waypoint marker | FF_FriendWaypoint | Phase 6 friends | P2 | Open |
+| PH-P1-NODES | Node | Labelled Part mines/trees for T1–T4 families and variants | Readable node models per visualFamily | Workspace.World.ResourceNodes `*_PH` | Mining / Woodcutting | P0 | Open |
+| PH-P1-SPOTS | Node | Labelled water pads for named bible fishing spots | Authored docks, streams, pools | Workspace.World.ResourceNodes `*Dock_PH` / `*Pool_PH` | Fishing | P0 | Open |
+| PH-P1-SPAWNS | Character | Transparent/red spawn parts + procedural enemy cubes for new families | Region silhouettes and anims | Workspace.World.EnemySpawns + FF_Enemies | Combat | P0 | Open |
+| PH-P1-DISCOVERIES | World | Cyan cubes + billboard labels for bible landmarks, lore, shortcuts | Authored landmark/lore props | Workspace.World.Discoverables | Exploration | P1 | Open |
+| PH-P1-ASHEN-CP | World | Gold pad `Checkpoint_Ashenwilds` | Ashenwilds approach shrine | Workspace.World.Checkpoints.Checkpoint_Ashenwilds | Exploration | P1 | Open |
+| PH-P1-NPCS | Character | Runtime R15 templates with role palettes; outfits still draft | Named/ambient authored rigs | RuntimeNPCs_PH | NPCs | P0 | Open |
+| PH-P1-ITEM-ICONS | UI | Original 128px category silhouettes uploaded; illustrated finals still later | 128px icon family | ItemIcons.luau | Inventory | P1 | Open |
+| PH-P1-GEAR-MESH | Item | Frontier/Veteran/Relic gear has no held/world meshes | Bracket appearances | Items appearanceId | Equipment | P1 | Open |
+| PH-P1-TOOL-MESH | Tool | Steel/masterwork/iron axe/rod templates missing; copper pickaxe remains only authored tool stub | Held tool models T2–T4 | tool_* | Gathering | P0 | Open |
+| PH-P1-STORAGE-UI | UI | Code-built `FF_Economy` storage panel | Authored storage UI | FF_Economy | Storage | P1 | Open |
+| PH-P1-MARKET-UI | UI | Code-built `FF_Economy` marketplace panel | Authored marketplace UI | FF_Economy | Marketplace | P1 | Open |
+| PH-P1-TRADE-UI | UI | Code-built `FF_Economy` trade panel | Authored trade UI | FF_Economy / FF_Social | Trade | P1 | Open |
+| PH-P1-CONSUME-SFX | Audio | Consumable use has no drink/heal SFX | Heal/bait/snack SFX | Inventory Use | Consumables | P2 | Open |
+| PH-P1-ACHIEVE-UI | UI | Achievement/title/bestiary data hooks only; no collection screens | Collection UI | Achievements.luau | Prompt 3 | P1 | Open |
+| PH-P2-MESH-KITS | World | Original generated meshes in `FF_Prompt2` are inspected drafts. `FF_Art` and `FF_Inno` remain temporary studies | Approved MeshPart kit family | ServerStorage.Templates.Kits.FF_Prompt2 | Prompt 2 world | P1 | Open |
+| PH-P2-WORLD-AUDIO | Audio | 8 Ambience anchors; 0 AudioPlayer or Sound instances in Workspace | Hub + region ambience and gameplay SFX | Workspace.World.Ambience | Prompt 2/3 audio | P2 | Open |
+| PH-P2-DUNGEON-INTERIOR | World | Runtime Part rooms with trim and four ChamberColumn pillars; `FF_Prompt2_Sanctum` kit stored | Authored sanctum interior kit | DungeonInterior.luau | Dungeon | P0 | Open |
+| PH-P2-DOCK | World | Prompt B waterfront: landing, pier, fish hut, woven net, moorings and rowboat, still Part-built | Final waterfront meshes if owner requests | Workspace.World.Art.Haven.Dock | Prompt B | P1 | Draft rebuilt |
+| PH-P2-SANCTUM-BRAZIER | World | Part braziers with neon ember blocks at the Sanctum gate | Authored brazier and flame VFX | Workspace.World.Art.SanctumApproach | Prompt 2 world | P2 | Open |
+| PH-P2-LANTERN-POSTS | World | FF_Art yellow-cube lantern posts still used on routes | Lantern mesh family | Workspace.World.Art | Prompt 2 world | P2 | Open |
+| PH-P2-NODE-SILHOUETTES | World | Restyled Part/cylinder trees, ore clusters, and glass fishing discs | Authored node meshes | Workspace.World.ResourceNodes | Gathering | P1 | Open |
+| PH-P2-DISCOVERY-STONES | World | Limestone discovery stones and slate checkpoint pads | Authored markers | Workspace.World.Discoverables / Checkpoints | Exploration | P1 | Open |
+| PH-P2R-HAVEN-LAYER | World | Prompt B rebuilt Haven with an original Part kit: framed walls, gables, plinths and dressed districts | Owner-approved final Haven meshes if the Part kit is not accepted | Workspace.World.Art.Haven | Prompt B | P1 | Draft rebuilt; awaiting owner review |
+| PH-P2R-FOLIAGE | World | Haven now uses Part-built pine, old, orchard and yard trees with blob canopies. Other regions still use the repeated AI meshes | Custom foliage families with 3+ variants | Workspace.World.Art | Prompt B | P0 | Open |
+| PH-P2R-SPAWN-DECAL | World | SpawnLocation and its decal are hidden under the ArrivalStone dressing | Keep the hidden spawn and arrival stone | Workspace.SpawnLocation | Prompt B | P1 | Replaced |
+| PH-P2R-RUINS-ASH | World | Buried ruin fragments and repeated red-crack burnt trees | Custom ruins civilisation kit and ash deadwood kit | Workspace.World.Art.Ruins / Ashenwilds | Prompt A audit | P1 | Open |
+| PH-P2R-HAVEN-PROPS | World | Haven stalls, dummies, furnace, hall map and trophies are Part-built draft props | Approved prop meshes | Workspace.World.Art.Haven | Prompt B | P2 | Open |
+| PH-P2R-REGIONAL-PATHS | World | Greenveil and Ironridge roads leave Haven as paved town roads; outside Haven they remain Roblox dirt | Physical decorated regional paths | Workspace.World | Owner direction 2026-12-23 | P2 | Future |
 
 **Priority legend:** P0 = blocks readable MVP loop polish, P1 = Phase 2 content polish, P2 = can wait for Phase 3+, P3 = remove/dev-only.
 

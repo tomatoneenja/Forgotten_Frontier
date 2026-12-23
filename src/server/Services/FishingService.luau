@@ -110,6 +110,10 @@ function FishingService:_validateRod(player: Player, spot): Result.Result<boolea
 	if toolDef == nil or toolDef.toolType ~= spot.requiredToolType then
 		return Result.publicErr(Result.Codes.MISSING_TOOL)
 	end
+	local needToolLevel = spot.requiredToolLevel or spot.requiredSkillLevel
+	if (toolDef.minSkillLevel or 1) < needToolLevel then
+		return Result.publicErr(Result.Codes.MISSING_TOOL)
+	end
 	if typeof(self._inventory.SetHeldFocus) == "function" then
 		self._inventory:SetHeldFocus(player, "Tool")
 	end

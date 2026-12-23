@@ -59,6 +59,9 @@ function ProgressionService:Start()
 			self:_onSpecializationAction(player, payload)
 		end)
 	end
+	self._profiles:OnProfileReady(function(player, _active)
+		self:_evaluateMilestones(player, nil)
+	end)
 end
 
 local function applyLevelUps(level: number, xp: number): (number, number, boolean)

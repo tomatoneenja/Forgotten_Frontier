@@ -38,7 +38,7 @@ return function(t)
 		elseif objective.type == "complete_dungeon" then
 			return WorldCatalog.isDiscovery(target)
 		elseif objective.type == "contribute_event" then
-			return target == "event_frontier_muster"
+			return target == "event_frontier_muster" or target == "event_lock_surge"
 		elseif objective.type == "assist_party" then
 			return target == "enemy_any" or Enemies.isValid(target)
 		end
@@ -98,10 +98,11 @@ return function(t)
 		expect.equal(ore.stages[1].objectives[1].targetId, "ore_copper")
 	end)
 
-	-- Main arc is a single prerequisite chain ending in resolution.
+	-- Main arc is a single prerequisite chain ending in the Hollow Sanctum climax.
 	t.test("main arc order is chained and ends in resolution", function()
 		expect.equal(Quests.MAIN_ORDER[1], "quest_main_arrival")
-		expect.equal(Quests.MAIN_ORDER[#Quests.MAIN_ORDER], "quest_main_resolution")
+		expect.equal(Quests.MAIN_ORDER[#Quests.MAIN_ORDER], "quest_main_hollow_sanctum")
+		expect.truthy(Quests.isValid("quest_main_resolution"))
 		for i = 2, #Quests.MAIN_ORDER do
 			local def = Quests.get(Quests.MAIN_ORDER[i])
 			expect.truthy(def ~= nil)
@@ -112,7 +113,7 @@ return function(t)
 
 	-- Permanent contracts remain listed independently of daily rotation.
 	t.test("permanent contracts stay available beside rotation pools", function()
-		expect.equal(#Contracts.PermanentIds, 5)
+		expect.equal(#Contracts.PermanentIds, 15)
 		expect.truthy(Contracts.RefreshExplanation ~= nil)
 		expect.truthy(#Contracts.DailyPool >= 3)
 		expect.truthy(#Contracts.WeeklyPool >= 1)
@@ -121,6 +122,10 @@ return function(t)
 	-- Named cast stays small and ambient variants reuse the same registry.
 	t.test("npc registry includes named cast and ambient variants", function()
 		expect.truthy(Npcs.isValid("npc_guide_mara"))
+		expect.truthy(Npcs.isValid("npc_rowan_instructor"))
+		expect.truthy(Npcs.isValid("npc_captain_orrin"))
+		expect.truthy(Npcs.isValid("npc_hobb_quartermaster"))
+		expect.truthy(Npcs.isValid("npc_kael_scout"))
 		expect.truthy(Npcs.get("ambient_town_a").ambient)
 		expect.equal(Npcs.isValid("npc_missing"), false)
 	end)

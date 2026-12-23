@@ -4,6 +4,8 @@
 **Stable IDs:** `dungeon_sealed_watch` (run), entrance discovery remains `dungeon_oldwatch_entrance`.  
 **Do not treat `[PH]` labels as owner-approved.**
 
+**Current content guide:** Authored dungeon content to add now comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` (Hollow Sanctum and related records). This file remains Phase 5 implementation evidence. Preserve existing dungeon IDs and record mapping.
+
 ---
 
 ## Theme and narrative reason

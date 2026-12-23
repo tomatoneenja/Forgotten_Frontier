@@ -4,12 +4,17 @@
 
 ## Start here
 
-1. Read `Game_Design_Bible.docx` or `Game_Design_Bible.md`.
-2. Read `DECISION_RECONSTRUCTION_NOTES.md` and `decision_register.csv` so inferred early rows are clearly understood.
-3. Follow `CURSOR_SETUP_GUIDE.md` to configure Cursor, Roblox Studio MCP, Rojo and Git.
-4. Open `project-template/` as the starter project (or copy its contents into your actual project root).
-5. Use `FIRST_CURSOR_PROMPT.md` for a read-only environment audit.
-6. Build the first end-to-end vertical slice using `MVP_ROADMAP.md`.
+The project is already initialized. For current development:
+
+1. Read `AGENTS.md` and `AGENT_START_HERE.md`.
+2. Read the current MVP content guides:
+   - `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` — authored content to add
+   - `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` — Prompts 0–4 production sequence
+3. Read `Game_Design_Bible.md`, `DECISION_RECONSTRUCTION_NOTES.md` and `decision_register.csv` for locked behaviour and decisions.
+4. Follow `CURSOR_SETUP_GUIDE.md` only if the local toolchain still needs setup.
+5. Do not rebuild the first vertical slice. Preserve existing Phase 0–6 foundations and continue from Expansion Pack Prompt 0 unless the owner assigns another prompt.
+
+Historical starter steps below remain as setup history.
 
 ## Included files
 
@@ -26,6 +31,8 @@
 - `CONTENT_PRODUCTION_PIPELINE.md` — asset generation, approval and integration.
 - `.cursor/rules/game-project.mdc` — persistent project rules.
 - `project-template/` — minimal Rojo starter scaffold.
+- `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` — current authored MVP content guide.
+- `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` — current production prompt sequence.
 
 ## Decision record integrity
 
@@ -44,4 +51,4 @@ Two later decisions resolve conflicts: #257 supersedes earlier private-server di
 
 ## First build target
 
-A small grayboxed hub/region where a new player can spawn, receive an intro objective, perform one basic activity, earn XP/resources, receive and equip/use an upgrade, save, leave and rejoin without losing progress. Prove this loop before creating a large world or a big asset catalogue.
+The original first-slice target was a small grayboxed hub/region proving spawn, intro objective, one activity, reward, upgrade, save and rejoin. That foundation already exists. Current development builds the authored MVP content in `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` using the Expansion Pack v3 sequence.

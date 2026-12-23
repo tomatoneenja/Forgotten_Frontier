@@ -41,6 +41,12 @@ local EVENT_NAMES = {
 	RemoteNames.PartyUpdate,
 	RemoteNames.SocialAction,
 	RemoteNames.SocialUpdate,
+	RemoteNames.StorageAction,
+	RemoteNames.StorageUpdate,
+	RemoteNames.MarketplaceAction,
+	RemoteNames.MarketplaceUpdate,
+	RemoteNames.TradeAction,
+	RemoteNames.TradeUpdate,
 }
 
 
@@ -231,6 +237,30 @@ end
 
 function RemotesBootstrap.getSocialUpdate(): RemoteEvent
 	return getEvent(RemoteNames.SocialUpdate)
+end
+
+function RemotesBootstrap.getStorageAction(): RemoteEvent
+	return getEvent(RemoteNames.StorageAction)
+end
+
+function RemotesBootstrap.getStorageUpdate(): RemoteEvent
+	return getEvent(RemoteNames.StorageUpdate)
+end
+
+function RemotesBootstrap.getMarketplaceAction(): RemoteEvent
+	return getEvent(RemoteNames.MarketplaceAction)
+end
+
+function RemotesBootstrap.getMarketplaceUpdate(): RemoteEvent
+	return getEvent(RemoteNames.MarketplaceUpdate)
+end
+
+function RemotesBootstrap.getTradeAction(): RemoteEvent
+	return getEvent(RemoteNames.TradeAction)
+end
+
+function RemotesBootstrap.getTradeUpdate(): RemoteEvent
+	return getEvent(RemoteNames.TradeUpdate)
 end
 
 function RemotesBootstrap.getDebugEcho(): RemoteFunction?

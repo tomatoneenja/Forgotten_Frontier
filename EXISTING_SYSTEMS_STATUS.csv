@@ -1,0 +1,39 @@
+id,domain,system,classification,files,evidence,notes
+SYS-ROJO,toolchain,Rojo project mapping,working_and_tested,default.project.json; rokit.toml,TE-2026-12-21-ROJO,Root map; $ignoreUnknownInstances true
+SYS-BOOT,runtime,Server/client bootstrap and service registry,working_and_tested,src/server/ServerBootstrap.server.luau; src/client/ClientBootstrap.client.luau; src/server/Services/ServiceRegistry.luau,TE-2026-12-22-PROMPT1,Preserve
+SYS-REMOTES,networking,Named remotes and RemoteGate rate limits,working_and_tested,src/shared/RemoteNames.luau; src/server/RemotesBootstrap.luau; src/server/Services/RemoteGate.luau,TE-2026-12-21-PHASE2-GATE,Validate payloads; do not rename
+SYS-PROFILE,persistence,ProfileService schema v1 session lock fail-closed,working_and_tested,src/server/Services/ProfileService.luau; src/server/ProfileDefaults.luau; src/shared/Config.luau,TE-2026-12-21-PHASE2-GATE,FF_Dev_PlayerProfiles_v1; SCHEMA_VERSION 1
+SYS-TX,persistence,TransactionService idempotent mutations,working_and_tested,src/server/Services/TransactionService.luau,TE-2026-12-21-PHASE2-GATE,Preserve
+SYS-INV,items,Inventory equipment capacity 20,working_and_tested,src/server/Services/InventoryService.luau; src/shared/definitions/Items.luau,TE-2026-12-22-PROMPT1,149 items
+SYS-PROG,skills,Skills XP levels specializations,working_and_tested,src/server/Services/ProgressionService.luau; src/shared/definitions/Skills.luau,TE-2026-12-21-PHASE2-GATE,Five launch skills
+SYS-GATHER,skills,Mining and woodcutting nodes,working_and_tested,src/server/Services/GatheringService.luau; src/shared/definitions/Nodes.luau,TE-2026-12-22-PROMPT1,Live nodes are Studio instances with DefinitionId/InteractId
+SYS-FISH,skills,Fishing cast reel spots,working_and_tested,src/server/Services/FishingService.luau; src/shared/definitions/FishingSpots.luau,TE-2026-12-21-PHASE2-GATE,Not every Prompt 1 spot recast this audit
+SYS-CRAFT,crafting,Smithing recipes stations,working_and_tested,src/server/Services/CraftingService.luau; src/shared/definitions/Recipes.luau,TE-2026-12-22-PROMPT1,72 recipes; forge interact craft_forge_01
+SYS-COMBAT,combat,Server combat validation death respawn,working_and_tested,src/server/Services/CombatService.luau; src/client/Controllers/CombatController.luau,TE-2026-12-21-PHASE2-GATE,Client sends intent only
+SYS-ENEMY,combat,Enemy AI spawn population loot hooks,working_and_tested,src/server/Services/EnemyService.luau; src/shared/definitions/Enemies.luau,TE-2026-12-22-PROMPT1,Reads World.EnemySpawns EnemyDefinitionId
+SYS-LOOT,combat,Loot tables first-clear flags,working_and_tested,src/server/Services/LootService.luau; src/shared/definitions/LootTables.luau,TE-2026-12-22-PROMPT1,Elite first-clear from live elite kill still open
+SYS-NPC,narrative,Runtime NPC spawn dialogue talk,working_and_tested,src/server/Services/NpcService.luau; src/shared/definitions/Npcs.luau; src/shared/definitions/Dialogue.luau,TE-2026-12-22-PROMPT1,Templated NPCs raycast Terrain from catalog x/z; placeholder NPCs use catalog Y; quests still read catalog Y
+SYS-QUEST,narrative,Quest engine journal rewards,working_and_tested,src/server/Services/QuestService.luau; src/shared/definitions/Quests.luau; src/shared/QuestLogic.luau,TE-2026-12-22-PHASE4-CLOSEOUT,54 quests; NPC visit ticks and journal markers use catalog spawn XYZ; beacon visit uses TownBeacon_PH
+SYS-CONTRACT,narrative,Contracts commissions boards,present_unverified,src/server/Services/ContractService.luau; src/shared/definitions/Contracts.luau,TE-2026-12-22-PROMPT1,Discover/event/dungeon verbs still Gather/Defeat stand-ins KI-034
+SYS-WORLD,world,Checkpoints discoveries safe zones shortcuts fall recovery,working_and_tested,src/server/Services/WorldService.luau; src/shared/definitions/WorldCatalog.luau; src/client/Controllers/WorldController.luau,TE-2026-12-22-GATE1,Scans Workspace.World folders and attributes
+SYS-DUNGEON,dungeon,Instance lifecycle reserved hop interior builder,working_and_tested,src/server/Services/DungeonService.luau; src/server/DungeonInterior.luau; src/shared/definitions/Dungeons.luau,TE-2026-12-22-PHASE5-BLOCKERS,Interior template 53x16.5x219 at z~8295; overworld gate must survive
+SYS-ENCOUNTER,dungeon,Encounter framework boss telegraphs,working_and_tested,src/server/Services/EncounterService.luau; src/server/Services/BossService.luau; src/shared/EncounterLogic.luau,TE-2026-12-22-PHASE5,Bound Warden placeholder presentation
+SYS-EVENT,events,Regional events Lock Surge contribution,partial,src/server/Services/EventService.luau; src/shared/definitions/Events.luau,TE-2026-12-22-PHASE5,"Natural 25 min timer not waited; EventGround empty in Edit; runtime marker hardcoded (420,14,2100)"
+SYS-CONTRIB,events,Contribution and AFK floors,partial,src/server/Services/ContributionService.luau,TE-2026-12-22-PHASE5,Dungeon AFK chest not separately walked
+SYS-PARTY,social,Experience party invite ready leadership,partial,src/server/Services/PartyService.luau; src/shared/PartyLogic.luau; src/client/UI/PartyController.luau,TE-2026-12-22-PHASE6,Two-client invite/kick/transfer not run
+SYS-SOCIAL,social,Inspect privacy friends signals TextService filter,partial,src/server/Services/SocialService.luau; src/client/UI/SocialController.luau,TE-2026-12-22-PHASE6,Live mute/block needs second player
+SYS-STORAGE,economy,Personal bank storage,present_unverified,src/server/Services/StorageService.luau,TE-2026-12-22-PROMPT1,Deposit/withdraw probed; bank kiosk storage_bank_kiosk
+SYS-MARKET,economy,Fixed-price marketplace,present_unverified,src/server/Services/MarketplaceService.luau,TE-2026-12-22-PROMPT1,List/cancel probed; two-client buy not run
+SYS-TRADE,economy,Direct player trade,present_unverified,src/server/Services/TradeService.luau,TE-2026-12-22-PROMPT1,Two-client trade not run
+SYS-MERCHANT,economy,NPC merchant buy sell,working_and_tested,src/server/Services/MerchantService.luau; src/shared/definitions/Merchants.luau,TE-2026-12-22-PROMPT1,merchant_frontier_blockout and merchant_outpost_stall
+SYS-ACH,progression,Achievements,present_unverified,src/server/Services/AchievementService.luau; src/shared/definitions/Achievements.luau,TE-2026-12-22-PROMPT1,31 records; not every achievement play-walked
+SYS-UI,presentation,HUD inventory journal dialogue economy party social,partial,src/client/UI/*; src/client/Controllers/*,TE-2026-12-22-PROMPT2,Functional code-built UI; Prompt 3 restyle not started
+SYS-ANIM,presentation,NPC/gather/combat animation IDs,partial,src/shared/definitions/WorldPresentation.luau; ServerStorage.Templates.Animations,TE-2026-12-22-PROMPT2,Four clips registered
+SYS-VFX,presentation,Combat/quest/world VFX,partial,POLISH_UPDATE.md,KI-011,Placeholder telegraphs and effects
+SYS-AUDIO,presentation,World ambience and gameplay SFX,missing,Workspace.World.Ambience; POLISH_UPDATE.md,live Edit census 2026-12-22,Seven ambience Parts exist with zero AudioPlayer/Sound descendants; no AudioPlayer found in place
+SYS-ART,presentation,World art kits occupancy,obsolete,Workspace.World.Art,live screenshots 2026-12-22,3605 descendants; 35 House_Medieval clones; replace after allowlist approval
+SYS-TERRAIN,world,Overworld Terrain heightfield,obsolete,Workspace.Terrain,live screenshots 2026-12-22,Playable but visually failed; rebuild after approval
+SYS-LB,social,Live leaderboards,missing,none,PROJECT_STATUS.md,Deferred; needs published experience
+SYS-MON,economy,Monetization cosmetics,missing,Config.IS_PRODUCTION false,AGENTS.md,Intentionally inactive
+SYS-TEST,qa,Unit harness,working_and_tested,tests/UnitTest; ServerStorage.UnitTest,TE-2026-12-22-ROUTE,Last recorded 82/82; not re-run this read-only prompt
+SYS-DEBUG,qa,Debug panel and debug remotes,working_and_tested,src/client/Debug/DebugPanel.luau; src/server/Services/DebugRemoteService.luau,TE-2026-12-21-FOUNDATION-RUNTIME,Dev only via FeatureFlags

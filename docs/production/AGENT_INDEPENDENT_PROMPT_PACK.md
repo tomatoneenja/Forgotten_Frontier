@@ -2,6 +2,12 @@
 
 # Agent-Independent, Asset-Complete Cursor Production Prompt Pack
 
+> **Historical pack — original Phases 0–6.** Current building and content work follow:
+> - `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`
+> - `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`
+>
+> Do not restart this pack’s original phase sequence. Use it only as history for the foundations those phases already built. Where this file names `POLISH_BACKLOG.md` or similar, the live placeholder backlog is `POLISH_UPDATE.md`.
+
 **Version:** 2.0 --- Expanded production specification\
 **Project root:** `D:\Forgotten_Frontier`\
 **Rojo project:** `D:\Forgotten_Frontier\project-template`\

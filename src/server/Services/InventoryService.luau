@@ -48,6 +48,8 @@ function InventoryService.new(deps: {
 		_actionRemote = deps.inventoryActionRemote,
 		_recentTokens = {} :: { [string]: number },
 		_lootService = nil :: any,
+		_combatService = nil :: any,
+		_storageOverflow = nil :: any,
 		_heldFocus = {} :: { [number]: HeldFocus },
 	}, InventoryService)
 	return self
@@ -818,6 +820,13 @@ function InventoryService:AddItem(player: Player, definitionId: string, quantity
 
 	while remaining > 0 do
 		if #data.inventory.items >= Config.INVENTORY_CAPACITY then
+			if self._storageOverflow and typeof(self._storageOverflow.TryAdd) == "function" then
+				local overflow = self._storageOverflow:TryAdd(player, definitionId, remaining)
+				if overflow.ok then
+					remaining = 0
+					break
+				end
+			end
 			self._profiles:MarkDirty(player)
 			self:PushSnapshot(player)
 			return Result.publicErr(Result.Codes.INVENTORY_FULL)
@@ -828,6 +837,7 @@ function InventoryService:AddItem(player: Player, definitionId: string, quantity
 			definitionId = definitionId,
 			quantity = stack,
 			acquiredAt = now(),
+			boundToUserId = if def.bindOnPickup then player.UserId else nil,
 		}
 		table.insert(data.inventory.items, instance)
 		remaining -= stack
@@ -1294,6 +1304,8 @@ function InventoryService:_onAction(player: Player, payload: any)
 		else
 			result = Result.publicErr(Result.Codes.DISABLED)
 		end
+	elseif action == "Use" then
+		result = self:UseItem(player, payload.instanceId)
 	elseif action == "Enhance" then
 		if self._lootService and typeof(self._lootService.EnhanceItem) == "function" then
 			local enh = self._lootService:EnhanceItem(player, payload.instanceId)
@@ -1320,6 +1332,58 @@ end
 
 function InventoryService:SetLootService(lootService: any)
 	self._lootService = lootService
+end
+
+function InventoryService:SetCombatService(combatService: any)
+	self._combatService = combatService
+end
+
+function InventoryService:SetStorageOverflow(storageService: any)
+	self._storageOverflow = storageService
+end
+
+function InventoryService:IsEquipped(player: Player, instanceId: string): boolean
+	local active, data = self:_getData(player)
+	if active == nil or data == nil then
+		return false
+	end
+	for _, equippedId in pairs(data.inventory.equipment) do
+		if equippedId == instanceId then
+			return true
+		end
+	end
+	return false
+end
+
+function InventoryService:UseItem(player: Player, instanceId: any): Result.Result<boolean>
+	if typeof(instanceId) ~= "string" then
+		return Result.publicErr(Result.Codes.INVALID_PAYLOAD)
+	end
+	local item = self:FindByInstanceId(player, instanceId)
+	if item == nil then
+		return Result.publicErr(Result.Codes.ITEM_NOT_FOUND)
+	end
+	local def = Items.get(item.definitionId)
+	if def == nil or def.category ~= "Consumable" then
+		return Result.publicErr(Result.Codes.INVALID_ITEM)
+	end
+	local effect = def.useEffect or (if def.stats and def.stats.heal then "heal" else nil)
+	if effect == "heal" then
+		local heal = (def.stats and def.stats.heal) or 0
+		if self._combatService == nil or not self._combatService:Heal(player, heal) then
+			return Result.publicErr(Result.Codes.INVALID_TARGET)
+		end
+	elseif effect == "gather" or effect == "bait" then
+		local active = self._profiles:GetProfile(player)
+		if active then
+			active.data.progressFlags = active.data.progressFlags or {}
+			active.data.progressFlags["buff_" .. effect] = true
+			self._profiles:MarkDirty(player)
+		end
+	else
+		return Result.publicErr(Result.Codes.INVALID_ITEM)
+	end
+	return self:RemoveByInstanceId(player, instanceId, 1)
 end
 
 return InventoryService

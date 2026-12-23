@@ -1,0 +1,80 @@
+manifest_id,instance_path,ownership_layer,classification,action,preserve,dependency,batch,notes
+RM-001,Workspace.Terrain,Terrain,RETAIN,Do not edit shape elevation water or boundary,Entire Terrain,World geography,All,Material repaint only if owner approves
+RM-002,Workspace.SpawnLocation,Technical infrastructure,RETAIN,Keep instance and position; hide decal under arrival dressing,SpawnLocation,Player spawn,B1,Do not move
+RM-003,Workspace.Baseplate,Technical infrastructure,RETAIN,Leave,Baseplate,Technical,All,Not art
+RM-004,Workspace.SafetyPlate_N,Technical infrastructure,RETAIN,Leave,Fall recovery,WorldService,All,Invisible recovery
+RM-005,Workspace.SafetyPlate_W,Technical infrastructure,RETAIN,Leave,Fall recovery,WorldService,All,Invisible recovery
+RM-006,Workspace.SafetyPlate_E,Technical infrastructure,RETAIN,Leave,Fall recovery,WorldService,All,Invisible recovery
+RM-007,Workspace.Development,Technical infrastructure,RETAIN,Leave,Dev folder,None known,All,
+RM-008,Workspace.World.Boundaries,Invisible gameplay,RETAIN,Leave,Boundary volumes,WorldService,All,
+RM-009,Workspace.World.SafeZones,Invisible gameplay,RETAIN,Leave,Safe zones,WorldService,All,Stale zones are separate owner review
+RM-010,Workspace.World.SafeZones.SafeZone_AshenwildsCP,Invisible gameplay,OWNER REVIEW,Do not move in art pass,Safe zone,WorldService,Review,Away from Checkpoint_Ashenwilds
+RM-011,Workspace.World.SafeZones.SafeZone_DungeonCP,Invisible gameplay,OWNER REVIEW,Do not move in art pass,Safe zone,WorldService,Review,At z 4020
+RM-012,Workspace.World.Checkpoints,Gameplay-interactive,REPAIR,Replace pad appearance in place,CheckpointId and position,WorldService,B6;C,Keep folder
+RM-013,Workspace.World.Discoverables,Gameplay-interactive,REPAIR,Replace cube appearance in place,DiscoverId and position,Discovery services,B6;C,49 discoveries
+RM-014,Workspace.World.ResourceNodes,Gameplay-interactive,REPAIR,Replace node skins in place,Body; Foliage; DefinitionId; FF_Interactable,GatheringService,B6;C,48 nodes
+RM-015,Workspace.World.EnemySpawns,NPCs/enemies,RETAIN,Leave spawn parts; keep combat space clear,EnemyDefinitionId,EnemyService,All,30 spawns
+RM-016,Workspace.World.NPCs.InteractionMarker,NPCs/enemies,RETAIN,Leave,npc_guide_mara,NpcService,All,
+RM-017,src/shared/definitions/Npcs.luau,NPCs/enemies,RETAIN,Keep catalog spawn positions,NPC IDs,NpcService,All,NPCs appear at Play
+RM-018,Workspace.World.Hub.TownBeacon_PH,Gameplay-interactive,RETAIN,Keep inside new Waystone plinth,Name and children Shaft Crown,QuestService,B2,Brittle name
+RM-019,Workspace.World.Hub.RegionGateMarker,Gameplay-interactive,RETAIN,Keep in north gate passage,Name,WorldController,B4,Brittle name
+RM-020,Workspace.World.Hub.ForgeAnvil_PH,Gameplay-interactive,REPAIR,Dress anvil; keep child Anvil,InteractId craft_forge_01,InteractionService,B3,Brittle child
+RM-021,Workspace.World.Hub.QuestBoard_PH,Gameplay-interactive,REPAIR,Integrate into hall porch,Interact attributes,QuestService,B2,Currently intersects hall wall
+RM-022,Workspace.World.Hub.ContractBoard_PH,Gameplay-interactive,REPAIR,Integrate into hall porch,Interact attributes,QuestService,B2,Currently intersects hall wall
+RM-023,Workspace.World.Hub.MarketKioskTalk_PH,Invisible gameplay,RETAIN,Keep invisible marker at curio stall,Interact attributes,InteractionService,B3,
+RM-024,Workspace.World.Hub.BankKioskTalk_PH,Invisible gameplay,RETAIN,Keep invisible marker at storage counter,Interact attributes,InteractionService,B4,
+RM-025,Workspace.World.Hub.MerchantStall_PH,Gameplay-interactive,REPAIR,Dress as merchant counter,Interact attributes,InteractionService,B3,
+RM-026,Workspace.World.Hub.PartyGatherPad_PH,Invisible gameplay,RETAIN,Dress as meeting stone,Pad,Party,B2,
+RM-027,Workspace.World.Hub.HubGround,Invisible gameplay,RETAIN,Leave,Invisible ground,WorldService,All,
+RM-028,Workspace.World.Hub.SpawnPlaza,Invisible gameplay,RETAIN,Leave,Invisible plaza,WorldService,All,
+RM-029,Workspace.World.Hub.TrainingYard.TestDummy,Gameplay-interactive,REPAIR,Replace red block look with practice dummy,Training target,Combat,B4,
+RM-030,Workspace.World.Region.DungeonEntrance.DungeonGateTalk_PH,Gameplay-interactive,RETAIN,Frame with new sanctum gate,Name,WorldService,C5,Brittle name
+RM-031,Workspace.World.Region.EventGround,Gameplay-interactive,RETAIN,Keep arena clear,Event ground,EventService,C4,Marker created at Play at 40;14.1;3600
+RM-032,Workspace.World.Region,Gameplay-interactive,RETAIN,Keep shortcut gates and regional interactables,ShortcutId; Anvil child,WorldService,All,
+RM-033,Workspace.World.Ambience,Technical infrastructure,RETAIN,Leave anchors,Ambience,Ambience,All,
+RM-034,Workspace.World.Art,Environment-only,RETAIN,Keep folder structure,Folder names,None,All,Children are replaced
+RM-035,Workspace.World.Art.Haven.Streets,Environment-only,REPLACE,Archive then rebuild street network,Folder,HubGround under paving,B1,
+RM-036,Workspace.World.Art.Haven.Arrival,Environment-only,REPLACE,Archive then build south gatehouse,Folder,SpawnLocation nearby,B1,
+RM-037,Workspace.World.Art.Haven.Plaza,Environment-only,REPLACE,Archive then build square and Waystone,Folder,TownBeacon_PH; Discover_HubBeacon; Discover_collect_haven_old_tree,B2,
+RM-038,Workspace.World.Art.Haven.Hall,Environment-only,REPLACE,Archive then build arcade civic hall,Folder,Checkpoint_Hub; quest boards,B2,
+RM-039,Workspace.World.Art.Haven.Forge,Environment-only,REPLACE,Archive then build open-bay forge,Folder,ForgeAnvil_PH,B3,
+RM-040,Workspace.World.Art.Haven.Market,Environment-only,REPLACE,Archive then build market lane,Folder,MerchantStall_PH; MarketKioskTalk_PH,B3,
+RM-041,Workspace.World.Art.Haven.Storage,Environment-only,REPLACE,Archive then build warehouse,Folder,BankKioskTalk_PH,B4,
+RM-042,Workspace.World.Art.Haven.Training,Environment-only,REPLACE,Archive then build training yard,Folder,TestDummy,B4,
+RM-043,Workspace.World.Art.Haven.Gate,Environment-only,REPLACE,Archive then build north gatehouse,Folder,RegionGateMarker,B4,
+RM-044,Workspace.World.Art.Haven.Residences,Environment-only,REPLACE,Archive then build five archetypes,Folder,None,B5,
+RM-045,Workspace.World.Art.Haven.Dock,Environment-only,REPLACE,Archive then build waterfront,Folder,HavenDock_PH,B5,
+RM-046,Workspace.World.Art.Haven.Dressing,Environment-only,REPLACE,Archive then add district clusters,Folder,None,B6,
+RM-047,Workspace.World.Art.Greenveil.Outerwood,Environment-only,REPLACE,Archive then redress,Folder,Outerwood nodes and checkpoint,C1,
+RM-048,Workspace.World.Art.Greenveil.Deepwood,Environment-only,REPLACE,Archive then redress,Folder,Deepwood nodes and shortcut,C1,
+RM-049,Workspace.World.Art.Greenveil.Silvermere,Environment-only,REPLACE,Archive then redress shore,Folder,Checkpoint_Lanternmere; fishing spots,C1,
+RM-050,Workspace.World.Art.Greenveil.AncientGrove,Environment-only,REPLACE,Archive then build ancient grove,Folder,AncientTree_PH,C1,
+RM-051,Workspace.Terrain near Ancient Grove,Terrain,OWNER REVIEW,Inspect dark wedge in Play; do not edit,Terrain,None,Review,G04
+RM-052,Workspace.World.Art.Ironridge.LowerPass,Environment-only,REPLACE,Archive then build pass gate and camp,Folder,Checkpoint_Copperdeep,C2,
+RM-053,Workspace.World.Art.Ironridge.OldMines,Environment-only,REPLACE,Archive then build mine head,Folder,Mine nodes; ShortcutGate_shortcut_copperdeep,C2,
+RM-054,Workspace.World.Art.Ironridge.UpperRidge,Environment-only,REPLACE,Archive then build ridge landmarks,Folder,Ridge nodes,C2,
+RM-055,Workspace.World.Art.Ironridge.DeepVeins,Environment-only,REPLACE,Archive then dress descent and chamber,Folder,AzureCluster_PH,C2,
+RM-056,Workspace.World.Art.Wayfarer.Outpost,Environment-only,REPLACE,Archive then build crossroads outpost,Folder,MerchantStall_Outpost_PH; Checkpoint_Outpost,C2,
+RM-057,Workspace.World.Art.Ruins.Causeway,Environment-only,REPLACE,Archive then build broken causeway,Folder,Checkpoint_Oldwatch,C3,
+RM-058,Workspace.World.Art.Ruins.SunkenTemple,Environment-only,MOVE,Archive buried art; rebuild temple at live discovery after approval,Folder,Discover_collect_ruins_temple,C3,Owner review of site
+RM-059,Workspace.World.Art.Ruins.Library,Environment-only,REPLACE,Archive then build archive ruin,Folder,ForgeAnvil_Oldwatch_PH; LibraryPool_PH,C3,
+RM-060,Workspace.World.Art.Ruins.HollowDepths,Environment-only,REPLACE,Archive then build stair mouth and interior,Folder,HollowDepths_PH; ShortcutGate_shortcut_oldwatch,C3,Play-check cave first
+RM-061,Workspace.Terrain ruins and ashen materials,Terrain,OWNER REVIEW,Material-only repaint request,Terrain shape,None,Review,Pale limestone
+RM-062,Workspace.World.Art.Ashenwilds.Trail,Environment-only,REPLACE,Archive then redress trail,Folder,Checkpoint_Ashenwilds,C4,
+RM-063,Workspace.World.Art.Ashenwilds.EmberCaves,Environment-only,REPLACE,Archive then dress caves,Folder,Ember nodes,C4,Play-check cave first
+RM-064,Workspace.World.Art.Ashenwilds.CinderedGrove,Environment-only,REPLACE,Archive then build cindered grove,Folder,HeartwoodTree_PH,C4,
+RM-065,Workspace.World.Art.Ashenwilds.ShatteredBasin,Environment-only,REPLACE,Archive then build arena perimeter,Folder,Event marker,C4,
+RM-066,Workspace.World.Art.SanctumApproach.Gate,Environment-only,REPLACE,Archive then build sanctum forecourt,Folder,DungeonGateTalk_PH; Checkpoint_Dungeon,C5,
+RM-067,Lighting,Technical infrastructure,REPAIR,Tune only in approved lighting pass,Lighting service,Rendering,B6;C5,No scripts
+RM-068,ServerStorage.FF_PreRebuildArchive_20261222,Technical infrastructure,RETAIN,Keep archive,Archive,Rollback history,All,
+RM-069,ServerStorage.FF_Prompt1GameplayHold_20261222,Technical infrastructure,RETAIN,Keep hold,Gameplay hold,Rollback history,All,
+RM-070,ServerStorage.FF_GrayboxBackup,Technical infrastructure,RETAIN,Keep,Backup,Rollback history,All,
+RM-071,ServerStorage.FF_RejectedGenerated,Technical infrastructure,RETAIN,Keep rejected,Rejected assets,Generator scripts,All,Do not reuse
+RM-072,ServerStorage.FF_InspectKits,Technical infrastructure,RETAIN,Keep for inspection only,Inspect kits,Inno README script,All,Do not place in world
+RM-073,ServerStorage.FF_Prompt2Quarantine,Technical infrastructure,RETAIN,Keep quarantined,Quarantine,None,All,Do not reuse
+RM-074,ServerStorage.Templates,Technical infrastructure,RETAIN,Keep templates; add new kits beside them,Templates,Gameplay templates,All,
+RM-075,Workspace.World.Routes,Technical infrastructure,RETAIN,Leave empty folder,Folder,None,All,
+RM-076,Workspace.World.RegionVolumes,Technical infrastructure,RETAIN,Leave empty folder,Folder,None,All,
+RM-077,Workspace.World.DecorationZones,Technical infrastructure,RETAIN,Leave empty folder,Folder,None,All,
+RM-078,Workspace.World.LandmarkPlaceholders,Technical infrastructure,RETAIN,Leave empty folder,Folder,None,All,
+RM-079,Workspace.World.NpcPlacements,Technical infrastructure,RETAIN,Leave empty folder,Folder,None,All,

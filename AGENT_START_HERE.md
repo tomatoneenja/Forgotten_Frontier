@@ -1,16 +1,27 @@
 # AGENT_START_HERE — Forgotten Frontier
 
-**Read this file first** on every new agent session. Then read `AGENTS.md` and `docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md`. Do not rely on prior chat memory.
+**Read this file first** on every new agent session. Then read `AGENTS.md` and the two current MVP content guides:
 
-**Last reconciled:** 2026-12-22 (Phase 6 Solo Play verified; see `TE-2026-12-22-PHASE6`)  
-**Current phase:** Phase 6 — Multiplayer, party, friends, profiles, social and safety  
-**Exact next task:** Owner review of Phase 6 Solo evidence and provisional `[PH]` party numbers. Optional git checkpoint. Then two-client party verification. Do not publish. Trading and marketplace stay deferred unless the owner expands Prompt 7 scope.
+- `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`
+- `docs\production\Forgotten_Frontier_Master_Production_Prompt_Set_v5.md"`
+
+Do not rely on prior chat memory.
+
+Follow `docs/ART_ENVIRONMENT_UI_WORKFLOW.md` for art, environment and UI/UX work, and `docs/GAME_DESIGN_WORKFLOW.md` for general game design. Constantly improve all documentation for future agents. When owner feedback, a mistake, a slowdown or a verified result shows a better method, update the matching workflow and the other relevant documentation in that same task. Record what to do, what not to do, and how to work for the best quality and the most efficient outcome. Do not leave a known lesson only in chat. Every later agent is expected to do the same.
+
+**Concept gate:** Show concept images to the owner and wait for confirmation before changing live terrain or live art. Finishing a task does not waive this gate. Crownspire is terrain only, with no summit path, foliage or dressing.
+
+**Last reconciled:** 2026-12-23 (Frontier Haven paused by the owner)  
+**Current phase:** Phase 2 Environment Rebuild — Frontier Haven paused  
+**Exact next task:** Leave Frontier Haven as it stands. The owner is finished with the town for now and will return later. Read `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`. Preserve live IDs. Do not publish.
 
 ---
 
 ## 1. Game premise and MVP scope
 
 Forgotten Frontier is a Roblox fantasy adventure RPG with five launch skills (**Combat, Mining, Woodcutting, Fishing, Smithing**), one central magical town hub, one medium-dense four-subarea first region, introductory story/quests, one instanced dungeon + dungeon boss, one regional event boss, one or two repeatable events, inventory/equipment/crafting/progression, multiplayer parties, player safety, a fixed-price marketplace, secure trading, and optional **cosmetic-only** monetization. Solo play must remain viable. Targets Roblox PC, mobile, and controller.
+
+Authored MVP content to add — locations, NPCs, items, recipes, quests, enemies, dungeon/event records, quantities and presentation targets — comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. Production order and quality bar come from `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`.
 
 **Out of MVP:** guilds, housing, private servers, extra regions/skills/dungeons, buy orders, paid progression advantages, paid randomized rewards, extra premium currency, MVP subscription.
 
@@ -24,8 +35,8 @@ Forgotten Frontier is a Roblox fantasy adventure RPG with five launch skills (**
 |------|-------|
 | Repo root | `D:\Forgotten_Frontier` |
 | Git branch | `main` (tracks `origin/main`) |
-| Last known-good **committed** SHA | `358e974` — *Initial Forgotten Frontier project setup* |
-| Working tree | Dirty: runtime foundation + docs uncommitted; `project-template/` contents removed/moved |
+| Last known-good **committed** SHA | `2899dbd` — *Land Phases 0-6 gameplay and promote the Rojo project to the repo root.* |
+| Working tree | Dirty: uncommitted Prompt 0–1 code, catalogues, Studio markers, and docs |
 | Rojo project file | `D:\Forgotten_Frontier\default.project.json` |
 | Rojo version | 7.8.1 (pinned in `rokit.toml`) |
 | Rokit | 1.2.0 |
@@ -70,6 +81,8 @@ D:\Forgotten_Frontier\
   KNOWN_ISSUES.md
   SECURITY_REVIEW.md
   PERFORMANCE_BUDGET.md
+  TERRAIN_HANDOFF_TO_ENVIRONMENT_ART.md  ← Prompt 2 map, anchors, lighting, ambiance
+  WORLD_TERRAIN_DESIGN_PROFILE.md       ← how later terrain must match this world
   DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md
   Game_Design_Bible.md
   decision_register.csv
@@ -87,7 +100,9 @@ D:\Forgotten_Frontier\
     references/ source/ exports/ placeholders/ licenses/
   build/                       ← local Rojo build output (gitignored)
   docs/
-    production/AGENT_INDEPENDENT_PROMPT_PACK.md
+    production/AGENT_INDEPENDENT_PROMPT_PACK.md          ← historical original Phases 0–6
+    production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md
+    production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md
     phase-plans/ phase-reports/ agent-handoffs/
     *.md                       ← often mirrors root docs (prefer docs/ when both exist; do not diverge)
   project-template/            ← legacy nest; content promoted to root (see KI-001)
@@ -104,11 +119,19 @@ D:\Forgotten_Frontier\
 2. Latest locked row in `decision_register.csv` (later decisions may supersede earlier ones)  
 3. `Game_Design_Bible.md` / `docs/Game_Design_Bible.md`  
 4. `TECHNICAL_ARCHITECTURE.md`, `PLAYER_DATA_SCHEMA.md`  
-5. `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md` (phase order + MVP scope)  
-6. This file, `AGENTS.md`, `docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md`  
-7. Existing code and Studio state as **evidence**, not proof of approval  
+5. `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` (authored MVP content to add)  
+6. `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` (current Prompts 0–4 sequence)  
+7. `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md` (launch scope, original phase history, release gates)  
+8. This file, `AGENTS.md`  
+9. Existing code, Studio state, and older Phase 3–5 working catalogues as **evidence**, not proof of approval  
 
-**Supersessions to remember:** #257 supersedes #217 (no planned private servers); #272/#274 supersede #266 (no paid gameplay boosts).
+`docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md` is the historical pack for original Phases 0–6. Current building and content work follow the two MVP content files.
+
+Older catalogues (`docs/NARRATIVE_CONTENT_BIBLE.md`, `WORLD_AND_LEVEL_DESIGN.md`, NPC/quest/dungeon specs) remain useful implementation evidence. When they disagree with the Content Bible on content to add, follow the Content Bible, preserve stable IDs, and record the mapping.
+
+Where the MVP content files name `POLISH_BACKLOG.md`, update the existing `POLISH_UPDATE.md`.
+
+**Supersessions to remember:** #257 supersedes #217 (no planned private servers); #272/#274 supersede #266 (no paid gameplay boosts). The expansion pack v3 supersedes the original prompt pack as the current production sequence.
 
 Decisions 1–31 and decision 35 are **reconstructed / letter-only**. Do not claim original option wording is known. See `DECISION_RECONSTRUCTION_NOTES.md`.
 
@@ -168,23 +191,25 @@ Ask the owner before:
 - WorldService checkpoints/discoveries/safe zones; compass/map UI  
 - Phase 4 quests/journal and Phase 5 dungeon/events (see `TEST_EVIDENCE.md`)  
 - Phase 6 experience party, inspect/privacy, friends list, signals, and safety UI (TE-2026-12-22-PHASE6)  
-- Unit tests 67/67  
+- Prompt 1 catalogues and additive storage/marketplace/trade services (TE-2026-12-22-PROMPT1)  
+- Unit tests 82/82  
 - Compact HUD readable on Galaxy A06 simulator; party/social lower actions still scroll on compact  
 
 **Not done / remaining:**
 
 - Final art, ambience audio, polished HUD  
 - Two-client party invite/dungeon/share  
+- Two-client marketplace buy and direct trade  
 - Cross-server friend join and reserved party hop restore  
-- Trading and marketplace (owner-deferred)  
 - Live leaderboards  
 - Physical phone HUD pass  
+- Prompt 2 world dressing, Prompt 3 presentation, Prompt 4 integration  
 - Git commit of the working tree (owner must request)
 
 ---
 
 ## 10. Exact next task
 
-1. **Owner:** Review Phase 6 Solo evidence; request a git checkpoint if desired. Do not publish.  
-2. **Agent:** Two-client party invite/accept/kick/transfer, dungeon ready, and shared kill progress.  
-3. Keep party cap 4 and co-op bonus `[PH]` until owner lock. Do not start trading/marketplace unless the owner expands scope.
+1. **Owner:** Optional git checkpoint. Flag only if renaming locked display names or reorienting the world. Do not publish.  
+2. **Agent:** Do not continue Frontier Haven work unless the owner asks. The town handoff is `docs/agent-handoffs/2026-12-23-haven-town-wrapup.md`. Preserve live IDs. Do not restart original Phases 0–6.  
+3. Remaining verification still open: two-client party/marketplace/trade, dungeon ready, shared kill progress, and reserved-hop restore. Keep party cap 4 and co-op bonus `[PH]` until owner lock.

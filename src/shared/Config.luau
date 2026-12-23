@@ -32,6 +32,16 @@ Config.REMOTE_RATE_REFILL_PER_SECOND = 4
 
 -- Inventory / progression prototype defaults (balance TBD).
 Config.INVENTORY_CAPACITY = 20
+Config.BANK_CAPACITY = 80 -- proposed personal storage slots
+Config.MARKETPLACE_DATASTORE_NAME = "FF_Dev_Marketplace_v1"
+Config.MARKETPLACE_LISTING_FEE = 5 -- proposed
+Config.MARKETPLACE_SALE_FEE_BPS = 500 -- proposed 5%
+Config.MARKETPLACE_DURATION_SECONDS = 172800 -- proposed 48h
+Config.MARKETPLACE_MAX_LISTINGS = 12 -- proposed
+Config.MARKETPLACE_MIN_PRICE = 1
+Config.MARKETPLACE_MAX_PRICE = 1000000
+Config.TRADE_TIMEOUT_SECONDS = 60
+Config.TRADE_RANGE = 24
 Config.MAX_LEVEL = 50
 Config.ADVENTURER_XP_FROM_SKILL_RATIO = 0.25
 Config.CRAFT_BATCH_MAX = 10
@@ -55,7 +65,7 @@ Config.COMBAT_ENEMY_HIT_SLACK = 0.35
 Config.FISHING_WAIT_MIN = 1.5 -- TEMPORARY
 Config.FISHING_WAIT_MAX = 3.5 -- TEMPORARY
 Config.FISHING_REEL_WINDOW = 1.8 -- TEMPORARY
-Config.ENEMY_DEFAULT_POP_CAP = 12
+Config.ENEMY_DEFAULT_POP_CAP = 30 -- proposed; one wilderness enemy per labelled spawn marker
 Config.MASTERY_XP_PER_HIT = 2
 Config.MASTERY_XP_PER_KILL = 8
 Config.COMBAT_XP_PER_HIT = 3

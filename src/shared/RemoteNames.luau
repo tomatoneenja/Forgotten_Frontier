@@ -37,6 +37,12 @@ local RemoteNames = {
 	PartyUpdate = "PartyUpdate",
 	SocialAction = "SocialAction",
 	SocialUpdate = "SocialUpdate",
+	StorageAction = "StorageAction",
+	StorageUpdate = "StorageUpdate",
+	MarketplaceAction = "MarketplaceAction",
+	MarketplaceUpdate = "MarketplaceUpdate",
+	TradeAction = "TradeAction",
+	TradeUpdate = "TradeUpdate",
 	-- Development-only validation probe (RemoteFunction).
 	DebugEcho = "DebugEcho",
 }

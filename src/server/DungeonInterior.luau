@@ -1,7 +1,7 @@
 --!strict
 --[[
-	Runtime modular dungeon graybox. Labelled PLACEHOLDER; Studio templates may mirror this kit.
-	Rooms share a continuous floor so players can walk the full expedition route.
+	Runtime modular dungeon interior. Rooms share a continuous floor so players can walk the full expedition route.
+	Walls and floors use slate materials; layout, doors, and spawn markers stay unchanged.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -18,7 +18,7 @@ local DOOR_GAP = 10
 local function part(props: { [string]: any }): Part
 	local p = Instance.new("Part")
 	p.Anchored = true
-	p.Material = Enum.Material.SmoothPlastic
+	p.Material = Enum.Material.Slate
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p:SetAttribute("PLACEHOLDER", true)
@@ -48,7 +48,7 @@ local function splitWall(
 	color: Color3,
 	open: boolean
 )
-	local wallH = 12
+	local wallH = 18
 	local z = origin.Z + zSign * roomSize.Z * 0.5
 	if not open then
 		wall(parent, name, Vector3.new(roomSize.X, wallH, 1), Vector3.new(origin.X, origin.Y + wallH * 0.5, z), color)
@@ -94,7 +94,7 @@ local function room(
 	})
 	floor.Parent = folder
 
-	local wallH = 12
+	local wallH = 18
 	wall(folder, "WallW", Vector3.new(1, wallH, size.Z), origin + Vector3.new(-size.X * 0.5, wallH * 0.5, 0), color)
 	wall(folder, "WallE", Vector3.new(1, wallH, size.Z), origin + Vector3.new(size.X * 0.5, wallH * 0.5, 0), color)
 	splitWall(folder, "WallS", origin, size, -1, color, openSouth)
@@ -103,7 +103,7 @@ local function room(
 	local lightPart = part({
 		Name = "LightAnchor",
 		Size = Vector3.new(1, 1, 1),
-		CFrame = CFrame.new(origin + Vector3.new(0, 10, 0)),
+		CFrame = CFrame.new(origin + Vector3.new(0, 14, 0)),
 		Transparency = 1,
 		CanCollide = false,
 	})
@@ -112,7 +112,38 @@ local function room(
 	light.Brightness = 2.4
 	light.Range = 36
 	light.Color = TEAL
+	light.Shadows = false
 	light.Parent = lightPart
+
+	-- Presentation only. Room names, doors, and spawn markers stay unchanged.
+	local function trim(trimName: string, size: Vector3, position: Vector3, color: Color3)
+		local t = part({
+			Name = trimName,
+			Size = size,
+			CFrame = CFrame.new(position),
+			Color = color,
+			CanCollide = false,
+		})
+		t.Parent = folder
+	end
+	trim("TrimN", Vector3.new(size.X - 4, 1.2, 0.6), origin + Vector3.new(0, 16.2, size.Z * 0.5 - 0.8), TEAL)
+	trim("TrimS", Vector3.new(size.X - 4, 1.2, 0.6), origin + Vector3.new(0, 16.2, -size.Z * 0.5 + 0.8), GOLD)
+	local col = 2.2
+	for _, offset in {
+		Vector3.new(-size.X * 0.5 + 3, 0, -size.Z * 0.5 + 3),
+		Vector3.new(size.X * 0.5 - 3, 0, -size.Z * 0.5 + 3),
+		Vector3.new(-size.X * 0.5 + 3, 0, size.Z * 0.5 - 3),
+		Vector3.new(size.X * 0.5 - 3, 0, size.Z * 0.5 - 3),
+	} do
+		local pillar = part({
+			Name = "ChamberColumn",
+			Size = Vector3.new(col, 16, col),
+			CFrame = CFrame.new(origin + offset + Vector3.new(0, 8.5, 0)),
+			Color = Color3.fromRGB(168, 162, 148),
+			Material = Enum.Material.Limestone,
+		})
+		pillar.Parent = folder
+	end
 
 	return folder, floor
 end
@@ -158,37 +189,41 @@ function DungeonInterior.build(origin: Vector3, runId: string): Folder
 	rooms.Name = "Rooms"
 	rooms.Parent = root
 
-	-- Abutting rooms along +Z from the entrance centre.
+	-- Sequential chambers toward the 500 x 700 Hollow Sanctum planning range.
+	-- Room IDs and door/spawn names stay unchanged.
 	local specs = {
-		{ "room_entrance", Vector3.new(36, 1, 28), SLATE, false, true },
-		{ "hall_a", Vector3.new(16, 1, 24), SLATE, true, true },
-		{ "room_slimes", Vector3.new(40, 1, 32), SLATE, true, true },
-		{ "hall_b", Vector3.new(16, 1, 24), SLATE, true, true },
-		{ "room_mixed", Vector3.new(42, 1, 34), SLATE, true, true },
-		{ "room_boss", Vector3.new(52, 1, 48), Color3.fromRGB(40, 36, 48), true, true },
-		{ "room_reward", Vector3.new(32, 1, 28), SLATE, true, false },
+		{ "room_entrance", Vector3.new(120, 1, 80), SLATE, false, true },
+		{ "hall_a", Vector3.new(64, 1, 48), SLATE, true, true },
+		{ "room_slimes", Vector3.new(220, 1, 120), SLATE, true, true },
+		{ "hall_b", Vector3.new(64, 1, 48), SLATE, true, true },
+		{ "room_mixed", Vector3.new(260, 1, 136), SLATE, true, true },
+		{ "room_boss", Vector3.new(400, 1, 180), Color3.fromRGB(40, 36, 48), true, true },
+		{ "room_reward", Vector3.new(150, 1, 80), SLATE, true, false },
 	}
-	local cursorZ = origin.Z - 14
+	-- Keep spawn south of origin.Z+16 so the entrance combat check still works.
+	local cursorZ = origin.Z - 50
 	local centres: { [string]: Vector3 } = {}
+	local sizes: { [string]: Vector3 } = {}
 	for _, spec in ipairs(specs) do
 		local size = spec[2] :: Vector3
 		local centre = Vector3.new(origin.X, origin.Y, cursorZ + size.Z * 0.5)
 		centres[spec[1] :: string] = centre
+		sizes[spec[1] :: string] = size
 		room(rooms, spec[1] :: string, centre, size, spec[3] :: Color3, spec[4] :: boolean, spec[5] :: boolean)
 		cursorZ += size.Z
 	end
 
-	local function northEdge(roomName: string, sizeZ: number): number
-		return centres[roomName].Z + sizeZ * 0.5
+	local function northEdge(roomName: string): number
+		return centres[roomName].Z + sizes[roomName].Z * 0.5
 	end
 
 	local doors = Instance.new("Folder")
 	doors.Name = "Doors"
 	doors.Parent = root
-	door(doors, "door_hall_a", Vector3.new(origin.X, origin.Y + 6, northEdge("room_entrance", 28)), Vector3.new(10, 10, 1.4))
-	door(doors, "door_hall_b", Vector3.new(origin.X, origin.Y + 6, northEdge("room_slimes", 32)), Vector3.new(10, 10, 1.4))
-	door(doors, "door_boss_gate", Vector3.new(origin.X, origin.Y + 6, northEdge("room_mixed", 34)), Vector3.new(12, 10, 1.6))
-	door(doors, "door_reward", Vector3.new(origin.X, origin.Y + 6, northEdge("room_boss", 48)), Vector3.new(10, 10, 1.4))
+	door(doors, "door_hall_a", Vector3.new(origin.X, origin.Y + 8, northEdge("room_entrance")), Vector3.new(12, 14, 1.4))
+	door(doors, "door_hall_b", Vector3.new(origin.X, origin.Y + 8, northEdge("room_slimes")), Vector3.new(12, 14, 1.4))
+	door(doors, "door_boss_gate", Vector3.new(origin.X, origin.Y + 8, northEdge("room_mixed")), Vector3.new(14, 14, 1.6))
+	door(doors, "door_reward", Vector3.new(origin.X, origin.Y + 8, northEdge("room_boss")), Vector3.new(12, 14, 1.4))
 
 	local slime = centres.room_slimes
 	local mixed = centres.room_mixed
@@ -255,8 +290,8 @@ function DungeonInterior.build(origin: Vector3, runId: string): Folder
 
 	local safe = part({
 		Name = "Safe_Entrance",
-		Size = Vector3.new(34, 16, 26),
-		CFrame = CFrame.new(entrance + Vector3.new(0, 8, 0)),
+		Size = Vector3.new(128, 20, 80),
+		CFrame = CFrame.new(entrance + Vector3.new(0, 10, 0)),
 		Transparency = 1,
 		CanCollide = false,
 	})

@@ -3,7 +3,9 @@
 **Status:** Working brief reconstructed 2026-12-21 for roadmap Phase 3 / prompt-pack Prompt 4.  
 **Not a locked lore document.** Subarea names, map dimensions, and exact landmarks remain provisional pending owner approval (Game Design Bible §7.1, Decision 117 / 140).
 
-Sources: `docs/Game_Design_Bible.md`, `decision_register.csv`, `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md`, prompt pack Part II, Studio inspection of place `105526720975275`.
+**Current content guide:** For locations, routes, districts and authored world content to add, follow `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. This brief remains implementation evidence for the existing graybox. Preserve stable IDs and record any name/layout mapping.
+
+Sources: `docs/Game_Design_Bible.md`, `decision_register.csv`, `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md`, prompt pack Part II, Studio inspection of place `105526720975275`, MVP Content Bible v0.1.
 
 ---
 
@@ -152,7 +154,7 @@ World geometry is Studio-authored. Gameplay scripts remain Rojo-managed under `s
 
 ## 6. Enemy and resource density (TEMPORARY)
 
-- Enemy population remains capped by `Config.ENEMY_DEFAULT_POP_CAP` (12).
+- Enemy population remains capped by `Config.ENEMY_DEFAULT_POP_CAP` (proposed 30 so each labelled wilderness spawn can populate).
 - Hub and outpost volumes spawn no enemies.
 - Resource nodes reuse existing definitions; instances are placed in districts, not stacked on the spawn pad.
 - Node respawn times stay on definition data (`Nodes.luau` / `FishingSpots.luau`).

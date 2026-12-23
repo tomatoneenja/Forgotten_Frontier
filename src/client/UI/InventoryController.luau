@@ -10,6 +10,7 @@ local HudLayout = require(script.Parent.HudLayout)
 local Types = require(ReplicatedStorage.Shared.Types)
 local RemoteNames = require(ReplicatedStorage.Shared.RemoteNames)
 local Items = require(ReplicatedStorage.Shared.definitions.Items)
+local ItemIcons = require(ReplicatedStorage.Shared.definitions.ItemIcons)
 local EquipmentSlots = require(ReplicatedStorage.Shared.definitions.EquipmentSlots)
 
 type InventorySnapshot = Types.InventorySnapshot
@@ -139,6 +140,7 @@ function InventoryController.new(life: any)
 	local enhanceBtn = makeSideBtn(214, "Enhance", Color3.fromRGB(90, 70, 140), Theme.Ivory)
 	local sellBtn = makeSideBtn(246, "Sell", Theme.Good, Theme.Ivory)
 	local dismantleBtn = makeSideBtn(278, "Dismantle", Theme.Danger, Theme.Ivory)
+	local useBtn = makeSideBtn(310, "Use", Theme.Teal, Theme.Bg)
 
 	local statsLabel = Instance.new("TextLabel")
 	statsLabel.Size = UDim2.new(1, -16, 0, 72)
@@ -201,6 +203,7 @@ function InventoryController.new(life: any)
 		_enhanceBtn = enhanceBtn,
 		_sellBtn = sellBtn,
 		_dismantleBtn = dismantleBtn,
+		_useBtn = useBtn,
 		_statsLabel = statsLabel,
 		_actionRemote = actionRemote,
 		_snapshot = nil :: InventorySnapshot?,
@@ -281,6 +284,15 @@ function InventoryController.new(life: any)
 			})
 		end
 	end)
+	life:Connect(useBtn.MouseButton1Click, function()
+		if self._selected then
+			actionRemote:FireServer({
+				action = "Use",
+				instanceId = self._selected.instanceId,
+				clientToken = HttpService:GenerateGUID(false),
+			})
+		end
+	end)
 
 	life:Connect(snapshotRemote.OnClientEvent, function(snapshot: InventorySnapshot)
 		self:ApplySnapshot(snapshot)
@@ -317,6 +329,7 @@ function InventoryController:_select(item: ItemInstance)
 		self._enhanceBtn.Visible = false
 		self._sellBtn.Visible = false
 		self._dismantleBtn.Visible = false
+		self._useBtn.Visible = false
 		return
 	end
 	local enh = math.floor(item.enhancementLevel or 0)
@@ -344,6 +357,7 @@ function InventoryController:_select(item: ItemInstance)
 	self._enhanceBtn.Visible = def.equipSlot ~= nil
 	self._sellBtn.Visible = def.sellable == true and not equipped
 	self._dismantleBtn.Visible = def.dismantleEligible == true and not equipped
+	self._useBtn.Visible = def.category == "Consumable"
 end
 
 
@@ -369,8 +383,19 @@ function InventoryController:ApplySnapshot(snapshot: InventorySnapshot)
 		btn.TextSize = 12
 		btn.TextWrapped = true
 		local name = if def then def.displayName else item.definitionId
-		local equippedMark = if self:_isEquipped(item.instanceId) then "★\n" else ""
+		local equippedMark = if self:_isEquipped(item.instanceId) then "★ " else ""
 		btn.Text = string.format("%s%s\nx%d", equippedMark, name, item.quantity)
+		btn.TextYAlignment = Enum.TextYAlignment.Bottom
+		local iconId = if def then ItemIcons.get(def.iconKey) else nil
+		if iconId then
+			local icon = Instance.new("ImageLabel")
+			icon.Name = "Icon"
+			icon.BackgroundTransparency = 1
+			icon.Size = UDim2.new(0, 40, 0, 40)
+			icon.Position = UDim2.new(0.5, -20, 0, 4)
+			icon.Image = iconId
+			icon.Parent = btn
+		end
 		btn.Parent = self._grid
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(0, 6)
@@ -421,6 +446,7 @@ function InventoryController:ApplySnapshot(snapshot: InventorySnapshot)
 			self._enhanceBtn.Visible = false
 			self._sellBtn.Visible = false
 			self._dismantleBtn.Visible = false
+			self._useBtn.Visible = false
 		end
 	end
 end

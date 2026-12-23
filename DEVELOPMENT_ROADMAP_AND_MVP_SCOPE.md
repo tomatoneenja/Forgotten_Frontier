@@ -5,6 +5,8 @@
 **Project:** Forgotten Frontier (working title; final title is not yet locked)  
 **Audience:** Project owner, Cursor, developers, testers and content contributors
 
+**Current development note (2026-12-22):** Original Phases 0–6 established the foundations. Current building and content to add follow `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` and `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` (Prompts 0–4). This roadmap remains the launch-scope, original-phase history, and release-gate reference. Do not restart original Phases 0–6.
+
 ---
 
 ## 1. Purpose of this document
@@ -85,12 +87,16 @@ Before planning or implementing work, inspect the relevant project documentation
 
 Use the project documents in this order:
 
-1. **Game Design Bible** — source of truth for the intended player experience, features, world, items, progression and design constraints.
+1. **Latest explicit owner instruction or approval.**
 2. **Decision Register** — source of truth for recorded design decisions and selected options. Some earliest historical decisions were reconstructed; treat marked reconstructions as working defaults, not recovered verbatim history.
-3. **Technical Architecture** — source of truth for technical boundaries, services, data ownership and implementation patterns.
-4. **This Development Roadmap and MVP Scope** — source of truth for phase order, delivery gates, launch scope and release checklist.
-5. **MVP Roadmap / task board / implementation notes** — current status and task-level execution details.
-6. **QA and Release Checklist** — testing and release verification requirements.
+3. **Game Design Bible** — source of truth for the intended player experience, features, world, items, progression and design constraints.
+4. **Technical Architecture** — source of truth for technical boundaries, services, data ownership and implementation patterns.
+5. **MVP Content Bible** (`docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`) — main authored guide for MVP content to add.
+6. **MVP Content Expansion Prompt Pack v3** (`docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`) — current production sequence (Prompts 0–4).
+7. **This Development Roadmap and MVP Scope** — launch scope, original phase history, delivery gates and release checklist.
+8. **QA and Release Checklist** — testing and release verification requirements.
+
+`docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md` is historical for original Phases 0–6.
 
 If these documents conflict:
 

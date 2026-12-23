@@ -1,0 +1,26 @@
+stable_id,instance,old_x,old_y,old_z,new_x,new_y,new_z,notes
+spawn_hub,Workspace.SpawnLocation,0,24.75,-80,0,24.75,-80,Keep spawn identity
+checkpoint_hub,World.Checkpoints.Checkpoint_Hub,0,23.86,-40,0,23.86,-40,Keep plaza checkpoint
+landmark_hub_beacon,World.Hub.TownBeacon_PH,0,31.27,6,0,31.41,6,Hidden query kept; HavenMonument is the visible landmark
+quest_board,World.Hub.QuestBoard_PH,-48,26.0,32,-8,26.92,-56,Hall front
+contract_board,World.Hub.ContractBoard_PH,-28,25.5,32,8,26.77,-56,Hall front
+craft_forge_01,World.Hub.ForgeAnvil_PH,-190,45.17,-16,-64,26.53,14,Compact forge; Anvil child kept
+merchant_frontier_01,World.Hub.MerchantStall_PH,188,43.31,-8,70,26.13,6,Compact market
+marketplace_kiosk,World.Hub.MarketKioskTalk_PH,168,40.93,18,78,26.49,14,Market counter
+storage_bank_kiosk,World.Hub.BankKioskTalk_PH,208,46.36,28,62,25.56,50,Storage house
+training_yard,World.Hub.TrainingYard,-40,26.8,-24,-68,27.51,64,West-north yard
+party_gather,World.Hub.PartyGatherPad_PH,-18,24.1,-8,-18,24.06,-8,Keep plaza gather
+region_gate,World.Hub.RegionGateMarker,0,41.34,168,0,27.92,110,North gate; compass fallback stays named
+spot_haven_dock,World.ResourceNodes.HavenDock_PH,18,8.59,-360,18,8.59,-360,Keep water fishing query at live cove
+node_copper_vein_01,World.ResourceNodes.CopperVein_PH,-28,25.04,24,-28,25.04,24,Tutorial vein kept reachable
+npc_guide_mara,Npcs.luau,8,23.4,-8,6,24.0,-78,Arrival
+npc_smith_brann,Npcs.luau,-186,44.1,-12,-62,25.2,8,Forge
+npc_merchant_lira,Npcs.luau,186,41.5,-10,64,23.7,6,Market
+npc_warden_rook,Npcs.luau,0,23.1,48,0,25.6,96,North street
+npc_archivist_orin,Npcs.luau,-52,24.5,24,-10,23.7,-40,Hall
+npc_rowan_instructor,Npcs.luau,-28,23.5,36,-64,24.7,60,Training yard
+npc_hobb_quartermaster,Npcs.luau,212,22.9,22,58,23.4,58,Storage
+ambient_town_b,Npcs.luau,176,40.3,8,74,24.1,2,Market hand
+ambient_smith_apprentice,Npcs.luau,-174,41.9,0,-74,25.9,4,Forge hand
+ambient_guard,Npcs.luau,,,,10,25.8,100,North gate
+ambient_scholar,Npcs.luau,,,,-6,23.7,-40,Hall

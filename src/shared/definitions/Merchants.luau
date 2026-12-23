@@ -1,12 +1,12 @@
 --!strict
 --[[
 	NPC merchant stock and reference prices. Buy prices are authoritative server-side.
+	Proposed prices pending owner lock.
 ]]
 
 export type MerchantStockEntry = {
 	definitionId: string,
 	buyPrice: number,
-	-- Optional display cap hint only; stock is unlimited for MVP framework.
 }
 
 export type MerchantDefinition = {
@@ -25,8 +25,19 @@ Merchants.ById = {
 			{ definitionId = "ore_copper", buyPrice = 6 },
 			{ definitionId = "ingot_copper", buyPrice = 22 },
 			{ definitionId = "log_softwood", buyPrice = 4 },
+			{ definitionId = "log_oak", buyPrice = 8 },
+			{ definitionId = "mat_stone", buyPrice = 3 },
+			{ definitionId = "mat_coal", buyPrice = 5 },
 			{ definitionId = "fish_minnow", buyPrice = 5 },
+			{ definitionId = "fish_trout", buyPrice = 12 },
 			{ definitionId = "tool_copper_pickaxe", buyPrice = 80 },
+			{ definitionId = "tool_copper_axe", buyPrice = 80 },
+			{ definitionId = "tool_copper_rod", buyPrice = 70 },
+			{ definitionId = "consumable_healing_salve", buyPrice = 18 },
+			{ definitionId = "cons_field_ration", buyPrice = 10 },
+			{ definitionId = "cons_fishing_bait", buyPrice = 6 },
+			{ definitionId = "weapon_copper_sword", buyPrice = 90 },
+			{ definitionId = "armour_copper_helmet", buyPrice = 60 },
 		},
 	},
 	merchant_outpost_01 = {
@@ -34,9 +45,15 @@ Merchants.ById = {
 		displayName = "Outpost Provisioner",
 		stock = {
 			{ definitionId = "ore_copper", buyPrice = 7 },
+			{ definitionId = "ore_iron", buyPrice = 12 },
 			{ definitionId = "log_softwood", buyPrice = 5 },
 			{ definitionId = "fish_minnow", buyPrice = 6 },
 			{ definitionId = "tool_copper_rod", buyPrice = 70 },
+			{ definitionId = "consumable_healing_salve", buyPrice = 20 },
+			{ definitionId = "cons_dungeon_supply", buyPrice = 28 },
+			{ definitionId = "cons_field_ration", buyPrice = 12 },
+			{ definitionId = "cons_fishing_bait", buyPrice = 7 },
+			{ definitionId = "cons_advanced_bait", buyPrice = 22 },
 		},
 	},
 } :: { [string]: MerchantDefinition }

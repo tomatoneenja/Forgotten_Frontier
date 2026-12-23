@@ -1,7 +1,7 @@
 # Performance Budget — Forgotten Frontier
 
-**Last updated:** 2026-12-21  
-**Status:** Working targets for MVP development (not device-validated yet)  
+**Last updated:** 2026-12-22  
+**Status:** Working targets for MVP development (not device-validated yet). Prompt 2 dressing must keep StreamingEnabled on, cap local lights, and prefer cloned kit pieces.  
 **Devices:** Roblox PC, mid-tier mobile, controller layouts
 
 Exact numeric targets for FPS/memory were **not locked** in recovered early decisions. Values below are **provisional engineering budgets** for graybox → polish. Replace with measured baselines once MicroProfiler / device tests exist.

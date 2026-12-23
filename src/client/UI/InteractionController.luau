@@ -15,7 +15,7 @@ local TAG = "FF_Interactable"
 local InteractionController = {}
 InteractionController.__index = InteractionController
 
-function InteractionController.new(life: any, deps: { hud: any, crafting: any, merchant: any?, dialogue: any? })
+function InteractionController.new(life: any, deps: { hud: any, crafting: any, merchant: any?, dialogue: any?, economy: any? })
 	local player = Players.LocalPlayer
 	local playerGui = player:WaitForChild("PlayerGui") :: PlayerGui
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -91,6 +91,7 @@ function InteractionController.new(life: any, deps: { hud: any, crafting: any, m
 		_crafting = deps.crafting,
 		_merchant = deps.merchant,
 		_dialogue = deps.dialogue,
+		_economy = deps.economy,
 		_promptLabel = promptLabel,
 		_holdBg = holdBg,
 		_holdFill = holdFill,
@@ -303,12 +304,23 @@ function InteractionController:_onResult(payload: any)
 			if self._merchant and typeof(self._merchant.Open) == "function" then
 				self._merchant:Open(payload.payload, payload.interactId)
 			end
+		elseif payload.interactType == "Storage" then
+			if self._economy and typeof(self._economy.OpenStorage) == "function" then
+				self._economy:OpenStorage()
+			end
+		elseif payload.interactType == "Marketplace" then
+			if self._economy and typeof(self._economy.OpenMarketplace) == "function" then
+				self._economy:OpenMarketplace()
+			end
 		elseif
 			payload.interactType == "Talk"
 			or payload.interactType == "Checkpoint"
 			or payload.interactType == "Discover"
 		then
 			local talkPayload = payload.payload
+			if payload.interactType == "Talk" and typeof(talkPayload) == "table" and talkPayload.openStorage == true and self._economy then
+				self._economy:OpenStorage()
+			end
 			if payload.interactType == "Talk" and typeof(talkPayload) == "table" and typeof(talkPayload.dialogue) == "table" and self._dialogue then
 				self._dialogue:Open(talkPayload.dialogue)
 			elseif self._hud then

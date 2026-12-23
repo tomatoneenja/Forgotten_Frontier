@@ -3,6 +3,8 @@
 **Status:** Provisional Phase 5. Timing is a playtest default, not a locked calendar.  
 Events are public, drop-in, and contribution-based. Missing a window never removes other content.
 
+**Current content guide:** Event content to add now comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. This file remains Phase 5 implementation evidence.
+
 ---
 
 ## Templates

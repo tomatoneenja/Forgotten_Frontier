@@ -1,0 +1,17 @@
+cluster_id,region,location,story_intent,elements,status
+ST-HAVEN-ARRIVAL,Haven,(0 -80),New arrivals step through a civic arch onto the founding green,Arrival arch; compass stone; Mara at the green,Draft
+ST-HAVEN-PLAZA,Haven,(0 6),The standing stone is the town's civic memory,HavenMonument; plaza oak; benches; hidden TownBeacon_PH,Draft
+ST-HAVEN-FORGE,Haven,(-68 10),Brann's forge is the working heart of the west lane,Blacksmith; hearth glow; crates; barrel,Draft
+ST-HAVEN-MARKET,Haven,(70 8),Market lane trade under awnings,Stalls; MarketHall; Lira,Draft
+ST-HAVEN-DOCK,Haven,(18 -320),Fishing life on the south cove,Pier; shore landing; dock house,Draft
+ST-HAVEN-GATE,Haven,(0 110),The north gate is the road out of town,Stone arch; RegionGateMarker; Rook,Draft
+ST-GV-GROVE,Greenveil,(-1040 680),An ancient tree still holds a ruined ring,GroveHero; grove columns; oaks,Draft
+ST-GV-SHORE,Greenveil,(-700 -2),A small fishing jetty on Silvermere,SilverJetty; shore oaks; reeds,Draft
+ST-IR-MINES,Ironridge,(720 210),Abandoned mine works along the pass,Mine brace; rail; boulders; crates,Draft
+ST-WF-OUTPOST,Wayfarer,(60 1680),A travel camp at the wilderness saddle,Tents; crates; barrels; sign; lantern,Draft
+ST-RU-CAUSEWAY,Ruins,(0 2060),A broken colonnade crosses the ravine,Ruin columns and arch,Draft
+ST-RU-LIBRARY,Ruins,(236 2360),A fallen reading court,Library walls; desk; shelf; columns,Draft
+ST-AS-CINDER,Ashenwilds,(240 3220),Burned grove around a stone ring,Burnt trees; stone ring,Draft
+ST-AS-EMBER,Ashenwilds,(-112 3048),Expedition remnants at the ember mouth,Deadwood; basalt; crate; barrel,Draft
+ST-AS-BASIN,Ashenwilds,(40 3600),Basalt sentinels around the event ground,Basalt cluster; ArenaSentinel,Draft
+ST-HS-GATE,Hollow Sanctum,(20 3720),The sealed sanctum gate,Sanctum arch; columns; braziers; approach deadwood,Draft

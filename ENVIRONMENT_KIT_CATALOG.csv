@@ -1,0 +1,32 @@
+kit_id,family,studio_path,source,mesh_content_id,approval,intended_use,notes
+Tree_Oak,Greenveil,ServerStorage.Templates.Kits.FF_Prompt2.Tree_Oak,Original generate_mesh,rbxassetid://106140975092441,Inspected draft,Haven garden and Greenveil canopy,Broadleaf silhouette
+Tree_Pine,Ironridge,ServerStorage.Templates.Kits.FF_Prompt2.Tree_Pine,Original generate_mesh,rbxassetid://121085918864108,Inspected draft,Ironridge and Wayfarer,Sparse conifer
+Tree_Burnt,Ashenwilds,ServerStorage.Templates.Kits.FF_Prompt2.Tree_Burnt,Original generate_mesh,rbxassetid://75922709670128,Inspected draft,Ashenwilds deadwood,Ember seams
+Tree_Hero,Greenveil,ServerStorage.Templates.Kits.FF_Prompt2.Tree_Hero,Original generate_mesh,rbxassetid://117590141036653,Inspected draft,Ancient Grove hero tree,GroveHero
+Ruin_Column,Ruins,ServerStorage.Templates.Kits.FF_Prompt2.Ruin_Column,Original generate_mesh,rbxassetid://108846296690987,Inspected draft,Ruins and Sanctum approach,Kit mesh is stored inverted; clone upright live placements
+Foliage_Fern,Greenveil,ServerStorage.Templates.Kits.FF_Prompt2.Foliage_Fern,Original generate_mesh,rbxassetid://85391540576588,Inspected draft,Woodland undergrowth,
+Gate_ArchStudy,Haven,ServerStorage.Templates.Kits.FF_Prompt2.Gate_ArchStudy,Original generate_mesh,rbxassetid://112121127729393,Study only,Temporary arch study,Not the Haven landmark
+Rock_Boulder,Common,ServerStorage.Templates.Kits.FF_Prompt2.Rock_Boulder,Original generate_mesh,rbxassetid://93096263664576,Inspected draft,Woodland and mine rocks,
+Monument_Haven,Haven,ServerStorage.Templates.Kits.FF_Prompt2.Monument_Haven,Original generate_mesh,rbxassetid://103973466656584,Inspected draft,Plaza landmark,Decision 116 visible landmark
+Outpost_Tent,Wayfarer,ServerStorage.Templates.Kits.FF_Prompt2.Outpost_Tent,Original generate_mesh,rbxassetid://121759125383596,Inspected draft,Wayfarer's Rest,
+Ruin_Arch,Ruins,ServerStorage.Templates.Kits.FF_Prompt2.Ruin_Arch,Original generate_mesh,rbxassetid://119557967557497,Inspected draft,Ruins and Sanctum gate,
+Rock_Basalt,Ashenwilds,ServerStorage.Templates.Kits.FF_Prompt2.Rock_Basalt,Original generate_mesh,rbxassetid://96920377189805,Inspected draft,Ashen basalt,
+Haven_Wall_Plaster,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Wall_Plaster,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Wall_Timber,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Wall_Timber,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Doorway,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Doorway,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Window,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Window,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Roof_Slate,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Roof_Slate,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Beam,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Beam,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Chimney,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Chimney,Original Parts,,Draft kit,Haven architecture,Part module
+Haven_Foundation,Haven,ServerStorage.Templates.Kits.FF_Prompt2_Haven.Foundation,Original Parts,,Draft kit,Haven architecture,Part module
+Prop_Crate,Common,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Prop_Crate,Original Parts,,Draft kit,Storytelling props,Part module
+Prop_Barrel,Common,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Prop_Barrel,Original Parts,,Draft kit,Storytelling props,Part module
+Mine_Brace,Ironridge,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Mine_Brace,Original Parts,,Draft kit,Mine timber,Replaces rejected torii-like generated mesh
+Mine_Rail,Ironridge,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Mine_Rail,Original Parts,,Draft kit,Mine rail,Part module
+Ruin_Wall,Ruins,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Ruin_Wall,Original Parts,,Draft kit,Ruin walls,Part module
+Outpost_Tent_Part,Wayfarer,ServerStorage.Templates.Kits.FF_Prompt2_Regions.Outpost_Tent,Original Parts,,Draft kit,Wayfarer fallback tent,Part module
+Sanctum_Pillar,Hollow Sanctum,ServerStorage.Templates.Kits.FF_Prompt2_Sanctum.Sanctum_Pillar,Original Parts,,Draft kit,Sanctum chamber,Part module
+Sanctum_Brazier,Hollow Sanctum,ServerStorage.Templates.Kits.FF_Prompt2_Sanctum.Sanctum_Brazier,Original Parts,,Draft kit,Sanctum gate,Neon ember is a draft
+Sanctum_Sarcophagus,Hollow Sanctum,ServerStorage.Templates.Kits.FF_Prompt2_Sanctum.Sanctum_Sarcophagus,Original Parts,,Draft kit,Sanctum chamber,Stored kit; not placed in runtime interior
+FF_Art,Legacy,ServerStorage.Templates.Kits.FF_Art,Original Parts,,Temporary study,Do not use as finished look,
+FF_Inno,Legacy,ServerStorage.Templates.Kits.FF_Inno,Free Creator Store 18817890736,,Rejected as final language,Temporary study only,

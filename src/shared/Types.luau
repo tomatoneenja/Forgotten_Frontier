@@ -83,7 +83,15 @@ export type PlayerProfileData = {
 		activeHotbarIndex: number,
 		favourites: { [string]: boolean },
 		lockedItems: { [string]: boolean },
+		bank: {
+			items: { ItemInstance },
+		}?,
 	},
+	marketplace: {
+		pendingPrimary: number,
+		pendingItems: { ItemInstance },
+	}?,
+	progressFlags: { [string]: any }?,
 
 	quests: {
 		active: { [string]: QuestProgress },

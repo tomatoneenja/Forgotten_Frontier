@@ -6,6 +6,8 @@
 **Working title:** Forgotten Frontier (provisional; not final branding)
 
 > This document is the current product-behaviour source of truth. It defines the direction and boundaries of the game; it does not pretend that every quest, item, price, enemy, map coordinate or balance value has already been authored.
+>
+> **Current authored content guide:** `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`, produced through `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`. Locked decisions and this bible still outrank the Content Bible. Use the Content Bible for the specific MVP records to add.
 
 ## Document control and recovery note
 

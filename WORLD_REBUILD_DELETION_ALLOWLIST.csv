@@ -1,0 +1,15 @@
+path,class,action,owner_approval_required,reason,precondition
+Workspace.World.Art,Folder,replace_contents,yes,Temporary occupancy kits; clone already archived,Confirm no FF_Interactable descendants except none found; HavenGardenOak scripts are procedural only
+Workspace.World.Art.Haven,Folder,replace_contents,yes,Repeated houses and kit props,Keep World.Hub gameplay anchors
+Workspace.World.Art.Greenveil,Folder,replace_contents,yes,Sparse cloned foliage,
+Workspace.World.Art.Ironridge,Folder,replace_contents,yes,Kit houses and floating meshes,
+Workspace.World.Art.Ruins,Folder,replace_contents,yes,White block corridor,
+Workspace.World.Art.Ashenwilds,Folder,replace_contents,yes,Lollipop trees and primitive rocks,
+Workspace.World.Art.Wayfarer,Folder,replace_contents,yes,Two-building cluster on empty grass,
+Workspace.World.Art.SanctumApproach,Folder,replace_contents,yes,Block gate kit; keep DungeonGateTalk_PH,
+Workspace.Terrain,Terrain,rebuild_voxels,yes,Failed geography,Do not destroy the Terrain instance; fill after gameplay anchors are migrated
+Workspace.Baseplate,Part,remove_or_replace,conditional,Hidden leftover plate,Keep until new fall safety exists
+Workspace.World.Ambience,Folder,replace_contents,conditional,Empty placeholder parts,No audio currently; recreate anchors after geography
+Workspace.SafetyPlate_N,Part,migrate_or_replace,conditional,Fall catch,Replace only after new recovery volumes exist
+Workspace.SafetyPlate_W,Part,migrate_or_replace,conditional,Fall catch,Replace only after new recovery volumes exist
+Workspace.SafetyPlate_E,Part,migrate_or_replace,conditional,Fall catch,Replace only after new recovery volumes exist

@@ -1,0 +1,17 @@
+route_id,start,end,planned_distance_studs,target_time_s,planned_time_s,measured_time_s,grade,unlock,checkpoint,width_studs,playtest_result,issues
+route_haven_greenveil,Haven plaza,Outerwood,482,30-60,30,30.7,easy,open,checkpoint_softwood,18-28,raycast_sample,491 studs; max step 2.4; max slope 16.8 deg; not an avatar walk
+route_haven_ironridge,Haven plaza,Lower Pass,512,30-60,32,29.9,easy,open,checkpoint_copperdeep,18-28,raycast_sample,479 studs; max step 2.4; max slope 16.8 deg; not an avatar walk
+route_greenveil_wayfarer,Outerwood,Wayfarer's Rest,1960,90-150,123,94.7,moderate,early_milestone,checkpoint_outpost,12-18,raycast_sample,sampled from Deepwood junction -780,420; Outerwood approach not included; max slope 17.5 deg
+route_ironridge_wayfarer,Lower Pass,Wayfarer's Rest,1911,90-150,119,116.7,moderate,open,checkpoint_outpost,12-18,raycast_sample,1868 studs; max step 3.8; max slope 25.5 deg
+route_wayfarer_ruins,Wayfarer's Rest,Broken Causeway,512,60-120,32,34.4,moderate,story,checkpoint_oldwatch,12-18,raycast_sample,551 studs; shorter than the 60 s planning note
+route_greenveil_ruins,Ancient Grove,Forgotten Ruins,1791, ,112,118.3,hard,hidden,none,8-12,raycast_sample,Rootbound surface route; max step 5.6; max slope 35.2 deg
+route_ironridge_ruins,Upper Ridge,Forgotten Ruins,1999, ,125,114.7,hard,repair,none,8-12,raycast_sample,1835 studs; max step 2.6; max slope 18.2 deg; bridge still deferred
+route_ruins_primary,Broken Causeway,Hollow Depths via Temple/Library,1374,60-120,86, ,moderate,story,checkpoint_oldwatch,12-18,not_run,Ruins loop; subarea crossing target 1-2 min
+route_ruins_ashen,Hollow Depths,Ashen Trail,301, ,19, ,moderate,seal_quest,checkpoint_ashenwilds,12-18,not_run,sealed passage as terrain cleft
+route_ashenwilds_dungeon,Ashen Trail,Dungeon gate,872,45-75,55, ,moderate,dungeon_intro,checkpoint_dungeon,12-18,not_run,winds through basin
+haven_cross,Haven south cove,Haven north exit,520,30-60,45, ,easy,open,checkpoint_hub,18-28,not_run,planned winding across shelf
+hub_to_wayfarer,Haven plaza,Wayfarer's Rest,2442,120-180,153, ,moderate,open,checkpoint_outpost,18-28,not_run,via Greenveil spine; Ironridge spine similar
+hub_to_ashen,Haven plaza,Ashen Trail,3600,180-300,270, ,moderate,story,checkpoint_ashenwilds,12-18,not_run,via Wayfarer and Ruins; sculpt winding must keep 3-5 min
+greenveil_region,Outerwood,Grove and Silvermere loop,2800,300-480, , ,moderate,open,checkpoint_softwood,12-18,not_run,full-region 5-8 min not yet walked
+ironridge_region,Lower Pass,Upper Ridge and Deep Veins,2600,300-480, , ,hard,open,checkpoint_copperdeep,12-18,not_run,switchbacks required
+regional_loop,Haven,Greenveil-Wayfarer-Ironridge-Haven,4800,600-900, , ,moderate,open,checkpoint_hub,12-18,not_run,10-15 min loop not yet walked

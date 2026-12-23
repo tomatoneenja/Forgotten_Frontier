@@ -1,9 +1,11 @@
 # ART AND ASSET BIBLE — Working Brief
 
 **Status:** Working brief reconstructed 2026-12-21 for Phase 3 world production.  
-**Not a finished art lock.** Final hub/region art pass remains roadmap Phase 7.
+**Not a finished art lock.** Current visual production follows Expansion Pack v3 Prompts 0, 2 and 3.
 
-Sources: Game Design Bible §12, prompt pack Part II, `POLISH_UPDATE.md`, `ASSET_SOURCING_REGISTER.csv`.
+Sources: Game Design Bible §12, `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`, `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md`, `POLISH_UPDATE.md`, `ASSET_SOURCING_REGISTER.csv`.
+
+**Current content/art guide:** Use the MVP Content Bible for region identity and authored content to present. Use the expansion pack for art direction, asset acceptance and presentation quality. Where those files name `POLISH_BACKLOG.md`, update `POLISH_UPDATE.md`.
 
 ---
 

@@ -6,8 +6,14 @@ alwaysApply: true
 # Forgotten Frontier Project Rules
 
 ## Authority and source of truth
-- Read `docs/Game_Design_Bible.md`, `docs/DECISION_RECONSTRUCTION_NOTES.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/PLAYER_DATA_SCHEMA.md` and `docs/MVP_ROADMAP.md` before substantial work.
+- Read `AGENTS.md`, `docs/Game_Design_Bible.md`, `docs/DECISION_RECONSTRUCTION_NOTES.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/PLAYER_DATA_SCHEMA.md`, `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` and `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` before substantial work.
+- Follow `docs/ART_ENVIRONMENT_UI_WORKFLOW.md` for art, environment and UI/UX work. Follow `docs/GAME_DESIGN_WORKFLOW.md` for general game design. The Frontier Haven art style is the approved direction.
+- Before changing live terrain or live art, show the owner the concept images and wait for the owner's confirmation. An instruction to finish the task does not waive this gate. Crownspire is terrain only: no summit path, foliage or dressing.
+- Constantly improve all documentation for future agents. When owner feedback, a mistake, a slowdown or a verified result improves the method, update the matching workflow and the other relevant documentation in the same task. Record what to do, what not to do, and how to work for the best quality and the most efficient outcome. Tell later agents to do the same.
 - The Game Design Bible defines intended product behaviour. Do not silently change a locked decision. Propose a superseding decision instead.
+- Current development uses the two MVP content files as the main guides for building and for content to add. The expansion pack’s Prompts 0–4 are the current production sequence. `docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md` is historical for original Phases 0–6.
+- Locked decisions, architecture and schema still outrank the Content Bible. Older provisional catalogues are implementation evidence; map them to the Content Bible instead of inventing a third content set.
+- Where the MVP content files name `POLISH_BACKLOG.md`, update `POLISH_UPDATE.md`.
 - Decisions 1–31 contain reconstructed recommended working defaults. Do not pretend their missing original option wording is known.
 - Later explicit decisions supersede prior conflicts: #257 supersedes #217 (no planned private servers); #272/#274 supersede #266 (no paid gameplay boosts).
 - The server is authoritative for gameplay outcomes, damage resolution, XP, currency, inventory, loot, crafting, trading, quests, marketplace settlement and purchase grants.
@@ -50,8 +56,8 @@ alwaysApply: true
 - Do not obscure gameplay telegraphs; effects need quality tiers and mobile reductions.
 
 ## MVP discipline
-- Target one hub + one dense first region, with all five basic skills.
-- Build a grayboxed vertical slice before extensive decoration.
+- Target the MVP Content Bible scope: one hub, one dense first region with the authored subareas/outpost/dungeon, and all five basic skills.
+- Preserve existing graybox and engine work; populate authored content and presentation rather than rebuilding foundations.
 - Prioritize reliable data, security and fun over content volume.
 - Guilds, housing, buy orders, player crafting commissions and additional regions are post-MVP unless explicitly rescheduled.
 - No paid gameplay advantages, paid random rewards, extra premium currency or mandatory attendance systems.

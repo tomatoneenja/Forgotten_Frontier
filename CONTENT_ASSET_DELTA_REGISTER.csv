@@ -1,0 +1,19 @@
+delta_id,family,bible_or_content_id,display_name,current_asset,strategy,search_or_create_brief,rights_status,prompt_owner,polish_id,status
+AST-HUB-KIT,architecture,loc_hub,Haven modular town kit,ServerStorage.Templates.Kits.Hub Parts,create_in_studio_or_source_kit,Search: stylized medieval village modular kit timber slate roof; reject mismatched packs,not_sourced,Prompt 2,PH-HUB-KIT,needed
+AST-HUB-BUILDINGS,architecture,loc_haven_*,Haven district buildings,Blacksmith_PH / MerchantHall_PH / kiosks,assemble_modular,Dress existing shells; do not reset hub,placeholder,Prompt 2,PH-HUB-BUILDINGS,needed
+AST-FOREST-KIT,foliage,loc_greenveil,Greenveil tree/fern/rock kit,Part trees NatureDress_PH,source_or_original_kit,Search: stylized oak birch forest kit low poly no scripts; reject voxel glow packs,candidates_rejected_first_pass,Prompt 2,PH-WOOD-DRESS,needed
+AST-MINE-KIT,architecture,loc_ironridge,Ironridge mine/mountain kit,Mineshaft_PH slate Parts,assemble_modular,Search: stylized mine supports carts rails lanterns,not_sourced,Prompt 2,PH-MINE-DRESS,needed
+AST-RUINS-KIT,architecture,loc_ruins,Forgotten Ruins kit,Oldwatch Part walls,assemble_modular,Search: stylized ancient ruin modular walls arches statues,not_sourced,Prompt 2,PH-COMBAT-DRESS,needed
+AST-ASH-KIT,environment,loc_ashenwilds,Ashenwilds kit,absent,create_or_source,Search: scorched trees ash ground expedition camp; avoid lava neon,not_sourced,Prompt 2,PH-NORTH-DRESS,needed
+AST-DUNGEON-KIT,architecture,dungeon_hollow_sanctum,Sanctum modular kit,Kits.Dungeon Parts,assemble_modular,Reuse dungeon lifecycle; replace Part kit,placeholder,Prompt 2,PH-DUNGEON-KIT,needed
+AST-NPC-RIGS,character,npc_*,Named/ambient NPC family,Runtime Part mannequins,source_or_original_r15,R15 compatible stylized outfits; inspect scripts,not_sourced,Prompt 2,PH-NPC-NAMED-RIGS,needed
+AST-ENEMY-RIGS,creature,mob_*,Enemy/elite/boss family,procedural Parts,source_or_original,Readable silhouettes; shared rigs,not_sourced,Prompt 2,PH-ENEMY-SLIME,needed
+AST-TOOLS,item,tool_*,Gathering tools 12,CopperPickaxe_PH Parts,original_or_source,Held models with correct grip,placeholder,Prompt 2,PH-PICK-COPPER,needed
+AST-WEAPONS,item,weapon_* / gear_*,Four weapon families x four brackets,procedural copper sword,original_or_source,Match Melee/Heavy/Ranged/Mage,placeholder,Prompt 2,PH-WPN-SWORD,needed
+AST-ICONS,ui,icon_*,Item/skill/quest icon family,missing; hotbar uses temp glyphs,generate_original,One camera/padding/background family,not_created,Prompt 3,PH-ICON-TOOLS,needed
+AST-UI-SYSTEM,ui,ui_*,MMO UI component art,code-built Theme slate/gold/teal,original_ui,No glassmorphism; crafted frames,placeholder,Prompt 3,PH-UI-SKILLS,needed
+AST-ANIM-PLAYER,animation,player,Player locomotion/gather/combat,default Roblox + missing gather swings,source_or_generate,R15; check ownership,not_sourced,Prompt 2/3,PH-ANIM-MINE,needed
+AST-VFX,vfx,vfx_*,Restrained feedback VFX,HitSpark_PH / Telegraph_PH Parts,original,Material-specific; mobile tier,placeholder,Prompt 3,PH-VFX-MINE-HIT,needed
+AST-AUDIO,audio,sfx_*,UI/world/combat audio,0 Sounds in Workspace,source_licensed_or_original,No ripped OSRS/SkyBlock audio,not_sourced,Prompt 3,PH-SFX-WORLD-BEDS,needed
+AST-NODES,prop,node_*,Resource node models,CopperVein_PH etc.,original_or_kit,Readable at camera distance,placeholder,Prompt 2,PH-COPPER-VEIN,needed
+AST-LANDMARKS,landmark,collect_*,12 landmark discoveries,cyan marker cubes,original,Hero silhouettes,placeholder,Prompt 2,PH-DISCOVERABLES,needed

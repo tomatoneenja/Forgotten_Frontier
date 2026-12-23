@@ -485,7 +485,20 @@ function DungeonService:_grantCompletion(player: Player)
 			self._profiles:PushReadySnapshot(player)
 		end
 	end
-	self._loot:RollForPlayer(player, "loot_boss_bound_warden", true)
+		local activeClear = self._profiles:GetProfile(player)
+		if activeClear then
+			activeClear.data.progressFlags = activeClear.data.progressFlags or {}
+			activeClear.data.progressFlags.dungeon_clear = true
+			activeClear.data.progressFlags.dungeon_clears = (activeClear.data.progressFlags.dungeon_clears or 0) + 1
+			if (activeClear.data.progressFlags.dungeon_clears or 0) <= 1 then
+				activeClear.data.progression.knownRecipes.recipe_sanctum_ancient_alloy = true
+				activeClear.data.progression.knownRecipes.recipe_guardian_core_inlay = true
+				activeClear.data.progression.knownRecipes.recipe_relic_warden_chest = true
+				activeClear.data.progression.knownRecipes.recipe_relic_explorer_accessory = true
+			end
+			self._profiles:MarkDirty(player)
+		end
+		self._loot:RollForPlayer(player, "loot_boss_bound_warden", true)
 	if self._quests and typeof(self._quests.OnDungeonComplete) == "function" then
 		self._quests:OnDungeonComplete(player, "dungeon_oldwatch_entrance")
 	end

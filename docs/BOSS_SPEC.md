@@ -2,6 +2,8 @@
 
 **Status:** Provisional Phase 5. Names and patterns are playtest defaults, not locked lore.
 
+**Current content guide:** Boss and regional-event content to add now comes from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. Keep this spec as Phase 5 implementation evidence. Preserve IDs and record mapping.
+
 ---
 
 ## Dungeon boss — The Bound Warden [PH]

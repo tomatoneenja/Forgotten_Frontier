@@ -193,7 +193,7 @@ function CraftingService:Craft(player: Player, recipeId: string, quantity: numbe
 		return granted
 	end
 
-	self._progression:AwardSkillXP(player, recipe.skillId, 8 * quantity)
+	self._progression:AwardSkillXP(player, recipe.skillId, (recipe.xp or 8) * quantity)
 	if self._contracts then
 		self._contracts:ReportCraft(player, recipeId, quantity)
 	end

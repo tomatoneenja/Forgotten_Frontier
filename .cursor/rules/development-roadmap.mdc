@@ -5,12 +5,21 @@ alwaysApply: true
 
 # Development roadmap authority
 
-Before planning or implementing any substantial feature, consult `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md` in the project root, along with the relevant Game Design Bible, Decision Register and Technical Architecture.
+Before planning or implementing any substantial feature, consult the current MVP content guides and the remaining production references:
 
-Use the roadmap to determine phase order, MVP priorities, acceptance criteria and release gates. Do not silently expand MVP scope, change locked decisions, create major systems not in the approved design, or treat post-MVP candidates as launch requirements.
+- `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md` — main authored content target
+- `docs/production/Forgotten_Frontier_MVP_Content_Expansion_Prompt_Pack_v3.md` — current Prompts 0–4 build sequence
+- `DEVELOPMENT_ROADMAP_AND_MVP_SCOPE.md` — launch scope, release gates and original phase history
+- Game Design Bible, Decision Register and Technical Architecture — locked behaviour, decisions and implementation boundaries
+
+Use the MVP Content Bible for what content to add. Use the expansion pack for current production order. Use the Development Roadmap for launch-scope limits, release gates and original phase history. Do not restart original Phases 0–6. Do not silently expand MVP scope, change locked decisions, create major systems not in the approved design, or treat post-MVP candidates as launch requirements.
 
 Work in small, reviewable tasks using the workflow in the roadmap: define acceptance criteria, inspect existing code and dependencies, propose a plan, wait for approval for substantial changes, implement, test in Studio, review diffs and security implications, update documentation, and report actual test evidence.
 
+Constantly improve all documentation for future agents. Record what went wrong, what to do, what not to do, and how to work for the best quality and the most efficient outcome in the same task that learns the lesson.
+
+Before changing live terrain or live art, show the owner the concept images and wait for the owner's confirmation. An instruction to finish the task or complete every todo does not waive this gate. If image generation fails, show a local mockup. A later owner correction overrides an earlier approved choice.
+
 Critical gameplay outcomes, player data, rewards, currency, inventory and transactions must be server-authoritative and validated. Never use production player data for testing. Never publish, change live settings, spend Robux, delete substantial content or perform destructive changes without explicit approval.
 
-When documents conflict, identify the conflict and ask for a decision rather than silently inventing a resolution. The Game Design Bible governs intended design, the Decision Register records decisions, the Technical Architecture governs implementation boundaries, and the Development Roadmap governs sequencing and MVP scope.
+When documents conflict, identify the conflict and ask for a decision rather than silently inventing a resolution. The Game Design Bible governs intended design, the Decision Register records decisions, the Technical Architecture governs implementation boundaries, the MVP Content Bible governs authored content to add, the expansion pack governs the current build sequence, and the Development Roadmap governs launch scope and release gates.

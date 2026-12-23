@@ -1,6 +1,15 @@
 # AGENTS.md — Forgotten Frontier
 
-These instructions apply to **every AI coding or production agent** working in this repository, including Cursor agents and specialist agents. Read this file before making changes. This file is the shared project-level rulebook; it does not replace the game design, decision register, production prompt pack, or phase-specific task prompt.
+These instructions apply to **every AI coding or production agent** working in this repository, including Cursor agents and specialist agents. Read this file before making changes. This file is the shared project-level rulebook; it does not replace the game design, decision register, current MVP content guides, or the assigned production prompt.
+
+## Required workflows
+
+Future agents must follow these two workflow documents:
+
+- `docs/ART_ENVIRONMENT_UI_WORKFLOW.md` — research, inspiration, rough image or prototype, then full art, environment and UI/UX development.
+- `docs/GAME_DESIGN_WORKFLOW.md` — the same research-to-prototype-to-implementation sequence for general game design.
+
+Every agent must constantly improve the documentation for future agents. When owner feedback, a mistake, a slowdown or a verified result shows a better method, update the matching workflow and the other relevant documentation in that same task. Say what to do, what not to do, and how to work for the best quality and the most efficient outcome. Do not leave a known lesson only in chat. Future agents inherit that duty.
 
 ## 1. Project identity and goal
 
@@ -17,18 +26,30 @@ Work toward the approved design. Do not silently redesign the game, cut approved
 At the start of **every new agent task or conversation**:
 
 1. Read this `AGENTS.md` in full.
-2. Find and read the project’s detailed independent-agent production prompt pack. Its expected location is `docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md`. If it is stored elsewhere, locate it in the repository. Do not assume its contents from a previous conversation.
-3. Read the specific phase/subphase prompt supplied for the task, plus the relevant current project documents.
-4. Inspect the actual repository, Rojo configuration, existing code, Studio-connected project state (when available), and current test evidence before deciding what exists or what needs to be changed.
-5. Read the latest decision register/design bible and project status documents before making design or architecture decisions.
+2. Read `AGENT_START_HERE.md` and `PROJECT_STATUS.md`.
+3. Read the two current MVP content guides in `docs/production/`:
+   - `Forgotten_Frontier_MVP_Content_Bible_v0.1.md` — authored MVP content target (what to build and which content to add).
+   - `docs\production\Forgotten_Frontier_Master_Production_Prompt_Set_v5.md"` — current production prompt sequence (Prompts 0–4) for audit, content population, world/assets, UI/presentation, and integration.
+4. Read the assigned Prompt 0–4 (or other owner-assigned task) from the expansion pack, plus the relevant locked decisions, Game Design Bible, architecture, and schema documents.
+5. Inspect the actual repository, Rojo configuration, existing code, Studio-connected project state (when available), and current test evidence before deciding what exists or what needs to be changed.
+6. Read the latest decision register and remaining project status documents before making design or architecture decisions.
+
+**Current development authority:** Use those two MVP content files as the main guides for building and for content to add. Original Phase 0–6 foundations already exist; extend them. Do not restart the original phase sequence or rebuild working engines because a content record or presentation layer is missing.
+
+`docs/production/AGENT_INDEPENDENT_PROMPT_PACK.md` remains the historical pack for original Phases 0–6. Do not use it as the current build/content sequence.
 
 Use this precedence when information conflicts:
 
 1. The latest explicit user instruction or approval.
 2. The latest locked decision in the project decision register (a later decision may explicitly supersede an earlier one).
-3. The current approved game design bible and production specifications.
-4. This `AGENTS.md` and the production prompt pack.
-5. Existing implementation, comments, and informal notes.
+3. The current approved Game Design Bible, technical architecture, and player-data schema.
+4. The MVP Content Bible and MVP Content Expansion Prompt Pack, except where they conflict with a higher-priority decision.
+5. This `AGENTS.md` and remaining production specifications.
+6. Existing implementation, comments, informal notes, and older Phase 3–5 working catalogues.
+
+Older working catalogues, narrative notes, and graybox briefs are implementation evidence. When they disagree with the MVP Content Bible on authored content to add, follow the Content Bible, preserve stable IDs, and record the mapping. If a Content Bible name, quantity, recipe, or reward conflicts with a locked decision, stop that decision and ask for owner direction.
+
+**Tracking-file mapping:** Where the MVP content files name `POLISH_BACKLOG.md`, update the existing `POLISH_UPDATE.md`. Do not create a competing placeholder backlog.
 
 Existing code is evidence of the current implementation, **not proof that it is correct or approved**. Do not invent missing decisions. When a conflict cannot be resolved from the documents, stop the affected decision, explain the conflict, and request human direction. Continue with independent, non-blocked work where practical.
 
@@ -52,8 +73,9 @@ Make backups or a reversible Git checkpoint before risky structural changes. Pre
 
 ## 4. Game-design constraints to preserve
 
-- Follow the approved fantasy RPG direction, visual identity, MVP scope, and phase order documented in the design bible and decision register.
-- Build the playable vertical slice and core loops before broad content expansion.
+- Follow the approved fantasy RPG direction, visual identity, MVP scope, and locked decisions documented in the design bible and decision register.
+- For current building and content to add, follow the MVP Content Bible and the expansion pack’s Prompt 0–4 sequence.
+- Preserve the original playable vertical slice and core-loop foundations; populate and present the authored MVP content on top of those systems.
 - Launch skills are Combat, Mining, Woodcutting, Fishing, and Smithing.
 - Keep critical gameplay and economy decisions server-authoritative. Never trust the client for rewards, currency, inventory changes, trades, damage, drops, progression, or other consequential state.
 - Persist durable progression; derive temporary/session state where appropriate. Use the centralized profile/data APIs and versioned migrations defined by the project architecture.
@@ -87,6 +109,9 @@ These are guardrails, not a substitute for reading the complete locked decision 
 - Treat Rojo-managed source files as code-authoring source of truth. Avoid editing the same managed scripts independently in Studio and Cursor; concurrent edits can overwrite each other.
 - Some geometry, terrain, models, animations, and other binary or Studio-authored assets may remain Studio-managed. Follow the project’s documented asset workflow and record those assets in the asset register.
 - Use Roblox Studio MCP only against the verified development experience. Make changes in small batches and inspect the result in Studio after each meaningful batch.
+- Large multiline `execute_luau` payloads can fail with "Failed to parse arguments string". Keep Studio calls short and single-line, or pass a prepared file through the tool's file substitution. Studio `HttpService` cannot fetch `127.0.0.1`.
+- Before a terrain sculpt, back up the original terrain and verify that backup is original and covers the whole intended area. Resculpt from that backup. Remove isolated prototype terrain after the proof.
+- Use `Model:GetBoundingBox` only on Models. `Lighting.Technology` cannot be read from Studio MCP.
 - Do not claim an MCP action succeeded unless its result and the Studio state confirm it. When an operation is unsupported or fails, report the limitation and use an approved alternative.
 - Keep the working tree understandable. Use the project’s branch/commit conventions if established; otherwise make focused commits or checkpoints with descriptive messages. Do not overwrite unrelated user changes.
 - Before changing a shared contract, remote name, profile schema, central service API, Rojo mapping, or core folder structure, inspect all known callers and document the migration impact.
@@ -109,7 +134,9 @@ Do not use an asset solely because it is convenient. It must fit the game’s vi
 
 Work in this order:
 
-**A. Understand.** Restate the task internally as concrete outcomes. Read the phase prompt and relevant docs. Inspect the current implementation and dependencies. Identify assumptions, risks, and approval gates.
+**Concept gate.** Before changing live terrain or live art, show the owner the concept images and wait for the owner's confirmation. Do not treat "finish the task" or "do not stop until the todos are done" as permission to skip that review. If image generation fails, produce a local mockup and show that image. A later owner correction overrides an earlier approved choice.
+
+**A. Understand.** Restate the task internally as concrete outcomes. Read the assigned expansion-pack prompt, the MVP Content Bible sections it targets, and the other relevant docs. Inspect the current implementation and dependencies. Identify assumptions, risks, and approval gates.
 
 **B. Plan.** Break the task into small implementation steps. Identify the files, Studio objects, assets, systems, and tests likely to be affected. Coordinate with other agents through repository documents, not assumptions about shared chat memory. Do not run parallel agents on the same files or shared core systems.
 
@@ -124,6 +151,8 @@ Work in this order:
 If a full task cannot be completed safely, complete the independent portions that can be verified, document the remainder, and identify the exact blocker. Never hide a failure by marking the task complete.
 
 ## 9. Documentation and handoff requirements
+
+Constantly improve these documentation files for future agents. Record mistakes, slowdowns and verified methods so the next agent knows what to do, what not to do, and how to work for the best quality and the most efficient outcome.
 
 Use the project’s existing tracking documents if they already exist. The production prompt pack expects or may establish documents such as:
 
@@ -171,7 +200,7 @@ A task is not complete merely because code was written. Completion means its sta
 
 A task or phase may be marked **done** only when:
 
-- Its phase prompt and acceptance criteria have been satisfied, or all exceptions are explicitly documented and accepted.
+- Its assigned prompt and acceptance criteria have been satisfied, or all exceptions are explicitly documented and accepted.
 - Changes fit the approved design and do not violate the constraints in this file.
 - Relevant code, Studio content, assets, and documentation are integrated coherently.
 - Appropriate tests and Studio verification have been run, with honest evidence recorded.

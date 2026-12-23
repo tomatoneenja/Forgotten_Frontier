@@ -99,7 +99,15 @@ function ProfileDefaults.create(now: number): PlayerProfileData
 			activeHotbarIndex = 1,
 			favourites = {},
 			lockedItems = {},
+			bank = {
+				items = {},
+			},
 		},
+		marketplace = {
+			pendingPrimary = 0,
+			pendingItems = {},
+		},
+		progressFlags = {},
 
 		quests = {
 			active = {},
@@ -308,6 +316,7 @@ function ProfileDefaults.ensureShape(data: PlayerProfileData): PlayerProfileData
 			activeHotbarIndex = 1,
 			favourites = {},
 			lockedItems = {},
+			bank = { items = {} },
 		}
 	else
 		if data.inventory.items == nil then
@@ -348,11 +357,45 @@ function ProfileDefaults.ensureShape(data: PlayerProfileData): PlayerProfileData
 		if data.inventory.favourites == nil then
 			data.inventory.favourites = {}
 		end
+		if data.inventory.bank == nil then
+			data.inventory.bank = { items = {} }
+		elseif data.inventory.bank.items == nil then
+			data.inventory.bank.items = {}
+		end
+		if data.marketplace == nil then
+			data.marketplace = { pendingPrimary = 0, pendingItems = {} }
+		else
+			if data.marketplace.pendingPrimary == nil then
+				data.marketplace.pendingPrimary = 0
+			end
+			if data.marketplace.pendingItems == nil then
+				data.marketplace.pendingItems = {}
+			end
+		end
+		if data.progressFlags == nil then
+			data.progressFlags = {}
+		end
+		-- Returning dungeon clears already received guardian core from older completion grants.
+		if (data.progressFlags.dungeon_clears or 0) >= 1 then
+			data.progressFlags.first_clear_loot_boss_bound_warden = true
+		end
 		if data.inventory.lockedItems == nil then
 			data.inventory.lockedItems = {}
 		end
 	end
 
+	if data.inventory and data.inventory.bank == nil then
+		data.inventory.bank = { items = {} }
+	end
+	if data.marketplace == nil then
+		data.marketplace = { pendingPrimary = 0, pendingItems = {} }
+	end
+	if data.progressFlags == nil then
+		data.progressFlags = {}
+	end
+	if (data.progressFlags.dungeon_clears or 0) >= 1 then
+		data.progressFlags.first_clear_loot_boss_bound_warden = true
+	end
 	if data.wallet == nil then
 		data.wallet = { primary = 0, specialized = {} }
 	elseif data.wallet.specialized == nil then

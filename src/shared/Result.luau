@@ -78,6 +78,10 @@ Result.Codes = {
 	FISHING_STATE = "FISHING_STATE",
 	CONTRACT_LOCKED = "CONTRACT_LOCKED",
 	CONTRACT_COOLDOWN = "CONTRACT_COOLDOWN",
+	STORAGE_FULL = "STORAGE_FULL",
+	ITEM_BOUND = "ITEM_BOUND",
+	LISTING_NOT_FOUND = "LISTING_NOT_FOUND",
+	TRADE_BLOCKED = "TRADE_BLOCKED",
 }
 
 -- Safe messages for clients (never include stack/store/session details).
@@ -115,6 +119,10 @@ Result.PublicMessages = {
 	FISHING_STATE = "Fishing action not valid now.",
 	CONTRACT_LOCKED = "Contract not available.",
 	CONTRACT_COOLDOWN = "Contract on cooldown.",
+	STORAGE_FULL = "Storage is full.",
+	ITEM_BOUND = "That item cannot be moved.",
+	LISTING_NOT_FOUND = "Listing not found.",
+	TRADE_BLOCKED = "Trade is not allowed with that player.",
 }
 
 function Result.publicErr(code: string): Err

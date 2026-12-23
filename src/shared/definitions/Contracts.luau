@@ -155,12 +155,143 @@ Contracts.ById.contract_weekly_elite_1 = {
 	rotation = "weekly",
 }
 
+Contracts.ById.commission_wood_bundle = {
+	id = "commission_wood_bundle",
+	displayName = "Wood Bundle",
+	skillId = "Woodcutting",
+	objectiveType = "Gather",
+	targetId = "log_softwood",
+	requiredCount = 8,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 28, primaryCurrency = 12 },
+}
+Contracts.ById.commission_ore_bundle = {
+	id = "commission_ore_bundle",
+	displayName = "Ore Bundle",
+	skillId = "Mining",
+	objectiveType = "Gather",
+	targetId = "ore_copper",
+	requiredCount = 8,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 28, primaryCurrency = 12 },
+}
+Contracts.ById.commission_fish_delivery = {
+	id = "commission_fish_delivery",
+	displayName = "Fish Delivery",
+	skillId = "Fishing",
+	objectiveType = "Catch",
+	targetId = "fish_trout",
+	requiredCount = 3,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 28, primaryCurrency = 12 },
+}
+Contracts.ById.commission_refine_bars = {
+	id = "commission_refine_bars",
+	displayName = "Refine Bars",
+	skillId = "Smithing",
+	objectiveType = "Craft",
+	targetId = "recipe_smelt_copper",
+	requiredCount = 3,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 30, primaryCurrency = 14 },
+}
+Contracts.ById.commission_defeat_family = {
+	id = "commission_defeat_family",
+	displayName = "Slime Commission",
+	skillId = "Combat",
+	objectiveType = "Defeat",
+	targetId = "enemy_slime_basic",
+	requiredCount = 6,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 32, primaryCurrency = 16 },
+}
+Contracts.ById.commission_defeat_elite = {
+	id = "commission_defeat_elite",
+	displayName = "Elite Commission",
+	skillId = "Combat",
+	objectiveType = "Defeat",
+	targetId = "enemy_slime_elite",
+	requiredCount = 1,
+	tier = 1,
+	cooldownSeconds = 600,
+	maxCompletions = 0,
+	rewards = { skillXP = 50, primaryCurrency = 24 },
+}
+Contracts.ById.commission_discover_landmark = {
+	id = "commission_discover_landmark",
+	displayName = "Landmark Walk",
+	skillId = "Combat",
+	objectiveType = "Gather",
+	targetId = "ore_copper",
+	requiredCount = 3,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 16, primaryCurrency = 10 },
+}
+Contracts.ById.commission_event = {
+	id = "commission_event",
+	displayName = "Event Muster Help",
+	skillId = "Combat",
+	objectiveType = "Defeat",
+	targetId = "enemy_event_raider",
+	requiredCount = 3,
+	tier = 1,
+	cooldownSeconds = 600,
+	maxCompletions = 0,
+	rewards = { skillXP = 36, primaryCurrency = 18 },
+}
+Contracts.ById.commission_dungeon = {
+	id = "commission_dungeon",
+	displayName = "Sanctum Support",
+	skillId = "Combat",
+	objectiveType = "Defeat",
+	targetId = "enemy_dungeon_slime",
+	requiredCount = 3,
+	tier = 1,
+	cooldownSeconds = 600,
+	maxCompletions = 0,
+	rewards = { skillXP = 36, primaryCurrency = 18 },
+}
+Contracts.ById.commission_mixed_bundle = {
+	id = "commission_mixed_bundle",
+	displayName = "Mixed Material Bundle",
+	skillId = "Mining",
+	objectiveType = "Gather",
+	targetId = "mat_stone",
+	requiredCount = 6,
+	tier = 1,
+	cooldownSeconds = 300,
+	maxCompletions = 0,
+	rewards = { skillXP = 26, primaryCurrency = 12, items = { { definitionId = "consumable_healing_salve", quantity = 1 } } },
+}
+
 Contracts.PermanentIds = {
 	"contract_mine_copper_10",
 	"contract_chop_softwood_8",
 	"contract_catch_minnow_6",
 	"contract_smelt_copper_5",
 	"contract_defeat_slime_5",
+	"commission_wood_bundle",
+	"commission_ore_bundle",
+	"commission_fish_delivery",
+	"commission_refine_bars",
+	"commission_defeat_family",
+	"commission_defeat_elite",
+	"commission_discover_landmark",
+	"commission_event",
+	"commission_dungeon",
+	"commission_mixed_bundle",
 } :: { string }
 
 Contracts.DailyPool = {
@@ -187,6 +318,16 @@ Contracts.Ids = {
 	"contract_daily_trout_3",
 	"contract_daily_bandit_3",
 	"contract_weekly_elite_1",
+	"commission_wood_bundle",
+	"commission_ore_bundle",
+	"commission_fish_delivery",
+	"commission_refine_bars",
+	"commission_defeat_family",
+	"commission_defeat_elite",
+	"commission_discover_landmark",
+	"commission_event",
+	"commission_dungeon",
+	"commission_mixed_bundle",
 } :: { string }
 
 Contracts.RefreshExplanation =

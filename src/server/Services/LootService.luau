@@ -168,6 +168,21 @@ function LootService:RollForPlayer(player: Player, tableId: string, participatio
 		end
 	end
 
+	-- Milestone unique drops grant once per table. Repeat kills keep ordinary guaranteed/chance loot.
+	if tableDef.firstClearGuaranteed then
+		active.data.progressFlags = active.data.progressFlags or {}
+		local flag = "first_clear_" .. tableId
+		if active.data.progressFlags[flag] ~= true then
+			for _, entry in ipairs(tableDef.firstClearGuaranteed) do
+				local qty = rollQuantity(entry.minQuantity, entry.maxQuantity)
+				self:_grantOrPending(player, entry.definitionId, qty, entry.valuable == true)
+				table.insert(granted, { definitionId = entry.definitionId, quantity = qty, firstClear = true })
+			end
+			active.data.progressFlags[flag] = true
+			self._profiles:MarkDirty(player)
+		end
+	end
+
 	if tableDef.entries and #tableDef.entries > 0 then
 		-- Pity: force high-pity entry if threshold met
 		local forced = nil
@@ -268,8 +283,13 @@ function LootService:SellItem(player: Player, instanceId: string): Result.Result
 		return Result.publicErr(Result.Codes.ITEM_NOT_FOUND)
 	end
 	local def = Items.get(item.definitionId)
-	if def == nil or not def.sellable then
+	if def == nil or not def.sellable or def.isUnique or def.bindOnPickup or def.category == "Quest" then
 		return Result.publicErr(Result.Codes.UNAUTHORIZED)
+	end
+	for _, equippedId in pairs(active.data.inventory.equipment) do
+		if equippedId == instanceId then
+			return Result.publicErr(Result.Codes.UNAUTHORIZED)
+		end
 	end
 	local value = (def.sellValue or 1) * item.quantity
 	local removed = self._inventory:RemoveByInstanceId(player, instanceId, item.quantity)

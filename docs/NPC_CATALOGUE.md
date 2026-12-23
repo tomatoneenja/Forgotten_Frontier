@@ -3,6 +3,8 @@
 **Status:** Provisional Phase 4 catalogue. Display names are working labels `[PH]` pending owner approval.  
 **IDs are stable.** Do not rename IDs after content ships without a migration.
 
+**Current content guide:** NPC records to add or complete now come from `docs/production/Forgotten_Frontier_MVP_Content_Bible_v0.1.md`. This catalogue is Phase 4 implementation evidence. Preserve IDs and record mapping.
+
 Voice acting is **not** assumed. Audio direction below is for a later approved pass.
 
 Interaction range for named NPCs: **12 studs**. Prompt: **Talk**. Schedules are mostly stable (Decision 172).
